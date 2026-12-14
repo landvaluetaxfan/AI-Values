@@ -106,6 +106,21 @@ td,th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left}
 .key{flex:1 1 100%;display:flex;gap:12px;flex-wrap:wrap;font-size:11px}
 .key span::before{content:"";display:inline-block;width:10px;height:10px;margin-right:4px;vertical-align:-1px;background:var(--c);border:1px solid #111}
 .mid .sect:first-child{padding-top:22px}
+.mix{background:var(--sand);padding:16px 20px 18px}
+.mix h2{font:600 13px/1 Inter,sans-serif;color:var(--muted);margin:0 0 10px;letter-spacing:0}
+.mixbar{display:flex;height:22px;border:2px solid var(--ink)}
+.mixbar i{display:block;height:100%}
+.mixkey{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px;margin-top:12px}
+.mixkey>div{display:flex;gap:8px;align-items:flex-start;font-size:14px;line-height:1.3}
+.mixkey span{width:14px;height:14px;flex:none;margin-top:2px;border:2px solid var(--ink)}
+.mixkey small{display:block;color:var(--muted);font-size:12px}
+#share{display:none;position:fixed;inset:0;z-index:10;background:#111;overflow:auto;padding:16px}
+#share .inner{max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:12px;align-items:center}
+#card{width:100%;height:auto;display:block;background:#fff}
+#share p{color:#ddd;font-size:14px;margin:0;text-align:center}
+#share .row{padding:0;justify-content:center}
+#share .row button{border-color:#fff}
+@media (max-width:520px){.mixkey{grid-template-columns:1fr}}
 @media (min-width:900px){
   main{max-width:1180px}
   #quiz{display:grid;grid-template-columns:320px minmax(0,1fr);grid-template-rows:6px auto;min-height:100vh}
@@ -119,6 +134,8 @@ td,th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left}
   .opt{padding:16px 20px}
   .grow{grid-template-columns:minmax(0,1fr) auto;padding:8px 0}
   .camp{padding:44px 48px 32px}
+  .mix{padding:20px 48px 24px}
+  .mixkey{grid-template-columns:repeat(4,minmax(0,1fr))}
   .camp h1{font-size:52px}
   .camp p{font-size:17px;max-width:70ch}
   .camp .sub{font-size:15px;max-width:90ch}
@@ -137,6 +154,7 @@ td,th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left}
 </style>
 <section id="result">
   <div class="camp" id="archetype"></div>
+  <div class="mix" id="mix"></div>
   <div class="tiles" id="labels"></div>
   <div class="mid">
     <div class="sect"><h2>Where you sit among the camps</h2><div class="map" id="map"></div>
@@ -153,10 +171,21 @@ td,th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left}
   </div>
   <div class="row">
     <button class="main" id="retake" type="button">Take it again</button>
+    <button id="sharebtn" type="button">Share card</button>
     <button id="copy" type="button">Copy result as text</button>
     <span id="copied" class="tag" style="align-self:center"></span>
   </div>
 </section>
+<div id="share" role="dialog" aria-modal="true" aria-label="Share card">
+  <div class="inner">
+    <canvas id="card" width="1080" height="1350"></canvas>
+    <p id="sharenote">Screenshot this card, or download it as an image.</p>
+    <div class="row">
+      <button class="main" id="download" type="button">Download image</button>
+      <button id="closeshare" type="button">Close</button>
+    </div>
+  </div>
+</div>
 </main>
 
 <script>
@@ -350,7 +379,7 @@ for (const t of trees) for (const o of t.options) { treeOf[o.badge] = t.id; for 
 for (const g of grids) for (const r of g.rows) for (const c of g.cols) treeOf[`${r.id}-${c.key}`] = `${g.id}:${r.id}`;
 const hz = s => [...s].map(c => HZ[c]).join(', ');
 
-let lastText = '';
+let lastText = '', shareData = null, IMP = {}, SHORTDOM = {};
 function finish() {
   const h = held(), text = [], hb = [...h];
 
@@ -365,7 +394,19 @@ function finish() {
     <div><small>Your camp</small><h1>${esc(U.name)}</h1><p>${esc(U.description)}</p></div></div>
     <div class="sub">${subNamed ? `Your type: <b>${esc(mem[0].name)}</b>. ${esc(mem[0].description)}`
       : `No single type in this camp fits you clearly. You sit between ${esc(mem[0].name)} and ${esc(mem[1].name)}.`}
-    <br><span style="opacity:.85">Next closest camps: ${esc(umbs[1].name)}; ${esc(umbs[2].name)}</span></div>`;
+    </div>`;
+  // Camp mix: relative fit to the best-fitting camps (squared, so strong fits stand out)
+  const MIXC = ['#1f4fd1', '#ee4b2b', '#ffd23f', '#0f8a5f'];
+  const fits = umbs.slice(0, 4).map(u => ({u, w: Math.max(0, usc(u)) ** 2}));
+  const tot = fits.reduce((a, f) => a + f.w, 0) || 1;
+  let mix = fits.map((f, i) => ({name: f.u.name, pct: Math.round(f.w / tot * 100), color: MIXC[i],
+    type: [...f.u.members].sort((x, y) => arch(A[y], h) - arch(A[x], h)).map(m => A[m])[0].name})).filter(m => m.pct >= 5);
+  if (!mix.length) mix = [{name: U.name, pct: 100, color: MIXC[0], type: mem[0].name}];
+  mix[0].pct += 100 - mix.reduce((a, m) => a + m.pct, 0);
+  $('mix').innerHTML = `<h2>Your camp mix (relative fit)</h2><div class="mixbar">${mix.map(m => `<i style="width:${m.pct}%;background:${m.color}" title="${esc(m.name)}"></i>`).join('')}</div>
+    <div class="mixkey">${mix.map(m => `<div><span style="background:${m.color}"></span><div><b>${esc(m.name)}</b> ${m.pct}%<small>Closest type: ${esc(m.type)}</small></div></div>`).join('')}</div>`;
+  text.push('Camp mix: ' + mix.map(m => `${m.name} ${m.pct}%`).join(', '));
+  const share = {camp: U.name, type: subNamed ? `Your type: ${mem[0].name}` : `Between ${mem[0].name} and ${mem[1].name}`, mix, tiles: []};
   text.push(`Camp: ${U.name}` + (subNamed ? ` (type: ${mem[0].name})` : ` (between ${mem[0].name} and ${mem[1].name})`));
 
   // Labels: one colored tile per section
@@ -392,15 +433,17 @@ function finish() {
   if (h.has('est-defend') && count(['gov-distrust', 'courts-distrust', 'intl-distrust']) >= 2) notes.push('You defend the political establishment in general, but distrust it to make decisions about AI.');
   if ((h.has('clim-top')) && h.has('en-all')) notes.push('You call climate change one of the most urgent problems, but would power AI with every kind of power plant.');
   if ((h.has('clim-overstated') || h.has('clim-not')) && (h.has('en-limit') || h.has('en-clean'))) notes.push('You doubt the urgency of climate change, but want AI powered only by clean sources or limited for the climate.');
-  const IMP = {transform: ['#ee4b2b', '#fff', 'Transformed'], lot: ['#f4a08d', '#111', 'A lot'], modest: ['#fff', '#111', 'Modestly'], little: ['#e8e4da', '#777', 'Barely']};
-  const SHORTDOM = {'imp-sci': 'Science', 'imp-code': 'Software', 'imp-office': 'Office work', 'imp-phys': 'Physical work', 'imp-war': 'Warfare',
+  IMP = {transform: ['#ee4b2b', '#fff', 'Transformed'], lot: ['#f4a08d', '#111', 'A lot'], modest: ['#fff', '#111', 'Modestly'], little: ['#e8e4da', '#777', 'Barely']};
+  SHORTDOM = {'imp-sci': 'Science', 'imp-code': 'Software', 'imp-office': 'Office work', 'imp-phys': 'Physical work', 'imp-war': 'Warfare',
     'imp-media': 'Media', 'imp-edu': 'Education', 'imp-art': 'Creative work', 'imp-gov': 'Government'};
   const ig = grids.find(g => g.id === 'impact');
   $('labels').innerHTML = secs.map(sec => {
     const best = DATA.labels.filter(l => l.section === sec).map(l => ({l, s: score(l, h)})).sort((x, y) => cmp(x.s, y.s))[0];
     const [k, bg, fg, short] = SEC[sec];
     text.push(`${short}: ${best.l.name}${best.s.exact ? '' : ' (closest)'}`);
+    if (!WIDE.includes(sec)) share.tiles.push({k, bg, fg, short, name: best.l.name});
     if (sec === '12. Your wider politics') {
+      share.politics = best.l.name;
       if (notes.length) text.push('Breaks from wider politics: ' + notes.join(' '));
       return `<div class="tile wide" style="background:${bg};color:${fg}"><div class="em">${icon(k, fg)}</div>
         <details><summary><small>${esc(short)}${best.s.exact ? '' : ' · closest'}</small><b>${esc(best.l.name)}</b></summary><p>${esc(best.l.description)}</p></details>
@@ -410,6 +453,7 @@ function finish() {
     if (sec === 'Impacts' && ig) {
       const cells = ig.rows.map(r => { const c = ig.cols.find(c => h.has(`${r.id}-${c.key}`)); return {r, k: c ? c.key : null}; });
       const big = cells.filter(c => c.k === 'transform').map(c => SHORTDOM[c.r.id]);
+      share.impact = {label: best.l.name, cells: cells.map(c => ({name: SHORTDOM[c.r.id], k: c.k}))};
       if (big.length) text.push(`Transformed by 2035: ${big.join(', ')}`);
       return `<div class="tile wide" style="background:${bg};color:${fg}"><div class="em">${icon(k, fg)}</div>
         <details><summary><small>${esc(short)} by 2035${best.s.exact ? '' : ' · closest'}</small><b>${esc(best.l.name)}</b></summary><p>${esc(best.l.description)}</p></details>
@@ -450,6 +494,7 @@ function finish() {
   const far = raw.filter(c => !c.mine).map(c => { const q = place(c.px, c.cy); return {name: DATA.umbrellas.find(u => (SHORT[u.id] || u.name) === c.name).name, dist: Math.hypot(q.x - me.x, q.y - me.y)}; })
     .sort((a, b) => b.dist - a.dist)[0];
   text.push(`Farthest camp on the map: ${far.name}`);
+  Object.assign(share, {pts, me, far: far.name});
 
   // Worldview
   const combos = DATA.ideologies.filter(i => i.required.length > 1).map(i => ({i, s: score(i, h)})).sort((x, y) => cmp(x.s, y.s));
@@ -492,11 +537,139 @@ function finish() {
   $('debug').innerHTML = '<tr><th>Worldview</th><th>Required</th><th>Optional</th></tr>' +
     combos.map(r => `<tr><td>${esc(r.i.name)}</td><td>${r.s.got}/${r.s.need}${r.s.exact ? ' ✓' : ''}</td><td>${r.s.key[3]}</td></tr>`).join('');
 
+  share.worldview = {name: top.i.name, label};
+  shareData = share;
   lastText = text.join('\n');
   $('prog').style.width = '100%';
   $('quiz').style.display = 'none'; $('result').style.display = 'block';
   window.scrollTo(0, 0);
 }
+
+// Share card: a fixed 1080 x 1350 image drawn on a canvas, for screenshots or download
+async function drawShare() {
+  const d = shareData, c = $('card'), x = c.getContext('2d'), W = 1080;
+  try { await document.fonts.ready; } catch (e) {}
+  const G = '"Space Grotesk", Inter, sans-serif', I = 'Inter, system-ui, sans-serif';
+  const font = (w, px, f) => { x.font = `${w} ${px}px ${f}`; };
+  const wrap = (txt, maxW, maxLines) => {
+    const words = String(txt).split(' '), lines = [];
+    let line = '';
+    for (const w of words) {
+      const test = line ? line + ' ' + w : w;
+      if (x.measureText(test).width > maxW && line) { lines.push(line); line = w; } else line = test;
+    }
+    if (line) lines.push(line);
+    if (lines.length > maxLines) { lines.length = maxLines; lines[maxLines - 1] = lines[maxLines - 1].replace(/\s*\S*$/, '') + '…'; }
+    return lines;
+  };
+  const text = (t, tx, ty, color) => { x.fillStyle = color; x.fillText(t, tx, ty); };
+  const emblem = (k, cx, cy, r, color, fill) => {
+    x.save(); x.beginPath(); x.arc(cx, cy, r, 0, Math.PI * 2);
+    if (fill) { x.fillStyle = fill; x.fill(); } else { x.strokeStyle = color; x.lineWidth = 3; x.stroke(); }
+    const s = r * 1.05 / 24; x.translate(cx - 12 * s, cy - 12 * s); x.scale(s, s);
+    x.strokeStyle = color; x.lineWidth = 2; x.lineCap = 'round'; x.lineJoin = 'round'; x.stroke(new Path2D(ICON[k])); x.restore();
+  };
+  x.textBaseline = 'alphabetic';
+  x.fillStyle = '#fff'; x.fillRect(0, 0, W, 1350);
+
+  // Header
+  x.fillStyle = '#1f4fd1'; x.fillRect(0, 0, W, 250);
+  font(600, 22, I); text('AI VALUES QUIZ · MY RESULT', 40, 52, 'rgba(255,255,255,.8)');
+  emblem('camp', 100, 150, 56, '#1f4fd1', '#fff');
+  let size = 66; font(700, size, G);
+  while (x.measureText(d.camp).width > 860 && size > 40) font(700, size -= 2, G);
+  text(d.camp, 180, 160, '#fff');
+  font(400, 24, I); wrap(d.type, 860, 1).forEach((l, i) => text(l, 182, 205 + i * 30, '#fff'));
+
+  // Camp mix
+  x.fillStyle = '#f1efe8'; x.fillRect(0, 250, W, 170);
+  font(600, 20, I); text('Camp mix (relative fit)', 40, 288, '#555');
+  let bx = 40;
+  for (const m of d.mix) { const w = 1000 * m.pct / 100; x.fillStyle = m.color; x.fillRect(bx, 302, w, 30); bx += w; }
+  x.strokeStyle = '#111'; x.lineWidth = 3; x.strokeRect(40, 302, 1000, 30);
+  d.mix.forEach((m, i) => {
+    const kx = 40 + (i % 2) * 500, ky = 370 + Math.floor(i / 2) * 34;
+    x.fillStyle = m.color; x.fillRect(kx, ky - 17, 18, 18); x.strokeStyle = '#111'; x.lineWidth = 2; x.strokeRect(kx, ky - 17, 18, 18);
+    font(600, 21, I); const nm = wrap(m.name, 380, 1)[0]; text(nm, kx + 30, ky, '#111');
+    font(400, 21, I); text(` ${m.pct}%`, kx + 30 + (font(600, 21, I), x.measureText(nm).width), ky, '#111');
+  });
+
+  // Topic tiles, 4 x 3
+  d.tiles.slice(0, 12).forEach((t, i) => {
+    const tx = (i % 4) * 270, ty = 420 + Math.floor(i / 4) * 140;
+    x.fillStyle = t.bg; x.fillRect(tx, ty, 270, 140);
+    emblem(t.k, tx + 40, ty + 40, 22, t.fg);
+    font(600, 17, I); text(t.short, tx + 74, ty + 46, t.fg);
+    font(700, 25, G); wrap(t.name, 238, 2).forEach((l, j) => text(l, tx + 18, ty + 94 + j * 29, t.fg));
+  });
+
+  // Impacts strip
+  if (d.impact) {
+    font(600, 19, I); text('Impacts by 2035', 40, 873, '#555');
+    font(700, 19, G); text(d.impact.label, 40 + (font(600, 19, I), x.measureText('Impacts by 2035  ').width), 873, '#111');
+    // key for the shades, right-aligned
+    let kx = 1040; font(400, 15, I);
+    for (const k of ['little', 'modest', 'lot', 'transform']) {
+      const lbl = IMP[k][2], lw = x.measureText(lbl).width;
+      kx -= lw; text(lbl, kx, 873, '#555'); kx -= 20;
+      x.fillStyle = IMP[k][0]; x.fillRect(kx, 860, 14, 14); x.strokeStyle = '#111'; x.lineWidth = 1.5; x.strokeRect(kx, 860, 14, 14); kx -= 14;
+    }
+    const cw = (1000 - 8 * 6) / 9;
+    d.impact.cells.forEach((c, i) => {
+      const [cb, cf] = IMP[c.k] || ['#ddd', '#555'];
+      const cx = 40 + i * (cw + 6);
+      x.fillStyle = cb; x.fillRect(cx, 888, cw, 46); x.strokeStyle = '#111'; x.lineWidth = 2; x.strokeRect(cx, 888, cw, 46);
+      font(600, 14, I); wrap(c.name, cw - 12, 2).forEach((l, j) => text(l, cx + 7, 907 + j * 16, cf));
+    });
+  }
+
+  // Worldview
+  x.fillStyle = '#111'; x.fillRect(40, 958, 560, 312);
+  font(600, 20, I); text('Worldview · ' + d.worldview.label, 64, 998, '#ffd23f');
+  font(700, 40, G); const wl = wrap(d.worldview.name, 512, 3); wl.forEach((l, i) => text(l, 64, 1050 + i * 46, '#fff'));
+  font(400, 20, I);
+  let wy = 1050 + wl.length * 46 + 14;
+  if (d.politics) { text('Wider politics: ' + d.politics, 64, wy, '#ddd'); wy += 30; }
+  text('Farthest camp: ' + d.far, 64, Math.min(wy, 1246), '#ddd');
+
+  // Map
+  const mx = 620, my = 958, mw = 420, mh = 312;
+  x.fillStyle = '#f1efe8'; x.fillRect(mx, my, mw, mh);
+  x.fillStyle = '#111'; x.fillRect(mx + mw / 2 - 1, my, 2, mh); x.fillRect(mx, my + mh / 2 - 1, mw, 2);
+  x.textAlign = 'center';
+  font(600, 14, I);
+  text('Central control', mx + mw / 2, my + 20, '#111'); text('Distributed', mx + mw / 2, my + mh - 8, '#111');
+  x.textAlign = 'left'; text('Faster', mx + 8, my + mh / 2 + 20, '#111');
+  x.textAlign = 'right'; text('Slower', mx + mw - 8, my + mh / 2 + 20, '#111');
+  x.textAlign = 'center';
+  for (const p of d.pts) {
+    font(p.mine ? 700 : 600, 13, I);
+    const px = mx + mw * p.x / 100, py = my + mh * p.y / 100 + 4, pw = x.measureText(p.name).width;
+    x.fillStyle = '#f1efe8'; x.fillRect(px - pw / 2 - 3, py - 12, pw + 6, 16);
+    text(p.name, px, py, p.mine ? '#111' : '#5d6268');
+  }
+  x.textAlign = 'left';
+  const dx = mx + mw * Math.min(96, Math.max(4, d.me.x)) / 100, dy = my + mh * Math.min(96, Math.max(4, d.me.y)) / 100;
+  x.fillStyle = 'rgba(238,75,43,.25)'; x.beginPath(); x.arc(dx, dy, 15, 0, Math.PI * 2); x.fill();
+  x.fillStyle = '#ee4b2b'; x.beginPath(); x.arc(dx, dy, 9, 0, Math.PI * 2); x.fill();
+
+  // Footer
+  font(600, 20, I); text('AI values quiz', 40, 1318, '#111');
+  if (SHARE_URL) { x.textAlign = 'right'; font(400, 20, I); text(SHARE_URL, 1040, 1318, '#555'); x.textAlign = 'left'; }
+}
+const SHARE_URL = '';
+$('sharebtn').addEventListener('click', async () => { $('share').style.display = 'block'; await drawShare(); $('closeshare').focus(); });
+$('closeshare').addEventListener('click', () => { $('share').style.display = 'none'; $('sharebtn').focus(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('share').style.display === 'block') $('closeshare').click(); });
+$('download').addEventListener('click', () => {
+  try {
+    $('card').toBlob(b => {
+      if (!b) { $('sharenote').textContent = 'Download was blocked here; take a screenshot instead.'; return; }
+      const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'ai-values-result.png';
+      document.body.append(a); a.click(); a.remove();
+    });
+  } catch (e) { $('sharenote').textContent = 'Download was blocked here; take a screenshot instead.'; }
+});
 
 $('retake').addEventListener('click', () => {
   steps = []; idx = 0; pending = null;
