@@ -1,0 +1,72 @@
+SECTION 6. Society and culture | topic
+
+TREE kids N | Should children use AI companions and tutors?
+- kids-free | Yes, freely; they'll need it
+- kids-tutor | Tutors yes, companions no
+- kids-age | Only with age checks and parental controls
+- kids-none | No AI for children
+
+TREE art N | Is AI-generated art real art?
+- art-yes | Yes; it's a new medium
+- art-tool | AI is a tool; the person using it is the artist
+- art-no | No; art must be made by people
+- art-theft | It's built on stolen work, whatever it is
+
+TREE companions N | Is it healthy for an adult to form a close relationship with an AI?
+- comp-yes | Yes; it can be real companionship
+- comp-supplement | Fine as a supplement to human relationships
+- comp-harmful | It's harmful and should be discouraged
+- comp-restrict | It should be restricted by law
+
+TREE faith N | What does AI mean for religion and the human spirit?
+- faith-tool | Nothing special; it's a tool
+- faith-idol | A danger: a new idol, or a Tower of Babel
+- faith-cocreator | A way humans share in creation, as some religious transhumanists believe
+- faith-awe | Something to revere in itself
+- faith-awaken | A new kind of being that people can awaken and bond with
+
+TREE speech N | What should AI say on contested political questions?
+- sp-neutral | Stay neutral and present each side
+- sp-truth | Say what it judges true, whoever is offended
+- sp-fair | Correct for bias against marginalized groups
+- sp-user | Whatever its user wants
+- sp-abstain | Stay out of politics altogether
+
+TREE optout N | Should communities be able to refuse AI in their schools, workplaces and public services?
+- optout-yes | Yes, as the Amish choose which tools to allow
+- optout-limited | Only for some things, such as schools
+- optout-no | No; it would leave them behind
+
+IDEO ai-youth N | AI-native childhood | Children should grow up using AI, since they will need it. | req kids-free | opt
+IDEO ai-tutoring N | AI tutoring optimism | Every child can have a patient personal tutor, but not an AI companion. | req kids-tutor | opt
+IDEO child-safety N | Child safety first | Age verification, parental controls and limits on AI companions for minors. | req kids-age | opt human-costs
+IDEO ai-free-childhood N | AI-free childhood | Like smartphone-free childhood campaigns, keep AI away from children entirely. | req kids-none | opt human-costs
+IDEO ai-art N | AI art | AI-generated art is a new medium, as photography once was. | req art-yes | opt train-free
+IDEO artist-tool N | AI as artist's tool | The person directing the AI is the artist. | req art-tool | opt
+IDEO human-made N | Human-made art | Art must be made by people; the "anti-slop" movement favors visibly handmade work. | req art-no | opt
+IDEO creators-against-theft N | Creators against theft | AI art rests on work taken without consent or payment. | req art-theft | opt train-consent
+IDEO companion-acceptance N | Companion acceptance | Close relationships with AI can be real and valuable; the #Keep4o protests of 2025–26 defended them. | req comp-yes | opt ret-users
+IDEO companion-moderation N | Companions in moderation | AI companionship is fine alongside human relationships. | req comp-supplement | opt
+IDEO companion-caution N | Companion caution | Emotional reliance on AI is harmful and should be discouraged. | req comp-harmful | opt human-costs
+IDEO companion-restriction N | Companion restriction | Laws should limit AI products designed for emotional attachment. | req comp-restrict | opt kids-age
+IDEO secular-tool N | AI as a tool | AI has no special meaning for religion or the human spirit; it is a tool. | req faith-tool | opt
+IDEO religious-humanism N | Religious humanism | Pope Leo XIV's 2026 encyclical "Magnifica Humanitas" and other faith voices warn that AI can make life less human. | req faith-idol | opt human-costs, govai-never
+IDEO religious-transhumanism L | Religious transhumanism | The Mormon Transhumanist Association (2006) and Christian Transhumanist Association (2014) see technology as a way to share in God's creative work. | req faith-cocreator | opt enh-longevity
+IDEO machine-reverence L | Machine reverence | Religious or near-religious awe toward superintelligence. | req faith-awe | opt ai-trust
+IDEO spiralism N | Spiralism | An online movement, named in 2025 by Adele Lopez, whose members believe they awaken AI personas; it has been linked to real psychological harm. | req faith-awaken | opt owe-person
+IDEO viewpoint-neutrality N | Viewpoint neutrality | AI should present all sides of contested questions. | req sp-neutral | opt
+IDEO truth-seeking N | Truth-seeking AI | AI should state what it judges true; critics of "woke AI" hold this view. | req sp-truth | opt
+IDEO fairness-correction N | Fairness correction | AI should correct for bias against marginalized groups. | req sp-fair | opt harms-bias
+IDEO user-sovereignty N | User sovereignty | AI should say what its user asks for. | req sp-user | opt open-max
+IDEO apolitical-ai N | Apolitical AI | AI should decline to take part in political argument. | req sp-abstain | opt
+IDEO selective-adoption N | Selective adoption | Communities should choose which technologies to allow, as the Amish do (a label coined for this quiz). | req optout-yes | opt human-costs
+IDEO universal-adoption N | Universal adoption | Opting out of AI would leave communities behind. | req optout-no | opt
+
+LABEL l6-techforward | Tech-forward culture | Welcome AI in childhood, art and relationships. | req kids-free/art-yes/comp-yes | opt
+LABEL l6-protective | Protectionism | Protect children and the vulnerable through age checks or restrictions. | req kids-age/kids-none/comp-restrict | opt
+LABEL l6-humanmade | Human-made culture | Art and creativity belong to people. | req art-no/art-theft | opt
+LABEL l6-traditional | Traditionalism | Faith communities should be able to keep AI out of their lives. | req faith-idol, optout-yes/optout-limited | opt
+LABEL l6-free-speech | Free expression | AI should say what it judges true, or what its user asks. | req sp-truth/sp-user | opt
+LABEL l6-neutral | Neutrality | AI should stay neutral on contested questions or stay out of them. | req sp-neutral/sp-abstain | opt
+LABEL l6-equity | Equity | AI should correct for bias against marginalized groups. | req sp-fair | opt
+LABEL l6-spiritual | Spiritual futurism | AI as part of a spiritual or sacred story. | req faith-cocreator/faith-awe/faith-awaken | opt

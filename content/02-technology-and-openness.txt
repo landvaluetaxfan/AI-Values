@@ -1,0 +1,70 @@
+SECTION 2. Technology and openness | topic
+
+TREE weights N | Should the most capable AI models be released openly, so anyone can download and modify them?
+- open-max | Yes, always; openness is safer and fairer
+- open-delay | Yes, after a delay, once the risks are understood
+- open-tiered | Yes below a danger threshold, but not above it >> Where should the line be?
+  - tier-bio | At abilities that help build biological or chemical weapons
+  - tier-cyber | At abilities that help attack computer systems
+  - tier-general | At a general level of capability
+  - tier-evals | Wherever independent evaluators decide, case by case
+- closed | No; keep frontier models closed and secured
+- nonprolif | No, and treat them like nuclear material
+
+TREE weights-later N later=weights unless=bel-time-never | Should openness change once AI can do most work?
+- later-same-weights | No; the same as now
+- later-weights-open | Fully open
+- later-weights-tiered | Open only below a danger threshold
+- later-weights-closed | Closed and secured
+- later-weights-nonprolif | Treated like nuclear material
+
+TREE agents N | How much should AI agents be allowed to act on their own in the world?
+- agent-free | Freely, like any other software
+- agent-human | Only with a person approving important actions
+- agent-registered | Only registered agents that can be traced to an owner
+- agent-none | Not at all; AI should advise, not act
+
+TREE compute M | Who should own the largest computing clusters?
+- compute-private | Private companies
+- compute-public | National governments, as public infrastructure
+- compute-intl | International institutions
+- compute-distributed | Many small owners, linked together
+- compute-cap | No one; their size should be capped
+
+TREE compute-later M later=compute unless=bel-time-never | Should ownership of the largest clusters change once AI can do most work?
+- later-same-compute | No; the same as now
+- later-compute-private | Private companies
+- later-compute-public | National governments
+- later-compute-intl | International institutions
+- later-compute-distributed | Many small owners
+- later-compute-cap | No one; cap their size
+
+TREE security M | How strongly should frontier AI labs be secured against theft and espionage?
+- sec-normal | Like any technology company
+- sec-high | Like a defense contractor
+- sec-national | Under government control, like nuclear weapons labs
+- sec-pointless | It's pointless; everything leaks, so open it up
+
+IDEO open-max N | Open-weights maximalism | Release model weights freely; openness spreads power and lets many people find flaws. | req open-max | opt agent-free, opensource-trust, labs-distrust
+IDEO staged-release N | Staged release | Release models openly only after a period of closed testing. | req open-delay | opt check-evals
+IDEO tiered-openness N | Tiered openness | Open models below a capability threshold and keep more capable ones closed. | req open-tiered | opt check-evals
+IDEO bio-carveout N | Biosecurity carve-out | Openness is fine except for abilities that help make biological or chemical weapons. | req tier-bio | opt misuse-bio
+IDEO closed-frontier N | Closed frontier | Frontier models stay closed and secured by the companies that build them. | req closed | opt sec-high, check-self
+IDEO nonproliferation N | AI nonproliferation | Treat frontier models like nuclear material: prevent their spread to anyone not trusted. | req nonprolif | opt sec-national, rival
+IDEO decentralized-os M | Decentralized open source | Groups such as Nous Research train models across scattered computers so no company controls them. | req open-max, compute-distributed | opt opensource-trust
+IDEO cypherpunk N | Cypherpunk | Descends from the 1990s cypherpunk mailing list: strong cryptography and open code as protection from the state. | req open-max, gov-distrust | opt agent-free
+IDEO human-in-loop N | Human in the loop | AI agents may act only when a person approves consequential actions. | req agent-human | opt check-liability
+IDEO agent-registry N | Agent registration | Every AI agent should be registered and traceable to a responsible owner. | req agent-registered | opt check-license
+IDEO public-ai M | Public AI | Treat AI as public infrastructure, with publicly owned models and computing, as proposed by the Bertelsmann Foundation for Europe. | req compute-public | opt gov-trust
+IDEO intl-compute M | Internationally held compute | The largest clusters belong to international institutions, not states or firms. | req compute-intl | opt trans-joint
+IDEO compute-cap M | Compute caps | Limit how large any training run or cluster can be. | req compute-cap | opt check-compute
+IDEO security-hawk M | AI security as national security | Frontier labs should be secured by the state against theft by rival governments. | req sec-national | opt rival, cn-us-lead
+IDEO situational-awareness M | Situational Awareness | Leopold Aschenbrenner's 2024 argument: superintelligence is near, so the US should lock down labs and run a national project. | req sec-national, trans-manhattan | opt bel-time-now, bel-time-soon
+IDEO hacker-ethic N | Hacker ethic | Information wants to be free; leaks are inevitable and secrecy only helps the powerful. | req sec-pointless | opt open-max
+
+LABEL l2-open | Open source | Release models openly, now or after a delay. | req open-max/open-delay | opt agent-free
+LABEL l2-gated | Gated openness | Open below a danger threshold, closed above it. | req open-tiered | opt agent-human
+LABEL l2-closed | Secured frontier | Keep frontier models closed and secured like strategic assets. | req closed/nonprolif, sec-high/sec-national | opt
+LABEL l2-decentral | Decentralism | Spread computing power among many small owners. | req compute-distributed | opt
+LABEL l2-public | Public infrastructure | Computing power held by governments or international institutions. | req compute-public/compute-intl | opt
+LABEL l2-tool | Tool AI | AI should advise, or act only with a person's approval. | req agent-none/agent-human | opt

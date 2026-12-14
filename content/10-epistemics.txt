@@ -1,0 +1,48 @@
+SECTION 10. Epistemics and information | topic
+
+TREE labels N | Should AI-generated content be labeled?
+- label-all | Yes, all of it, by law
+- label-realistic | Only realistic images, audio and video of real people or events
+- label-platforms | Leave it to platforms
+- label-no | No; judge content on its merits
+
+TREE campaigns N | Should AI be allowed in political campaigns?
+- camp-free | Yes, freely
+- camp-disclosed | Yes, if disclosed
+- camp-targeting | Yes, but ban personalized AI persuasion of individual voters
+- camp-ban | No
+
+TREE news N | What should happen to news in an AI world?
+- news-ai | AI summaries are fine; let the market decide
+- news-pay | AI companies should pay the publishers they draw on
+- news-public | Human journalism should be protected and publicly funded
+
+TREE reality M | What happens to a shared picture of reality?
+- real-tools | AI can strengthen it, through fact-checking, forecasting and deliberation tools
+- real-defend | It will erode, so we must defend the institutions that hold it together
+- real-plural | Many realities are fine; people can choose their own
+- real-arbiter | A trusted AI should serve as a shared referee
+
+IDEO labeling-mandate N | Labeling mandate | All AI-generated content should carry a label by law. | req label-all | opt
+IDEO deepfake-focus N | Deepfake focus | Labels matter for realistic media of real people and events. | req label-realistic | opt misuse-info
+IDEO platform-governance N | Platform governance | Platforms, not governments, should decide how AI content is labeled. | req label-platforms | opt
+IDEO content-merit N | Judge content on its merits | Whether a person or an AI made something matters less than whether it is true or good. | req label-no | opt
+IDEO free-campaigning N | Unrestricted campaigning | Campaigns may use AI like any other tool. | req camp-free | opt
+IDEO campaign-disclosure N | Campaign disclosure | Campaigns may use AI if they disclose it. | req camp-disclosed | opt
+IDEO anti-persuasion N | Ban on personalized persuasion | AI tailored to persuade individual voters should be banned. | req camp-targeting | opt misuse-info
+IDEO campaign-ban N | AI-free elections | AI should be kept out of political campaigns altogether. | req camp-ban | opt
+IDEO news-market N | News market | AI summaries are fine; readers will choose. | req news-ai | opt
+IDEO publisher-licensing N | Publisher licensing | AI companies should pay the publishers whose work they summarize. | req news-pay | opt train-license
+IDEO public-journalism N | Public journalism | Human journalism should be protected and publicly funded. | req news-public | opt
+IDEO epistemic-tools M | Epistemic tools | Forethought and others propose AI tools that improve human judgment and help groups coordinate. | req real-tools | opt
+IDEO institutional-defense M | Institutional defense | Defend courts, the press and science, which keep a shared reality. | req real-defend | opt govai-never
+IDEO epistemic-pluralism M | Epistemic pluralism | People can choose their own information worlds. | req real-plural | opt sp-user
+IDEO ai-referee M | AI referee | A trusted AI should serve as a shared arbiter of fact. | req real-arbiter | opt ai-trust
+
+LABEL l10-transparency | Transparency | Label AI content and disclose its use. | req label-all/label-realistic/camp-disclosed | opt
+LABEL l10-free | Free information | Judge content on its merits and let the market decide. | req label-no/camp-free/news-ai | opt
+LABEL l10-safeguards | Democratic safeguards | Restrict AI persuasion in elections. | req camp-targeting/camp-ban | opt
+LABEL l10-media | Public-interest media | Protect and fund journalism, or make AI firms pay publishers. | req news-public/news-pay | opt
+LABEL l10-tools | Epistemic optimism | AI can strengthen shared understanding. | req real-tools/real-arbiter | opt
+LABEL l10-institutions | Institutional defense | Defend the institutions that hold reality together. | req real-defend | opt
+LABEL l10-plural | Epistemic pluralism | People can choose their own information worlds. | req real-plural | opt

@@ -1,0 +1,197 @@
+SECTION About you | beliefs
+TREE location - | Where do you live? (Optional. Your answer stays in your browser and only changes how some questions are worded.)
+- loc-us | The United States
+- loc-allied | Another US ally, such as the UK, Japan, Canada or Australia
+- loc-eu | The European Union
+- loc-china | China
+- loc-other | Somewhere else
+- loc-none | Prefer not to say
+
+SECTION Beliefs | beliefs
+TREE timeline - | When will AI be able to do nearly all work that can be done at a computer, as well as a skilled person?
+- bel-time-now | It already can, or will within a year or two
+- bel-time-soon | Within about five years
+- bel-time-decade | In ten to twenty years
+- bel-time-later | Much later
+- bel-time-never | Never
+- bel-time-unsure | Not sure
+
+TREE alignment - | How hard is it to make powerful AI do what its makers intend?
+- bel-align-easy | Fairly easy; current methods will mostly work
+- bel-align-solvable | Hard, but solvable with effort
+- bel-align-veryhard | Far harder than we have time for
+- bel-align-nonissue | Not a real problem
+- bel-align-whose | The bigger problem is whose intentions it serves
+- bel-align-unsure | Not sure
+
+TREE catastrophe - | How likely is an AI catastrophe on the scale of human extinction or permanent loss of control?
+- bel-cat-low | Under 1 percent
+- bel-cat-modest | 1 to 10 percent
+- bel-cat-moderate | 10 to 50 percent
+- bel-cat-high | Above 50 percent
+- bel-cat-unknowable | It can't be meaningfully estimated
+- bel-cat-unsure | Not sure
+
+TREE takeoff - | Once AI can do AI research as well as the best human researchers, how quickly does it get far beyond us?
+- bel-takeoff-ceiling | It doesn't; there is a ceiling not far above human level
+- bel-takeoff-decades | Slowly, over decades >> What mostly sets the pace?
+  - bel-limit-hardware | Chips, energy and building data centers
+  - bel-limit-world | Experiments and data from the physical world
+  - bel-limit-adoption | How fast people, firms and laws adopt it
+  - bel-limit-none | Very little; better software is enough
+- bel-takeoff-years | Over a few years >> What mostly sets the pace?
+  - bel-limit-hardware | Chips, energy and building data centers
+  - bel-limit-world | Experiments and data from the physical world
+  - bel-limit-adoption | How fast people, firms and laws adopt it
+  - bel-limit-none | Very little; better software is enough
+- bel-takeoff-months | Within months >> What mostly sets the pace?
+  - bel-limit-hardware | Chips, energy and building data centers
+  - bel-limit-world | Experiments and data from the physical world
+  - bel-limit-adoption | How fast people, firms and laws adopt it
+  - bel-limit-none | Very little; better software is enough
+- bel-takeoff-days | Within days or weeks
+- bel-takeoff-unsure | Not sure
+
+TREE china-gap - | How far behind the US frontier labs are China's best AI labs?
+- bel-cn-ahead | Level with or ahead of them
+- bel-cn-months | A few months behind
+- bel-cn-year | About a year or two behind
+- bel-cn-years | Several years behind
+- bel-cn-unsure | Not sure
+
+TREE mood - | Overall, how do you feel about where AI is heading?
+- mood-excited | Excited
+- mood-hopeful | Hopeful, but wary
+- mood-uneasy | Uneasy
+- mood-resigned | Resigned; it will happen whatever I think
+- mood-alarmed | Alarmed
+- mood-opposed | Opposed to it altogether
+
+LABEL out-short-pess | Short-timelines pessimism | Expects transformative AI soon and puts the risk of catastrophe high. | req bel-time-now/bel-time-soon, bel-cat-moderate/bel-cat-high | opt bel-align-veryhard
+LABEL out-short-opt | Short-timelines optimism | Expects transformative AI soon and puts the risk of catastrophe low. | req bel-time-now/bel-time-soon, bel-cat-low/bel-cat-modest | opt bel-align-easy, bel-align-solvable
+LABEL out-gradual | Gradualism | Expects powerful AI to arrive over decades, with a slow takeoff. | req bel-time-decade/bel-time-later, bel-takeoff-decades/bel-takeoff-years/bel-takeoff-ceiling | opt
+LABEL out-fizzler | AI skepticism | Doubts that AI will ever do most human work; in rationalist slang, a "Fizzler". | req bel-time-never | opt bel-cat-low
+LABEL out-agnostic | Agnosticism | Unsure when transformative AI will arrive or how risky it is. | req bel-time-unsure/bel-cat-unsure/bel-cat-unknowable | opt bel-takeoff-unsure
+
+SECTION Impacts | beliefs
+GRID impact | By 2035, how much will AI have changed each of these?
+COLS transform: Transformed; lot: A lot; modest: Modestly; little: Barely
+- imp-sci | Science and medicine
+- imp-code | Software
+- imp-office | Office work
+- imp-phys | Physical work and robotics
+- imp-war | Warfare
+- imp-media | Media and persuasion
+- imp-edu | Education
+- imp-art | Creative work
+- imp-gov | Government administration
+
+TREE growth - | At its peak, what will AI do to economic growth?
+- grow-explosive | Explosive growth, far faster than any economy has grown before >> What will hold it back most?
+  - grow-limit-compute | Chips and energy
+  - grow-limit-physical | Robots and the physical world
+  - grow-limit-rules | Permits and regulation
+  - grow-limit-adoption | How slowly people and institutions adopt it
+  - grow-limit-none | Very little
+- grow-boom | A long boom, like electricity or computers >> What will hold it back most?
+  - grow-limit-compute | Chips and energy
+  - grow-limit-physical | Robots and the physical world
+  - grow-limit-rules | Permits and regulation
+  - grow-limit-adoption | How slowly people and institutions adopt it
+  - grow-limit-none | Very little
+- grow-modest | A modest boost that is hard to see in the statistics
+- grow-none | No visible effect
+- grow-unsure | Not sure
+
+TREE work - | By 2035, what will AI have done to work?
+- work-most | Most jobs are done by AI >> Whose jobs go first?
+  - hit-entry | Entry-level office jobs
+  - hit-skilled | Skilled professions, such as law and medicine
+  - hit-creative | Creative jobs
+  - hit-manual | Manual jobs
+  - hit-all | All at about the same time
+- work-faster | Many jobs are gone, faster than new ones appear >> Whose jobs go first?
+  - hit-entry | Entry-level office jobs
+  - hit-skilled | Skilled professions, such as law and medicine
+  - hit-creative | Creative jobs
+  - hit-manual | Manual jobs
+  - hit-all | All at about the same time
+- work-shift | Jobs have shifted, as with past technologies
+- work-augment | AI mostly makes workers more productive
+- work-unsure | Not sure
+
+TREE gains - | Who will capture most of the gains from AI?
+- gain-firms | A few AI companies
+- gain-capital | Owners of capital in general
+- gain-everyone | Everyone, through cheaper goods and services
+- gain-compute | The countries with the most computing power
+- gain-unsure | Not sure
+
+IDEO explosive-growth NL | Explosive growth hypothesis | Tom Davidson's 2021 report for Open Philanthropy argued that AI able to do research could raise growth to rates no economy has sustained. | req grow-explosive | opt
+IDEO gpt-boom NM | General-purpose technology boom | AI as the next electricity or computer: a long boom as firms reorganize around it. | req grow-boom | opt
+IDEO modest-macro N | Modest macroeconomics | Daron Acemoglu's 2024 estimate that AI would raise total productivity by less than 1 percent over ten years. | req grow-modest | opt
+IDEO productivity-paradox N | Productivity paradox | Expects AI to repeat Robert Solow's 1987 observation that computers showed up everywhere except in the productivity statistics. | req grow-none | opt
+IDEO compute-bottleneck NM | Compute bottleneck | Growth is limited by the supply of chips and energy. | req grow-limit-compute | opt
+IDEO baumol NM | Baumol bottleneck | Named after the economist William Baumol: work that AI cannot speed up, such as physical work, comes to dominate costs and caps growth. | req grow-limit-physical | opt
+IDEO permitting NM | Permitting bottleneck | Growth is limited by permits for power plants, data centers and construction. | req grow-limit-rules | opt
+IDEO diffusion-bottleneck NM | Diffusion bottleneck | Growth is limited by how fast people, firms and laws adopt AI. | req grow-limit-adoption | opt
+IDEO augmentation N | Augmentation | AI makes workers more productive instead of replacing them; the economist David Autor argues it could restore middle-skill expertise. | req work-augment | opt
+IDEO entry-level N | Entry-level displacement | Expects entry-level office jobs to go first; Dario Amodei warned in 2025 that AI could eliminate half of them within five years. | req hit-entry | opt
+IDEO winner-take-all NM | Winner-take-all | Expects a few AI companies to capture most of the gains. | req gain-firms | opt
+IDEO consumer-abundance NM | Consumer abundance | Expects AI's gains to reach everyone, mainly through falling prices. | req gain-everyone | opt
+IDEO compute-divide M | Compute divide | Expects the countries with the most computing power to capture the gains. | req gain-compute | opt
+
+LABEL imp-compressed | Compressed century | Expects AI to transform science and medicine and drive a long boom; Dario Amodei's phrase for decades of progress packed into a few years. | req imp-sci-transform, grow-boom/grow-explosive | opt gain-everyone, imp-code-transform
+LABEL imp-explosive | Explosive growth | Expects growth far beyond any historical rate, with most work done by AI. | req grow-explosive, work-most | opt grow-limit-none, grow-limit-compute
+LABEL imp-bottleneck | Bottlenecked boom | Expects a large boom held back by the physical world, regulation or slow adoption. | req grow-boom/grow-explosive, grow-limit-physical/grow-limit-rules/grow-limit-adoption | opt imp-phys-modest, imp-phys-little
+LABEL imp-normal | Normal technology | Expects AI to spread over decades like electricity, changing jobs without ending work; the name comes from Arvind Narayanan and Sayash Kapoor's 2025 essay. | req grow-modest, work-shift/work-augment | opt normal-tech
+LABEL imp-skeptic | Productivity skepticism | Expects AI to leave little mark on economic growth. | req grow-none | opt work-augment, work-shift
+LABEL imp-displacement | Displacement | Expects AI to remove jobs faster than new work appears. | req work-faster/work-most | opt hit-entry
+LABEL imp-curse | Intelligence curse | Expects AI to replace most work while its gains flow to a few owners; the name comes from Luke Drago and Rudolf Laine's 2025 essay. | req work-most/work-faster, gain-firms/gain-capital | opt
+LABEL imp-abundance | Shared abundance | Expects AI's gains to reach everyone through cheaper goods and services. | req gain-everyone | opt grow-boom, grow-explosive
+LABEL imp-unsure | Open question | Unsure what AI will do to growth or work. | req grow-unsure/work-unsure | opt gain-unsure
+
+SECTION Trust | trust
+GRID trust | How much do you trust each of these to make decisions about how AI is developed?
+COLS trust: Trust; mixed: Mixed; distrust: Distrust
+- labs | Frontier AI companies
+- gov | Your national government
+- intl | International bodies and treaties
+- markets | Markets and competition
+- courts | Courts and the law
+- public | The public
+- opensource | The open-source and technical community
+- ai | AI systems themselves
+
+TREE gov-party - if=gov-trust | You trust your national government. Would you still trust it if the party you oppose held power?
+- gov-party-any | Yes; I trust the institution
+- gov-party-ours | No; it depends on who is in charge
+
+TREE lab-most - if=labs-trust,labs-mixed | Which frontier AI company do you trust most?
+- lab-most-anthropic | Anthropic
+- lab-most-openai | OpenAI
+- lab-most-google | Google DeepMind
+- lab-most-meta | Meta
+- lab-most-xai | xAI
+- lab-most-deepseek | DeepSeek
+- lab-most-mistral | Mistral
+- lab-most-other | Another company
+- lab-most-none | None stands out
+
+TREE lab-least - if=labs-mixed,labs-distrust | Which frontier AI company do you trust least?
+- lab-least-anthropic | Anthropic
+- lab-least-openai | OpenAI
+- lab-least-google | Google DeepMind
+- lab-least-meta | Meta
+- lab-least-xai | xAI
+- lab-least-deepseek | DeepSeek
+- lab-least-mistral | Mistral
+- lab-least-other | Another company
+- lab-least-all | All of them equally
+
+LABEL tr-institutions | Institutional trust | Trusts governments, courts or treaties more than companies. | req gov-trust/courts-trust/intl-trust, labs-distrust/labs-mixed | opt
+LABEL tr-markets | Market trust | Trusts markets and companies more than governments. | req markets-trust/labs-trust | opt gov-distrust, gov-mixed
+LABEL tr-popular | Popular sovereignty | Trusts the public and distrusts the companies. | req public-trust, labs-distrust | opt
+LABEL tr-open | Hacker trust | Trusts the open-source and technical community above institutions. | req opensource-trust | opt labs-distrust, gov-distrust
+LABEL tr-machine | Machine trust | Trusts AI systems themselves to make good decisions. | req ai-trust | opt
+LABEL tr-none | Broad distrust | Distrusts companies, governments and markets alike. | req labs-distrust, gov-distrust, markets-distrust | opt

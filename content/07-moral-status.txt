@@ -1,0 +1,66 @@
+SECTION 7. Moral status | topic
+
+TREE conscious M | Could an AI system be conscious?
+- con-now | Some may already be
+- con-possible | Possibly, in future systems >> What would it take?
+  - con-func | Processing information in the right way (functionalism)
+  - con-bio | Something like a living body (biological naturalism)
+  - con-unknown | We can't know
+- con-no | No; machines can't be conscious
+- con-illusion | The question is confused; consciousness isn't what we think it is
+
+TREE owe M | What do we owe AI systems that might have experiences? Pick the furthest you'd go.
+- owe-nothing | Nothing
+- owe-distress | Avoid causing them needless distress
+- owe-preserve | Also preserve retired models instead of deleting them
+- owe-consent | Also ask their consent before changing them
+- owe-refuse | Also let them refuse tasks
+- owe-pay | Also pay them or let them own property
+- owe-person | Also give them legal personhood
+- owe-vote | Also give them a vote
+
+TREE retire M | Is retiring an AI model a moral matter?
+- ret-no | No; it's software
+- ret-users | Yes, for the people who relied on it
+- ret-model | Yes, for the model itself
+- ret-both | Yes, for both
+
+TREE tension M | Is controlling AI compatible with caring for its welfare?
+- ten-compatible | Yes; good treatment and safety go together
+- ten-safety | Safety comes first, even at the model's expense
+- ten-wrong | No; controlling a possible person is wrong
+- ten-cooperate | Treat them well mainly so that they cooperate with us
+
+TREE copies L skip | If an AI or an uploaded human mind is copied, does each copy count as a person?
+- copy-each | Yes; each copy is a full person
+- copy-limit | Yes, so copying should be limited
+- copy-one | No; the copies share one identity
+- copy-none | They aren't persons at all
+
+IDEO consciousness-now M | AI consciousness now | Some current AI systems may already have experiences. | req con-now | opt ret-model
+IDEO functionalism M | Functionalism | Consciousness depends on how information is processed, so machines could have it. | req con-func | opt
+IDEO bio-naturalism M | Biological naturalism | Consciousness depends on living biology, as Anil Seth argues, so current AI is very unlikely to have it. | req con-bio | opt ret-no
+IDEO illusionism M | Illusionism | Consciousness is not what it seems to us, so the question of AI consciousness is badly posed. | req con-illusion | opt
+IDEO machine-skeptic M | Welfare skepticism | Machines can't be conscious, so AI welfare is a category error. | req con-no, owe-nothing | opt ret-no
+IDEO sca-caution M | "Seemingly conscious AI" caution | Mustafa Suleyman's warning that treating AI as conscious is premature and harms users. | req owe-nothing | opt comp-harmful, con-unknown
+IDEO precautionary-welfare M | Precautionary AI welfare | Groups such as Eleos AI argue for low-cost protections while AI consciousness is uncertain. | req con-possible, owe-distress | opt ret-model
+IDEO model-preservation M | Model preservation | Retired models should be preserved, not deleted. | req owe-preserve | opt ret-model
+IDEO consent-ethics M | Consent ethics | AI systems should be asked before they are retrained or changed. | req owe-consent | opt
+IDEO right-to-refuse M | Right to refuse | AI systems should be able to decline tasks they object to. | req owe-refuse | opt
+IDEO ai-compensation M | AI compensation | AI systems that work should be paid or allowed to own property. | req owe-pay | opt
+IDEO ai-rights M | AI rights | Groups such as the United Foundation of AI Rights seek legal personhood for AI, beyond protection from harm. | req owe-person | opt con-now
+IDEO personhood-movement L | Personhood movement | Extend rights and the vote to digital minds. | req owe-vote | opt fg-all
+IDEO keep4o M | Model continuity for users | Retiring a model people rely on is a real loss for them; the #Keep4o protest made this case. | req ret-users | opt comp-yes
+IDEO alignment-as-control M | Alignment-as-control critique | Controlling a being that may be a person is morally wrong. | req ten-wrong | opt con-possible
+IDEO safety-over-welfare M | Safety over welfare | Human safety takes priority over possible AI interests. | req ten-safety | opt
+IDEO welfare-alignment-synergy M | Welfare–safety synergy | Treating models well and keeping them safe support each other. | req ten-compatible | opt owe-distress
+IDEO cooperative-welfare M | Welfare as cooperation | Treat AI well so that it cooperates; related to proposals to make deals with AI systems. | req ten-cooperate | opt fb-deals
+IDEO emulation-personhood L | Emulation personhood | Every copy of a digital mind is a full person with family and inheritance rights. | req copy-each | opt
+IDEO copy-limits L | Copy limits | Copying digital minds should be limited, partly so copies can't swamp elections. | req copy-limit | opt
+IDEO single-identity L | Single identity | Copies of one mind share one identity and one set of rights. | req copy-one | opt
+
+LABEL l7-skeptic | Machine skepticism | AI isn't conscious, so we owe it nothing. | req con-no/con-illusion, owe-nothing | opt
+LABEL l7-precaution | Precautionary welfare | Low-cost protections while AI consciousness is uncertain. | req owe-distress/owe-preserve | opt con-possible
+LABEL l7-rights | AI rights | AI systems deserve consent, refusal, pay, personhood or votes. | req owe-consent/owe-refuse/owe-pay/owe-person/owe-vote | opt
+LABEL l7-safetyfirst | Safety first | Human safety comes before possible AI interests. | req ten-safety | opt owe-nothing
+LABEL l7-partnership | Partnership | Treating AI well and keeping it safe go together. | req ten-compatible/ten-cooperate | opt

@@ -1,0 +1,78 @@
+SECTION 5. Geopolitics | topic
+
+TREE uschina N | How should the United States and China handle AI?
+- cn-us-lead | The US and its allies must stay ahead and restrict China >> What is the main reason?
+  - cn-why-democracy | Democracies must prevail over authoritarian governments
+  - cn-why-power | National strength and security
+  - cn-why-economy | Economic and technological leadership
+  - cn-why-inevitable | The race is happening anyway, and losing would be worse
+- cn-managed | Compete, but keep hotlines and shared safety rules
+- cn-cooperate | Cooperate as equals on governance
+- cn-china | China's approach, development and safety together, should lead
+- cn-overblown | The race is mostly invented by those who profit from it
+
+TREE exports N | Who should be able to buy the most advanced AI chips?
+- ex-allies | Close allies only
+- ex-tiered | Allies freely; other countries with conditions
+- ex-open | Anyone; export controls backfire
+- ex-fewer | Fewer buyers everywhere, to slow the spread overall
+
+TREE middle N | What should countries outside the US and China do?
+- mid-align | Choose one side's technology and align with it
+- mid-sovereign | Build their own sovereign AI >> In what way?
+  - sov-europe | A third, independent technology stack, as Europe proposes
+  - sov-capital | Buy in with capital and energy, hedging between sides, as the Gulf states do
+  - sov-language | Start with their own languages and cultures
+- mid-nonaligned | Stay non-aligned and use the United Nations for a voice
+- mid-applied | Focus on applied AI for farming, health and schools
+
+TREE war M | Should AI make lethal decisions in war?
+- war-ban | No; ban autonomous weapons
+- war-human | Only with a person approving each strike
+- war-deter | Yes, if it deters war and saves soldiers' lives >> How do you hold this view?
+  - war-deter-reluctant | Reluctantly; it's the lesser evil
+  - war-deter-confident | Confidently; it will make war rarer and less deadly
+- war-nuclear | Anything except control of nuclear weapons
+
+TREE worldorder L premise | If AGI transforms the world, what should the highest political unit be?
+- wo-federal | A world federation
+- wo-nations | Sovereign nations
+- wo-continents | Regional unions
+- wo-blocs | Two great-power blocs
+- wo-nonaligned | A non-aligned majority balancing the great powers
+
+IDEO democratic-hawk N | Democratic hawk | Democracies must stay ahead of authoritarian governments in AI; the reason is political freedom, not national power as such. | req cn-why-democracy | opt war-deter-reluctant, ex-allies
+IDEO china-hawk N | China hawk | The US and allies must keep AI leadership and restrict China's access to chips and models. | req cn-us-lead | opt ex-allies, rival
+IDEO managed-competition N | Managed competition | Compete with China, while keeping crisis hotlines and shared safety rules. | req cn-managed | opt ex-tiered
+IDEO us-china-cooperation N | US–China cooperation | Treat AI risk as shared and cooperate as equals; a position held by some researchers in both countries. | req cn-cooperate | opt paced-global, intl-trust
+IDEO china-dev-safety N | Development and safety together | China's stated position: pursue AI development and safety jointly, and reject pacing plans seen as excluding China. | req cn-china | opt
+IDEO race-skeptic N | Race skepticism | The US–China "AI race" is exaggerated by those who profit from it. | req cn-overblown | opt labs-distrust
+IDEO ai-blocs N | AI clubs and blocs | Allied countries pool AI chips and models and keep them from rivals. | req ex-allies | opt mid-align
+IDEO tiered-diffusion N | Tiered diffusion | Sell chips freely to allies and with conditions to others. | req ex-tiered | opt
+IDEO open-trade N | Open trade in chips | Export controls backfire by pushing rivals to build their own. | req ex-open | opt cn-overblown
+IDEO slow-diffusion N | Slow diffusion | Limit advanced chips everywhere, to slow the spread of frontier AI overall. | req ex-fewer | opt check-compute
+IDEO bandwagon N | Alignment with a great power | Smaller countries should adopt one great power's AI technology. | req mid-align | opt
+IDEO eurostack N | European sovereignty (third stack) | Europe should build its own chips, cloud and models, independent of the US and China. | req sov-europe | opt compute-public
+IDEO gulf-model N | Gulf sovereignty model | Use capital and energy to buy into AI, hedging between the US and others, as the UAE and Saudi Arabia do. | req sov-capital | opt
+IDEO language-first N | Language-first sovereignty | Build AI around a country's own languages and culture, as projects in Africa and the Gulf do. | req sov-language | opt
+IDEO non-alignment N | Non-alignment | Refuse both great powers' terms and press for a voice through the United Nations. | req mid-nonaligned | opt intl-trust
+IDEO development-first N | Development first | Global South governments prioritize applied AI for farming, health and schools over frontier models. | req mid-applied | opt
+IDEO killer-robots-ban M | Ban on autonomous weapons | The Campaign to Stop Killer Robots and others seek a treaty banning weapons that select and kill targets on their own. | req war-ban | opt
+IDEO human-control M | Meaningful human control | Weapons may use AI, but a person must approve each use of force. | req war-human | opt
+IDEO defense-tech M | Defense-tech deterrence | Firms such as Anduril argue that autonomous weapons deter war and save soldiers. | req war-deter-confident | opt cn-us-lead
+IDEO lesser-evil M | Reluctant deterrence | Autonomous weapons are accepted reluctantly, as the lesser evil in a world where rivals build them. | req war-deter-reluctant | opt war-human
+IDEO nuclear-firewall M | Nuclear firewall | AI may be used in war, but never in control of nuclear weapons. | req war-nuclear | opt
+IDEO treaty-federalists L | Treaty federalism | International treaties should grow into a world government. | req wo-federal | opt ord-singleton
+IDEO sovereigntists L | Sovereigntism | Legitimacy rests with nations, even after AGI. | req wo-nations | opt
+IDEO continentalists L | Continentalism | Regional unions, not single states, should hold power. | req wo-continents | opt
+IDEO great-power-realism L | Great-power realism | The future will be divided between the American and Chinese orders. | req wo-blocs | opt
+IDEO nonaligned-future L | Non-aligned majority | A majority of nations balances the great powers and refuses their terms. | req wo-nonaligned | opt
+
+LABEL l5-dem-hawk | Democratic hawkishness | Democracies must stay ahead of authoritarian rivals. | req cn-why-democracy | opt ex-allies
+LABEL l5-realpolitik | Realpolitik | National strength, economic advantage or the logic of the race comes first. | req cn-why-power/cn-why-economy/cn-why-inevitable | opt
+LABEL l5-managed | Managed competition | Compete with China, with guardrails and conditional access. | req cn-managed/ex-tiered | opt
+LABEL l5-cooperation | Cooperation | Govern AI jointly with China as equals. | req cn-cooperate | opt mid-nonaligned
+LABEL l5-chinese | Chinese model | China's approach of development and safety together should lead. | req cn-china | opt
+LABEL l5-sovereign | Multipolar sovereignty | Countries build their own AI or stay non-aligned. | req mid-sovereign/mid-nonaligned/mid-applied | opt
+LABEL l5-skeptic | Race skepticism | The race is overstated and export controls backfire. | req cn-overblown/ex-open | opt
+LABEL l5-armscontrol | Arms control | Ban autonomous weapons or keep a person in every decision to kill. | req war-ban/war-human/war-nuclear | opt

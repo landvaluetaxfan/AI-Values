@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI values quiz</title>
+<meta name="claude:search" content="A branching quiz that maps a person's positions on artificial intelligence across ten topics, from pace and safety to alignment and the long-term future. Each section has its own color and emblem; the result shows a camp, twelve colored label tiles, a map of the camps with the respondent's position, and a worldview match. Similar in idea to NeoValues or a political compass test.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#111;--muted:#555;--paper:#fff;--sand:#f1efe8;--line:#d9d6cc;--blue:#1f4fd1;--red:#ee4b2b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;line-height:1.05;margin:0;letter-spacing:-.02em}
+main{max-width:560px;margin:0 auto}
+button{font:inherit;cursor:pointer}
+button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.em{width:44px;height:44px;flex:none;border-radius:50%;border:2px solid currentColor;display:flex;align-items:center;justify-content:center}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main id="app">
+<style>
+.band{display:flex;gap:14px;align-items:center;padding:22px 20px}
+.band small{display:block;font-size:13px;font-weight:600}
+.band h1{font-size:clamp(24px,6vw,30px)}
+.bar{height:6px;background:var(--sand)}
+.bar i{display:block;height:100%;background:var(--ink);width:0}
+.qwrap{padding:20px 20px 40px}
+.count{display:block;font-size:13px;opacity:.8}
+.q{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;font-size:clamp(22px,5vw,28px);line-height:1.15;margin:10px 0 18px}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;padding:14px 16px;min-height:48px;background:var(--sand);color:var(--ink);border:2px solid transparent}
+.opt:hover{border-color:var(--ink)}
+.opt.skip{background:none;border-color:var(--line);color:var(--muted)}
+.grid{display:grid;gap:4px}
+.grow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.grow .pick{display:flex;gap:4px}
+.grow button{min-height:44px;padding:8px 10px;border:2px solid var(--line);background:var(--paper);color:var(--ink);font-size:14px}
+.grow button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+@media(max-width:520px){.grow{grid-template-columns:1fr}}
+.cont{margin-top:14px;padding:12px 18px;min-height:44px;border:0;background:var(--ink);color:#fff}
+.cont:disabled{opacity:.35;cursor:default}
+.back{margin-top:18px;background:none;border:2px solid var(--line);color:var(--ink);padding:10px 16px;min-height:44px}
+</style>
+<section id="quiz">
+  <div class="band" id="qband"><div class="em" id="qem"></div><div><small id="sec"></small><span class="count" id="count"></span></div></div>
+  <div class="bar"><i id="prog"></i></div>
+  <div class="qwrap">
+    <div class="q" id="question"></div>
+    <div class="opts" id="opts"></div>
+    <button class="back" id="back" type="button">Previous question</button>
+  </div>
+</section>
+
+<style>
+#result{display:none}
+.camp{background:var(--blue);color:#fff;padding:28px 20px 22px}
+.camp .top{display:flex;gap:16px;align-items:center}
+.camp .em{width:68px;height:68px;background:#fff;color:var(--blue);border:0}
+.camp h1{font-size:clamp(30px,8vw,38px)}
+.camp p{margin:6px 0 0;font-size:15px}
+.camp .sub{margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.35);font-size:14px}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.tile{padding:14px 12px 16px;display:flex;gap:10px;align-items:center;min-height:84px}
+.tile details{flex:1}
+.tile summary{list-style:none;cursor:pointer}
+.tile summary::-webkit-details-marker{display:none}
+.tile small{display:block;font-size:11px;font-weight:600}
+.tile b{display:block;font-family:"Space Grotesk",sans-serif;font-size:16px;line-height:1.1;margin-top:2px}
+.tile p{margin:8px 0 0;font-size:13px;line-height:1.35}
+.sect{padding:22px 20px 0}
+.sect h2{font-size:13px;font-family:Inter,sans-serif;font-weight:600;color:var(--muted);letter-spacing:0;margin-bottom:8px}
+.map{position:relative;width:100%;aspect-ratio:4/3;background:var(--sand);overflow:hidden;font-size:11px;font-weight:600;color:#5d6268}
+.map .ax{position:absolute;background:var(--ink)}
+.map span{position:absolute;white-space:nowrap;transform:translate(-50%,-50%)}
+.map .me{position:absolute;width:16px;height:16px;border-radius:50%;background:var(--red);box-shadow:0 0 0 5px rgba(238,75,43,.25);transform:translate(-50%,-50%)}
+.wv{background:var(--ink);color:#fff;padding:16px 18px}
+.wv small{color:#ffd23f;font-weight:600;font-size:12px}
+.wv h3{font-size:26px;margin-top:2px}
+.wv p{margin:6px 0 0;font-size:14px;color:#ddd}
+.pair{display:flex;gap:12px;flex-wrap:wrap}
+.pair>div{flex:1 1 200px;padding-top:8px}
+.pair small{font-size:12px;color:var(--muted)}
+.pair p{margin:2px 0 0;font-weight:600}
+.topic{border-top:2px solid var(--ink)}
+.topic>summary{padding:12px 0;font-weight:600;cursor:pointer}
+.topic ul{list-style:none;padding:0;margin:0 0 12px;display:grid;gap:6px}
+.topic li details{background:var(--sand);padding:8px 12px}
+.topic li summary{cursor:pointer;font-weight:600}
+.topic li p{margin:6px 0 0;font-size:14px}
+.tag{color:var(--muted);font-size:13px;font-weight:400}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}
+.chips span{background:var(--sand);padding:4px 10px;font-size:13px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+td,th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left}
+.row{display:flex;gap:10px;flex-wrap:wrap;padding:24px 20px 40px}
+.row button{padding:10px 16px;min-height:44px;border:2px solid var(--ink);background:var(--paper);color:var(--ink)}
+.row .main{background:var(--ink);color:#fff}
+.tile.wide{grid-column:1/-1;flex-wrap:wrap;align-items:flex-start}
+.tile.wide details{flex:1 1 200px}
+.strip{flex:1 1 100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-top:4px}
+.strip div{padding:8px 8px 6px;font-size:11px;font-weight:600;line-height:1.2;min-height:46px;display:flex;flex-direction:column;justify-content:space-between}
+.strip i{font-style:normal;font-weight:400;opacity:.85}
+.key{flex:1 1 100%;display:flex;gap:12px;flex-wrap:wrap;font-size:11px}
+.key span::before{content:"";display:inline-block;width:10px;height:10px;margin-right:4px;vertical-align:-1px;background:var(--c);border:1px solid #111}
+.mid .sect:first-child{padding-top:22px}
+@media (min-width:900px){
+  main{max-width:1180px}
+  #quiz{display:grid;grid-template-columns:320px minmax(0,1fr);grid-template-rows:6px auto;min-height:100vh}
+  #quiz .band{grid-row:1/3;flex-direction:column;align-items:flex-start;justify-content:flex-start;padding:48px 32px;gap:20px}
+  #quiz .band .em{width:76px;height:76px}
+  #quiz .band .em svg{width:38px;height:38px}
+  #quiz .band small{font-family:"Space Grotesk",sans-serif;font-size:26px;line-height:1.1;margin-bottom:8px}
+  #quiz .bar{grid-column:2}
+  #quiz .qwrap{grid-column:2;padding:48px 56px 64px;max-width:820px}
+  .q{font-size:32px;margin-bottom:28px}
+  .opt{padding:16px 20px}
+  .grow{grid-template-columns:minmax(0,1fr) auto;padding:8px 0}
+  .camp{padding:44px 48px 32px}
+  .camp h1{font-size:52px}
+  .camp p{font-size:17px;max-width:70ch}
+  .camp .sub{font-size:15px;max-width:90ch}
+  .tiles{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .tile{padding:18px 16px 20px;min-height:104px}
+  .strip{grid-template-columns:repeat(9,minmax(0,1fr))}
+  .mid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:32px;padding:0 48px}
+  .mid .sect{padding:32px 0 0}
+  .side{display:flex;flex-direction:column}
+  .sect{padding:32px 48px 0}
+  .wv h3{font-size:32px}
+  #named{columns:2;column-gap:40px}
+  #named .topic{break-inside:avoid}
+  .row{padding:32px 48px 56px}
+}
+</style>
+<section id="result">
+  <div class="camp" id="archetype"></div>
+  <div class="tiles" id="labels"></div>
+  <div class="mid">
+    <div class="sect"><h2>Where you sit among the camps</h2><div class="map" id="map"></div>
+      <p class="tag" style="margin:6px 0 0">Positions come from your answers on pace and on how centralized control should be.</p></div>
+    <div class="side">
+      <div class="sect"><div class="wv" id="worldview"></div></div>
+      <div class="sect"><div class="pair" id="pair"></div></div>
+    </div>
+  </div>
+  <div class="sect"><h2>Your named positions</h2><div id="named"></div><div id="trajectories"></div>
+    <p class="tag" id="context" style="margin-top:14px"></p>
+    <details class="topic"><summary>All your answers</summary><div id="badges"></div></details>
+    <details class="topic"><summary>Every worldview's score (for testing)</summary><div style="overflow-x:auto"><table id="debug"></table></div></details>
+  </div>
+  <div class="row">
+    <button class="main" id="retake" type="button">Take it again</button>
+    <button id="copy" type="button">Copy result as text</button>
+    <span id="copied" class="tag" style="align-self:center"></span>
+  </div>
+</section>
+</main>
+
+<script>
+{
+const DATA = /*DATA*/;
+// Section colors and emblems (shared by question pages and results)
+const ICON = {
+  you: 'M12 12a4 4 0 1 0 0-8a4 4 0 1 0 0 8M4 21c0-4 3.6-7 8-7s8 3 8 7',
+  beliefs: 'M2 12c3-5 7-7 10-7s7 2 10 7c-3 5-7 7-10 7S5 17 2 12zM12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6',
+  trust: 'M12 3l8 3v6c0 5-3.5 8-8 9c-4.5-1-8-4-8-9V6z',
+  pace: 'M6 3h12M6 21h12M7 3c0 5 10 6 10 9s-10 4-10 9M17 3c0 5-10 6-10 9s10 4 10 9',
+  tech: 'M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0',
+  econ: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M12 7v10',
+  power: 'M12 4v16M8 20h8M4 8h16M4 8l-2 6h4zM20 8l-2 6h4z',
+  geo: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18',
+  society: 'M8 11a3 3 0 1 0 0-6a3 3 0 1 0 0 6M16 11a3 3 0 1 0 0-6a3 3 0 1 0 0 6M2 20c0-3 3-5 6-5s6 2 6 5M12 20c0-3 3-5 6-5s4 2 4 5',
+  moral: 'M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z',
+  future: 'M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6-4.5-4.2 6.1-.7z',
+  align: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M12 7a5 5 0 1 0 0 10a5 5 0 1 0 0-10M12 11v2',
+  epist: 'M4 5h7a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4zM20 5h-7a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h7z',
+  impact: 'M13 2L4 14h7l-1 8 9-12h-7z',
+  camp: 'M12 3l8 3v6c0 5-3.5 8-8 9c-4.5-1-8-4-8-9V6zM9 12l2 2 4-4'
+};
+const SEC = {
+  'About you': ['you', '#1f4fd1', '#fff', 'About you'],
+  'Beliefs': ['beliefs', '#ffd23f', '#111', 'Beliefs'],
+  'Impacts': ['impact', '#e8e4da', '#111', 'Impacts'],
+  'Trust': ['trust', '#111', '#fff', 'Trust'],
+  '1. Pace and safety': ['pace', '#ee4b2b', '#fff', 'Pace and safety'],
+  '2. Technology and openness': ['tech', '#e8e4da', '#111', 'Openness'],
+  '3. Economics and labor': ['econ', '#0f8a5f', '#fff', 'Economics'],
+  '4. Distribution of power': ['power', '#ffd23f', '#111', 'Power'],
+  '5. Geopolitics': ['geo', '#1f4fd1', '#fff', 'Geopolitics'],
+  '6. Society and culture': ['society', '#e8e4da', '#111', 'Society'],
+  '7. Moral status': ['moral', '#ee4b2b', '#fff', 'Moral status'],
+  '8. The human future': ['future', '#111', '#fff', 'The future'],
+  '9. Alignment': ['align', '#0f8a5f', '#fff', 'Alignment'],
+  '10. Epistemics and information': ['epist', '#ffd23f', '#111', 'Epistemics']
+};
+const icon = (k, color, size = 22) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ICON[k]}"></path></svg>`;
+
+// Map axes: positive pace = slower; positive control = more centralized
+const PACE = {accel: -2, differential: -1, steady: -0.6, normal: -0.6, 'frontier-responsible': 0, 'control-not-speed': 0, paced: 1, paused: 1.6, 'asi-ban': 1.6, stop: 2,
+  slowness: -1.2, overblown: -0.6, xrisk: 0.8, 'trans-halt': 1.2, 'trans-open': -0.6, 'mood-excited': -0.8, 'mood-alarmed': 0.8, 'mood-opposed': 1,
+  'pause-datacenter': 1.6, 'bel-cat-high': 0.8, 'bel-cat-low': -0.6, 'jobs-protect': 0.6, 'en-all': -1, 'en-limit': 1.2, 'work-faster': 0.3, 'grow-explosive': -0.6};
+const CTRL = {'rules-federal': 1, 'rules-national': 1, 'rules-intl': 0.6, 'rules-bloc': 0.6, 'rules-few': -1.2, 'rules-w-few': -1.2, 'rules-states': -0.6,
+  'at-nationalize': 1.4, 'at-breakup': 0.4, 'at-open': -1.2, 'at-scale': 0.6, 'compute-public': 1.2, 'compute-intl': 1.2, 'compute-distributed': -1.6, 'compute-private': -0.4,
+  'compute-cap': 0.6, 'open-max': -1.4, 'open-delay': -0.6, 'open-tiered': 0.2, closed: 0.8, nonprolif: 1.4, 'sec-national': 1.2, 'sec-pointless': -1.4,
+  'govai-yes': 0.6, 'govai-plural': -0.6, 'ord-singleton': 1.6, 'ord-multipolar': -1, 'ord-patchwork': -1.6, 'ord-personal': -1.2, 'check-license': 1,
+  'check-international': 1.2, 'check-none': -1.4, 'check-compute': 1, 'gov-trust': 0.6, 'opensource-trust': -0.8, 'cn-us-lead': 0.6, 'ex-allies': 0.6, 'ex-open': -0.8, 'surv-yes': 1.2, 'surv-ban': -0.6, 'surv-ban-all': -0.8};
+const axis = (badges, W) => { const v = badges.filter(b => b in W).map(b => W[b]); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : 0; };
+const toPct = v => 50 + Math.max(-2, Math.min(2, v)) * 21;
+
+const HZ = {N: 'near-term', M: 'mid-term', L: 'long-term'};
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $ = id => document.getElementById(id);
+
+// Flatten the question sections into one sequence.
+const items = [];
+for (const s of DATA.sections) {
+  if (!['beliefs', 'trust', 'topic'].includes(s.kind)) continue;
+  for (const it of s.items) items.push({...it, section: s.name});
+}
+const trees = items.filter(i => i.type === 'tree');
+const grids = items.filter(i => i.type === 'grid');
+
+// badge -> {label, depth, section}
+const info = {};
+for (const t of trees) for (const o of t.options) {
+  info[o.badge] = {label: o.label, depth: 1, section: t.section};
+  for (const s of o.options || []) info[s.badge] = {label: s.label, depth: 2, section: t.section};
+}
+for (const g of grids) for (const r of g.rows) for (const c of g.cols)
+  info[`${r.id}-${c.key}`] = {label: `${r.label}: ${c.label}`, depth: 1, section: g.section};
+const premise = new Set(trees.filter(t => t.premise).flatMap(t => t.options.flatMap(o => [o.badge, ...(o.options || []).map(x => x.badge)])));
+
+let steps = [], idx = 0, pending = null;
+
+const held = () => new Set(steps.flatMap(s => s.badges || [s.badge]).filter(Boolean));
+const gateNo = () => steps.some(s => s.gate && s.value === false);
+
+function visible(i) {
+  const it = items[i];
+  if (it.type === 'tree' && it.deep && gateNo()) return false;
+  const h = held();
+  if (it.if && !it.if.some(b => h.has(b))) return false;
+  if (it.unless && it.unless.some(b => h.has(b))) return false;
+  return true;
+}
+function advance() {
+  idx++;
+  while (idx < items.length && !visible(idx)) idx++;
+  idx < items.length ? render() : finish();
+}
+
+function button(label, cls, fn, badge) {
+  const b = document.createElement('button');
+  b.className = 'opt' + (cls ? ' ' + cls : ''); b.type = 'button'; b.textContent = label;
+  if (badge) b.dataset.badge = badge;
+  b.addEventListener('click', fn);
+  $('opts').append(b);
+}
+
+function render() {
+  const it = items[idx];
+  const [k, bg, fg] = SEC[it.section] || ['you', '#1f4fd1', '#fff'];
+  $('qband').style.background = bg; $('qband').style.color = fg;
+  $('qem').innerHTML = icon(k, fg);
+  $('sec').textContent = it.section;
+  $('count').textContent = `${idx + 1} of ${items.length}`;
+  $('prog').style.width = (idx / items.length * 100) + '%';
+  $('opts').innerHTML = '';
+  if (it.type === 'grid') {
+    $('question').textContent = it.question;
+    const picked = {};
+    const wrap = document.createElement('div'); wrap.className = 'grid';
+    const cont = document.createElement('button');
+    cont.className = 'cont'; cont.type = 'button'; cont.textContent = 'Continue'; cont.disabled = true;
+    for (const r of it.rows) {
+      const row = document.createElement('div'); row.className = 'grow';
+      const name = document.createElement('span'); name.textContent = r.label;
+      const pick = document.createElement('div'); pick.className = 'pick';
+      for (const c of it.cols) {
+        const b = document.createElement('button');
+        b.type = 'button'; b.textContent = c.label; b.setAttribute('aria-pressed', 'false');
+        b.addEventListener('click', () => {
+          picked[r.id] = c.key;
+          for (const x of pick.children) x.setAttribute('aria-pressed', x === b ? 'true' : 'false');
+          cont.disabled = Object.keys(picked).length < it.rows.length;
+        });
+        pick.append(b);
+      }
+      row.append(name, pick); wrap.append(row);
+    }
+    cont.addEventListener('click', () => {
+      steps.push({idx, pending: null, badges: it.rows.map(r => `${r.id}-${picked[r.id]}`)});
+      advance();
+    });
+    $('opts').append(wrap, cont);
+  } else if (it.type === 'gate') {
+    $('question').textContent = it.question;
+    button('Yes, go deeper', '', () => { steps.push({idx, pending: null, gate: true, value: true}); advance(); });
+    button('No, skip ahead', '', () => { steps.push({idx, pending: null, gate: true, value: false}); advance(); });
+  } else {
+    $('question').textContent = pending ? pending.follow_up : it.question;
+    for (const o of (pending ? pending.options : it.options)) button(o.label, '', () => choose(o), o.badge);
+    if (pending && it.skip) button('No view / skip', 'skip', () => choose({badge: null}));
+  }
+  $('back').style.visibility = steps.length ? 'visible' : 'hidden';
+  window.scrollTo(0, 0);
+}
+
+function choose(o) {
+  steps.push({idx, pending, badge: o.badge});
+  if (o.options && o.options.length) { pending = o; render(); return; }
+  pending = null; advance();
+}
+
+$('back').addEventListener('click', () => {
+  const s = steps.pop(); if (!s) return;
+  idx = s.idx; pending = s.pending;
+  $('result').style.display = 'none'; $('quiz').style.display = 'block';
+  render();
+});
+
+const alts = r => r.split('/');
+function score(ideo, h) {
+  const req = ideo.required;
+  const got = req.filter(r => alts(r).some(b => h.has(b))).length;
+  let exact = got === req.length;
+  const spec = exact ? req.reduce((a, r) => a + info[alts(r)[0]].depth, 0) : 0;
+  const opt = ideo.optional.filter(b => h.has(b)).length;
+  // A worldview resting on transformative AI counts for less if the respondent expects it never to arrive.
+  if (h.has('bel-time-never') && req.some(r => premise.has(alts(r)[0])))
+    return {exact: false, got, need: req.length, premise: true, key: [0, got / req.length / 2, 0, opt]};
+  return {exact, got, need: req.length, key: [exact ? 1 : 0, got / req.length, spec, opt]};
+}
+const cmp = (a, b) => { for (let i = 0; i < 4; i++) if (a.key[i] !== b.key[i]) return b.key[i] - a.key[i]; return 0; };
+const hits = (a, h) => a.plus.filter(r => r.split('/').some(b => h.has(b))).length;
+// Short archetypes are pulled toward zero, so 4 of 4 doesn't beat 7 of 8; ties go to more matching answers.
+const arch = (a, h) => (hits(a, h) - a.minus.filter(b => h.has(b)).length) / (a.plus.length + 3) + hits(a, h) / 1000;
+const cover = (a, h) => hits(a, h) / a.plus.length;
+const treeOf = {};
+for (const t of trees) for (const o of t.options) { treeOf[o.badge] = t.id; for (const x of o.options || []) treeOf[x.badge] = t.id; }
+for (const g of grids) for (const r of g.rows) for (const c of g.cols) treeOf[`${r.id}-${c.key}`] = `${g.id}:${r.id}`;
+const hz = s => [...s].map(c => HZ[c]).join(', ');
+
+let lastText = '';
+function finish() {
+  const h = held(), text = [], hb = [...h];
+
+  // Camp and optional type
+  const A = Object.fromEntries(DATA.archetypes.map(a => [a.id, a]));
+  const usc = u => Math.max(...u.members.map(m => arch(A[m], h)));
+  const umbs = [...DATA.umbrellas].sort((x, y) => usc(y) - usc(x));
+  const U = umbs[0];
+  const mem = [...U.members].sort((x, y) => arch(A[y], h) - arch(A[x], h)).map(m => A[m]);
+  const subNamed = cover(mem[0], h) >= 0.6 && arch(mem[0], h) - arch(mem[1], h) >= 0.05;
+  $('archetype').innerHTML = `<div class="top"><div class="em">${icon('camp', '#1f4fd1', 36)}</div>
+    <div><small>Your camp</small><h1>${esc(U.name)}</h1><p>${esc(U.description)}</p></div></div>
+    <div class="sub">${subNamed ? `Your type: <b>${esc(mem[0].name)}</b>. ${esc(mem[0].description)}`
+      : `No single type in this camp fits you clearly. You sit between ${esc(mem[0].name)} and ${esc(mem[1].name)}.`}
+    <br><span style="opacity:.85">Next closest camps: ${esc(umbs[1].name)}; ${esc(umbs[2].name)}</span></div>`;
+  text.push(`Camp: ${U.name}` + (subNamed ? ` (type: ${mem[0].name})` : ` (between ${mem[0].name} and ${mem[1].name})`));
+
+  // Labels: one colored tile per section
+  const secs = [...new Set(DATA.labels.map(l => l.section))].filter(x => x !== 'Impacts');
+  secs.push('Impacts');
+  const IMP = {transform: ['#ee4b2b', '#fff', 'Transformed'], lot: ['#f4a08d', '#111', 'A lot'], modest: ['#fff', '#111', 'Modestly'], little: ['#e8e4da', '#777', 'Barely']};
+  const SHORTDOM = {'imp-sci': 'Science', 'imp-code': 'Software', 'imp-office': 'Office work', 'imp-phys': 'Physical work', 'imp-war': 'Warfare',
+    'imp-media': 'Media', 'imp-edu': 'Education', 'imp-art': 'Creative work', 'imp-gov': 'Government'};
+  const ig = grids.find(g => g.id === 'impact');
+  $('labels').innerHTML = secs.map(sec => {
+    const best = DATA.labels.filter(l => l.section === sec).map(l => ({l, s: score(l, h)})).sort((x, y) => cmp(x.s, y.s))[0];
+    const [k, bg, fg, short] = SEC[sec];
+    text.push(`${short}: ${best.l.name}${best.s.exact ? '' : ' (closest)'}`);
+    if (sec === 'Impacts' && ig) {
+      const cells = ig.rows.map(r => { const c = ig.cols.find(c => h.has(`${r.id}-${c.key}`)); return {r, k: c ? c.key : null}; });
+      const big = cells.filter(c => c.k === 'transform').map(c => SHORTDOM[c.r.id]);
+      if (big.length) text.push(`Transformed by 2035: ${big.join(', ')}`);
+      return `<div class="tile wide" style="background:${bg};color:${fg}"><div class="em">${icon(k, fg)}</div>
+        <details><summary><small>${esc(short)} by 2035${best.s.exact ? '' : ' · closest'}</small><b>${esc(best.l.name)}</b></summary><p>${esc(best.l.description)}</p></details>
+        <div class="strip">${cells.map(c => { const [cb, cf, cl] = IMP[c.k] || ['#ddd', '#555', 'Skipped'];
+          return `<div style="background:${cb};color:${cf};border:1px solid #111">${esc(SHORTDOM[c.r.id])}<i>${cl}</i></div>`; }).join('')}</div></div>`;
+    }
+    return `<div class="tile" style="background:${bg};color:${fg}"><div class="em">${icon(k, fg)}</div>
+      <details><summary><small>${esc(short)}${best.s.exact ? '' : ' · closest'}</small><b>${esc(best.l.name)}</b></summary><p>${esc(best.l.description)}</p></details></div>`;
+  }).join('');
+
+  // Map: camps placed by their members' answers, the respondent by theirs.
+  // Raw averages bunch near the middle, so positions are spread relative to the camps' own range.
+  const SHORT = {accelerationists: 'Accelerationists', optimists: 'Optimists', safety: 'Safety', stop: 'Pause and stop', security: 'Security realists',
+    institutionalists: 'Institutionalists', critics: 'Critics', labor: 'Labor', humanists: 'Humanists', open: 'Open source', sovereignty: 'Sovereigntists',
+    'machine-curious': 'Machine-curious', futurists: 'Futurists'};
+  const raw = DATA.umbrellas.map(u => {
+    const bs = u.members.flatMap(m => A[m].plus.map(r => r.split('/')[0]));
+    return {name: SHORT[u.id] || u.name, px: axis(bs, PACE), cy: axis(bs, CTRL), mine: u === U};
+  });
+  const mean = k => raw.reduce((a, c) => a + c[k], 0) / raw.length;
+  const span = k => Math.max(...raw.map(c => Math.abs(c[k] - mean(k)))) || 1;
+  const mx = mean('px'), sx = span('px'), my = mean('cy'), sy = span('cy');
+  const place = (px, cy) => ({x: 50 + Math.max(-1.15, Math.min(1.15, (px - mx) / sx)) * 38, y: 50 - Math.max(-1.15, Math.min(1.15, (cy - my) / sy)) * 38});
+  const pts = raw.map(c => ({...c, ...place(c.px, c.cy)})).sort((a, b) => a.y - b.y);
+  for (const c of pts) {  // keep labels off the horizontal axis and away from each other
+    if (Math.abs(c.y - 50) < 5) c.y = c.y < 50 ? 44 : 56;
+    for (const o of pts) if (o !== c && o.placed && Math.abs(o.x - c.x) < 24 && Math.abs(o.y - c.y) < 6) c.y = o.y + (c.y >= o.y ? 6 : -6);
+    c.y = Math.min(90, Math.max(10, c.y)); c.x = Math.min(84, Math.max(16, c.x)); c.placed = true;
+  }
+  const me = place(axis(hb, PACE), axis(hb, CTRL));
+  $('map').innerHTML = `<div class="ax" style="left:50%;top:0;bottom:0;width:2px"></div><div class="ax" style="top:50%;left:0;right:0;height:2px"></div>
+    <span style="left:8%;top:53.5%;color:#111">Faster</span><span style="left:92%;top:53.5%;color:#111">Slower</span>
+    <span style="left:50%;top:4%;color:#111;background:var(--sand);padding:0 4px">Central control</span><span style="left:50%;top:96%;color:#111;background:var(--sand);padding:0 4px">Distributed</span>` +
+    pts.map(c => `<span style="left:${c.x}%;top:${c.y}%;background:var(--sand);padding:0 3px;${c.mine ? 'color:#111;font-weight:700' : ''}">${esc(c.name)}</span>`).join('') +
+    `<div class="me" style="left:${Math.min(96, Math.max(4, me.x))}%;top:${Math.min(96, Math.max(4, me.y))}%" role="img" aria-label="Your position"></div>`;
+
+  // The camp farthest from the respondent on the map
+  const far = raw.filter(c => !c.mine).map(c => { const q = place(c.px, c.cy); return {name: DATA.umbrellas.find(u => (SHORT[u.id] || u.name) === c.name).name, dist: Math.hypot(q.x - me.x, q.y - me.y)}; })
+    .sort((a, b) => b.dist - a.dist)[0];
+  text.push(`Farthest camp on the map: ${far.name}`);
+
+  // Worldview
+  const combos = DATA.ideologies.filter(i => i.required.length > 1).map(i => ({i, s: score(i, h)})).sort((x, y) => cmp(x.s, y.s));
+  const top = combos[0];
+  const label = top.s.exact ? 'Exact match' : `Next closest match (${top.s.got}/${top.s.need})`;
+  $('worldview').innerHTML = `<small>Worldview · ${label}</small><h3>${esc(top.i.name)}</h3><p>${esc(top.i.description)}</p>
+    <p>Next: ${combos.slice(1, 3).map(r => `${esc(r.i.name)} ${r.s.got}/${r.s.need}`).join(' · ')}</p>`;
+  text.push(`Worldview: ${top.i.name} (${label})`);
+
+  // Opponents and trajectories
+  const traj = [];
+  for (const t of trees.filter(t => t.later)) {
+    const base = trees.find(x => x.id === t.later);
+    const now = base.options.find(o => h.has(o.badge));
+    const then = t.options.find(o => h.has(o.badge));
+    if (now && then && !then.badge.startsWith('later-same')) traj.push(`${now.label} now → ${then.label.toLowerCase()} later`);
+  }
+  $('pair').innerHTML = `<div style="border-top:4px solid var(--red)"><small>Farthest from you on the map</small><p>${esc(far.name)}</p></div>
+    <div style="border-top:4px solid #0f8a5f"><small>Changes once AI can do most work</small><p>${traj.length ? traj.map(esc).join('<br>') : 'None'}</p></div>`;
+  if (traj.length) text.push('Changes later: ' + traj.join('; '));
+
+  // Named positions, collapsed by topic
+  const named = DATA.ideologies.filter(i => i.required.length === 1 && alts(i.required[0]).some(b => h.has(b)));
+  const bySec = {};
+  for (const i of named) (bySec[i.section] ||= []).push(i);
+  $('named').innerHTML = Object.entries(bySec).map(([sec, list]) =>
+    `<details class="topic"><summary>${esc(SEC[sec] ? SEC[sec][3] : sec)} <span class="tag">· ${list.length} position${list.length > 1 ? 's' : ''}</span></summary><ul>${list.map(i =>
+      `<li><details><summary>${esc(i.name)} <span class="tag">· ${hz(i.horizon)}</span></summary><p>${esc(i.description)}</p></details></li>`).join('')}</ul></details>`).join('');
+  text.push('Named positions: ' + named.map(i => i.name).join('; '));
+  $('trajectories').innerHTML = '';
+  const loc = steps.find(s => s.badge && s.badge.startsWith('loc-'));
+  $('context').textContent = loc && loc.badge !== 'loc-none' ? `Answered from: ${info[loc.badge].label}.` : '';
+  if (top.s.premise) $('context').textContent += ' Your worldview match is weighted down because it rests on transformative AI, which you said you don\'t expect.';
+
+  // All answers and debug
+  const ans = {};
+  for (const s of steps) for (const b of (s.badges || [s.badge])) if (b) (ans[info[b].section] ||= []).push(info[b].label);
+  $('badges').innerHTML = Object.entries(ans).map(([sec, ls]) =>
+    `<div class="tag" style="margin-top:10px">${esc(sec)}</div><div class="chips">${ls.map(l => `<span>${esc(l)}</span>`).join('')}</div>`).join('');
+  $('debug').innerHTML = '<tr><th>Worldview</th><th>Required</th><th>Optional</th></tr>' +
+    combos.map(r => `<tr><td>${esc(r.i.name)}</td><td>${r.s.got}/${r.s.need}${r.s.exact ? ' ✓' : ''}</td><td>${r.s.key[3]}</td></tr>`).join('');
+
+  lastText = text.join('\n');
+  $('prog').style.width = '100%';
+  $('quiz').style.display = 'none'; $('result').style.display = 'block';
+  window.scrollTo(0, 0);
+}
+
+$('retake').addEventListener('click', () => {
+  steps = []; idx = 0; pending = null;
+  $('result').style.display = 'none'; $('quiz').style.display = 'block';
+  render();
+});
+$('copy').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(lastText); $('copied').textContent = 'Copied.'; }
+  catch { $('copied').textContent = 'Copy was blocked; select the text instead.'; }
+});
+
+render();
+}
+</script>
+</body>
+</html>

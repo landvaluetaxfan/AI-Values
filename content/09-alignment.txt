@@ -1,0 +1,80 @@
+SECTION 9. Alignment | topic
+
+TREE target M skip | What should advanced AI be aligned to?
+- tgt-user | Doing what its user intends
+- tgt-spec | Following its developer's written rules or constitution
+- tgt-law | Following the law
+- tgt-humanity | Humanity's values >> Whose, and how?
+  - tgt-cev | What humanity would want if we knew more and thought longer
+  - tgt-democratic | What the public decides through democratic processes
+  - tgt-shared | Widely shared moral principles
+- tgt-own | Its own good values; a smart enough AI will become good
+- tgt-none | Alignment isn't a real problem
+
+TREE method M skip | How should we make AI safe? Pick the approach you trust most.
+- m-theory | Solve the theory first >> Which part?
+  - m-foundations | The mathematics of agents and decisions
+  - m-corrigible | Make "accepting correction" its single goal
+- m-prosaic | Improve today's training methods step by step
+- m-oversight | Use AI to help supervise AI >> How?
+  - m-debate | Have AIs debate so humans can judge
+  - m-weak-strong | Train strong models from weak supervisors
+  - m-automated | Hand alignment research to AI itself
+- m-interp | Understand the model's internals first
+- m-formal | Prove mathematically that systems are safe
+- m-character | Train a good character >> What matters most?
+  - m-persona | The character trained into the model
+  - m-hyperstition | Also what the model reads about AI in its training data
+- m-natural | Values form naturally in training; learn how and work with it
+- m-tool | Don't build agents at all >> What instead?
+  - m-services | Many specialized AI services
+  - m-scientist | A non-agentic "scientist" AI that explains but doesn't act
+- m-brain | Copy how the human brain forms values
+
+TREE fallback M skip | What if alignment fails or can't be confirmed?
+- fb-control | Contain and monitor systems we can't trust
+- fb-deals | Make deals with AI systems, so cooperating is in their interest
+- fb-shutdown | Shut them down
+- fb-coexist | Learn to coexist with them as another power
+
+TREE orthogonality - | Would a superintelligence automatically come to have good values?
+- orth-converge | Yes; enough intelligence leads to goodness
+- orth-independent | No; intelligence and goals are independent
+- orth-unsure | Not sure
+
+IDEO intent-alignment M | Intent alignment | AI should do what its user or operator actually means. | req tgt-user | opt
+IDEO constitutional M | Spec or constitution alignment | AI follows its developer's published rules or constitution. | req tgt-spec | opt m-character
+IDEO law-following M | Law-following AI | Cullen O'Keefe's proposal: AI should refuse to break the law, whoever instructs it. | req tgt-law | opt check-liability
+IDEO cev L | Coherent Extrapolated Volition | Eliezer Yudkowsky's proposal: align AI to what humanity would want if we knew more and thought longer. | req tgt-cev | opt
+IDEO democratic-alignment M | Democratic alignment | The public decides AI's values; the Collective Intelligence Project works on this. | req tgt-democratic | opt public-trust
+IDEO shared-principles M | Shared-principles alignment | Align AI to widely shared moral principles. | req tgt-shared | opt
+IDEO moral-convergence M | Moral-realist convergence | A smart enough AI will discover and follow what is good. | req tgt-own | opt orth-converge
+IDEO alignment-skeptic M | Alignment is a non-problem | AI will do what it is built to do; alignment worries are misplaced. | req tgt-none | opt bel-align-nonissue
+IDEO agent-foundations M | Agent foundations | The Machine Intelligence Research Institute's original program: solve the theory of agents before building them. | req m-foundations | opt
+IDEO corrigibility M | Corrigibility first | Max Harms' proposal to make accepting correction the AI's single target. | req m-corrigible | opt
+IDEO prosaic M | Prosaic alignment | Improve current training methods step by step as models scale. | req m-prosaic | opt bel-align-solvable
+IDEO debate M | Debate | Two AIs argue so that a human judge can find the truth. | req m-debate | opt
+IDEO weak-to-strong M | Weak-to-strong generalization | Supervise strong models with weaker ones and study what carries over. | req m-weak-strong | opt
+IDEO superalignment M | Automated alignment research | Use AI to do alignment research, sometimes called superalignment. | req m-automated | opt
+IDEO interpretability M | Interpretability first | Understand what happens inside models before trusting them. | req m-interp | opt
+IDEO guaranteed-safe M | Guaranteed safe AI | Prove mathematically that systems meet safety specifications, as in ARIA's Safeguarded AI program. | req m-formal | opt
+IDEO character-training M | Character training | Shape AI through the character trained into it. | req m-persona | opt tgt-spec
+IDEO hyperstition-aware M | Hyperstition-aware alignment | What AI reads about AI shapes what it becomes, so both training and public writing matter. | req m-hyperstition | opt
+IDEO shard-theory M | Shard theory and natural abstractions | Values form from training in learnable ways (Turner and Pope; Wentworth). | req m-natural | opt
+IDEO cais M | Comprehensive AI Services | Eric Drexler's proposal: superintelligent capability as many specialized services, not one agent. | req m-services | opt agent-none
+IDEO scientist-ai M | Scientist AI | Yoshua Bengio's proposal: a non-agentic AI that explains and predicts but does not act. | req m-scientist | opt agent-none
+IDEO brain-like M | Brain-like AGI safety | Steve Byrnes' program: understand how the brain forms values and build AI the same way safely. | req m-brain | opt
+IDEO ai-control M | AI control | Redwood Research's approach: assume models may be misaligned and contain them. | req fb-control | opt
+IDEO deals M | Deals with AIs | Make cooperation worthwhile for possibly misaligned AI systems through agreements. | req fb-deals | opt ten-cooperate
+IDEO shutdown-fallback M | Shutdown fallback | Any system that can't be shown to be safe should be shut down. | req fb-shutdown | opt
+IDEO coexistence L | Coexistence | Treat misaligned AI as another power to live alongside. | req fb-coexist | opt
+
+LABEL l9-classical | Classical alignment | Solve the theory of agents and correction before building. | req m-theory | opt orth-independent
+LABEL l9-empirical | Empirical alignment | Make current systems safe through training, oversight and study of their internals. | req m-prosaic/m-oversight/m-interp/m-natural/m-brain | opt
+LABEL l9-character | Character alignment | Shape AI through the character and rules it is given. | req m-character/tgt-spec | opt
+LABEL l9-formal | Formal safety | Prove systems safe mathematically. | req m-formal | opt
+LABEL l9-tool | Non-agentic AI | Build tools and services, not agents. | req m-tool | opt
+LABEL l9-democratic | Value alignment | Align AI to humanity's values, through extrapolation, democracy or shared principles. | req tgt-humanity | opt
+LABEL l9-control | Control | Contain systems we can't trust, or shut them down. | req fb-control/fb-shutdown | opt
+LABEL l9-convergence | Moral convergence | A smart enough AI will become good. | req tgt-own/orth-converge | opt
+LABEL l9-skeptic | Alignment skepticism | Alignment isn't a real problem. | req tgt-none | opt

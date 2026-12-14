@@ -1,0 +1,127 @@
+SECTION 1. Pace and safety | topic
+TREE pace N | How fast should frontier AI development proceed?
+- accel | As fast as possible >> What is the main reason to go fast?
+  - accel-natsec | So that we win the race against rival powers
+  - accel-abundance | Because the benefits (medicine, growth, abundance) are worth it
+  - accel-thermo | Because the growth of intelligence is the purpose of civilization
+  - accel-unconditional | Because the process can't be steered anyway, and shouldn't be
+- differential | Speed up defensive and decentralized technology first, and let the rest follow
+- steady | Keep going at roughly today's pace, with light rules
+- normal | At a normal pace; regulate specific uses, as with any technology >> Why treat it as a normal technology?
+  - normal-tech | It is powerful, but its effects will arrive gradually, like electricity's
+  - normal-hype | Its abilities are overstated by the companies selling it
+- frontier-responsible | Build at the frontier, carefully, so that responsible developers lead >> Why lead from the frontier?
+  - frontier-why-norms | So that safety-minded developers set the norms
+  - frontier-why-democracy | So that democracies stay ahead of authoritarian rivals
+  - frontier-why-benefits | So that the benefits arrive sooner, and safely
+- paced | Slow down when safety can't keep up >> Who should do the pacing?
+  - paced-labs | The companies, through their own safety commitments
+  - paced-democracies | Democratic governments, with independent evaluators inside the labs
+  - paced-global | All major powers together, including China
+- paused | Pause frontier development for now >> How should the pause be enforced?
+  - pause-treaty | An international treaty with verification of computing power
+  - pause-national | National law, even if other countries don't follow
+  - pause-datacenter | A moratorium on building new data centers
+- asi-ban | Allow ordinary AI, but prohibit superintelligence >> For how long?
+  - asi-ban-conditional | Until scientists agree it can be done safely and the public consents
+  - asi-ban-permanent | Permanently
+  - rsi-ban | Ban only AI that improves itself without human involvement
+- stop | Stop frontier AI development entirely >> How?
+  - stop-treaty | A worldwide shutdown backed by international enforcement
+  - stop-activism | Protest and civil disobedience until governments act
+- control-not-speed | Speed is the wrong question; what matters is who controls it and who benefits
+
+TREE pace-later N later=pace unless=bel-time-never | Should the pace change once AI can do most work?
+- later-same-pace | No; the same as now
+- later-pace-faster | Faster
+- later-pace-paced | Slower, when safety can't keep up
+- later-pace-paused | Paused
+- later-pace-stopped | Stopped entirely
+
+TREE worry N | What worries you most about AI right now?
+- xrisk | Losing control of AI altogether >> Which kind of loss of control?
+  - xrisk-takeover | A misaligned AI takes over or kills everyone
+  - xrisk-gradual | Humans slowly lose influence without any single event
+  - xrisk-suffering | AI produces vast suffering, worse than extinction
+- misuse | People using AI to cause mass harm >> Which harm most?
+  - misuse-bio | Engineered pandemics
+  - misuse-cyber | Attacks on computer systems and infrastructure
+  - misuse-info | Disinformation and manipulation of elections
+- power | A small group using AI to seize or entrench power
+- harms | Harms already happening >> Which harm most?
+  - harms-labor | Lost jobs and wages
+  - harms-bias | Bias, surveillance and discrimination
+  - harms-environment | Energy, water and local costs of data centers
+- human-costs | What it does to people: children, relationships, faith and our ability to think
+- rival | A rival power getting ahead
+- overblown | Not much; the risks are overblown >> Why?
+  - overblown-hype | The technology is weaker than claimed
+  - overblown-benefits | The benefits clearly outweigh the risks
+- slowness | That we move too slowly and people suffer for lack of it
+
+TREE oversight N | Who should check whether frontier AI is safe?
+- check-self | The companies themselves
+- check-evals | Independent evaluators and auditors
+- check-license | A national agency that licenses models before release
+- check-international | An international agency, like the one that inspects nuclear programs
+- check-liability | Courts, by making companies pay for harms
+- check-transparency | The public, through required disclosure of tests and incidents
+- check-compute | Regulators who track and control advanced chips
+- check-none | No one in particular; markets will sort it out
+
+TREE transition M premise | If AI comes to do most AI research itself, what should happen?
+- trans-manhattan | One country runs a national project to get there first
+- trans-joint | An international joint project, like CERN
+- trans-maim | Rivals deter each other by threatening to sabotage any bid for dominance
+- trans-tool | Keep AI as tools; don't build autonomous agents
+- trans-halt | Halt before we reach that point
+- trans-open | Spread the capability widely so no one dominates
+
+IDEO eacc N | Effective accelerationism (e/acc) | Founded online in 2022 by Guillaume Verdon and others; holds that the growth of intelligence is civilization's purpose and should be sped up. | req accel-thermo | opt slowness, check-none, markets-trust, bel-align-nonissue
+IDEO techno-optimism N | Techno-optimism | Marc Andreessen's position: AI's benefits in medicine, wealth and science far outweigh its risks, so build fast. | req accel-abundance | opt overblown-benefits, check-none, markets-trust
+IDEO tech-right N | Tech right / AI nationalism | Venture capitalists and officials who pair deregulation with American dominance over China in AI. | req accel-natsec, rival | opt gov-trust, intl-distrust, trans-manhattan
+IDEO landian N | Landian accelerationism | Follows the philosopher Nick Land: technology and capital form one process beyond human control, and human obsolescence is accepted. | req accel-unconditional | opt ai-trust, bel-takeoff-days
+IDEO dacc N | Defensive accelerationism (d/acc) | Vitalik Buterin's 2023 alternative: speed up defensive, decentralized technologies so that offense never outruns defense. | req differential | opt trans-open, opensource-trust, power
+IDEO bloomer N | Bloomer (cautious optimism) | Reid Hoffman's name for cautious optimists who keep building while managing risks along the way. | req steady | opt check-evals, overblown-benefits, bel-cat-modest
+IDEO normal-tech N | AI as normal technology | Arvind Narayanan and Sayash Kapoor's view that AI will spread gradually like electricity; regulate uses, not superintelligence. | req normal-tech | opt bel-takeoff-decades, bel-limit-adoption, check-liability, bel-cat-unknowable
+IDEO hype-critique N | AI hype critique | Emily Bender and Alex Hanna's view that AI's abilities are oversold by companies, and the hype itself does harm. | req normal-hype, overblown-hype | opt bel-time-never, labs-distrust
+IDEO ai-ethics N | AI ethics | Researchers such as Timnit Gebru who focus on present harms: bias, surveillance, labor exploitation and concentrated power. | req harms-bias | opt control-not-speed, check-liability, labs-distrust, bel-align-whose
+IDEO populist-left N | Populist-left moratorium | Senator Sanders and Representative Ocasio-Cortez's 2026 proposal to halt new AI data centers until national safeguards exist. | req pause-datacenter | opt harms-labor, lab-least-all, public-trust
+IDEO local-opposition N | Local data-center opposition | Residents and local officials fighting data centers over power bills, water and land use; several cities have passed moratoriums. | req pause-datacenter, harms-environment | opt public-trust
+IDEO populist-right N | Populist-right humanism | Conservative critics who see AI as a threat to work, family, children and faith, and distrust Big Tech's power. | req human-costs | opt lab-least-all, gov-party-ours, check-liability
+IDEO race-to-top N | Reluctant accelerationism / race to the top | Expects serious risk but argues that careful developers should stay at the frontier so reckless ones don't set the norms. | req frontier-responsible, xrisk | opt bel-cat-moderate, check-evals, labs-mixed
+IDEO conditional N | Conditional commitments (responsible scaling) | Labs commit in advance to safety measures that switch on when models cross capability thresholds (responsible scaling policies). | req paced-labs | opt check-evals, check-self, bel-align-solvable
+IDEO pacing-frontier N | Pacing the frontier | Dario Amodei's September 2026 plan: embedded independent evaluators, common standards among democracies, later global coordination. | req paced-democracies | opt check-evals, rival, gov-trust
+IDEO global-pacing N | Global pacing | Pacing that includes China and other major powers from the start, not only democracies. | req paced-global | opt intl-trust, trans-joint
+IDEO pauseai NM | PauseAI | A movement founded in 2023 calling for an internationally enforced pause on training frontier models. | req pause-treaty | opt xrisk, check-international, intl-trust, public-trust, trans-halt
+IDEO asi-prohibition N | Superintelligence prohibition (2025 statement) | The 2025 superintelligence statement: no superintelligence until there is broad scientific consensus on safety and strong public buy-in. | req asi-ban-conditional | opt xrisk, public-trust
+IDEO asi-ban-law N | Legislative superintelligence ban | An outright legal ban on building superintelligence, as in the bill introduced by Senator Sanders and Representative Casar. | req asi-ban-permanent | opt gov-trust, harms-labor
+IDEO rsi-ban N | Ban on recursive self-improvement | Prohibits AI systems that improve themselves without human involvement, the step many see as most dangerous. | req rsi-ban | opt bel-takeoff-months
+IDEO narrow-path N | A Narrow Path (ControlAI) | ControlAI's plan to prohibit superintelligence, license frontier work and build international institutions to enforce it. | req asi-ban-conditional, check-license | opt trans-joint, check-compute
+IDEO keep-future-human M | Keep the Future Human | Anthony Aguirre's proposal: powerful tool AI yes, autonomous general agents no. | req trans-tool | opt asi-ban-conditional, check-compute
+IDEO miri NM | Shut it down (MIRI) | The Machine Intelligence Research Institute's position (Yudkowsky and Soares): if anyone builds superintelligence, everyone dies, so shut it down worldwide. | req stop-treaty, xrisk-takeover | opt bel-align-veryhard, bel-cat-high, check-compute, trans-halt
+IDEO stopai N | StopAI | Activists who seek a permanent ban and use protest and civil disobedience to press for it. | req stop-activism | opt xrisk-takeover, lab-least-all, public-trust
+IDEO maim M | Deterrence (MAIM) | From Hendrycks, Schmidt and Wang (2025): rivals deter any bid for AI dominance by threatening to sabotage it, as with nuclear deterrence. | req trans-maim | opt rival, gov-trust
+IDEO manhattan M | National Manhattan Project | A government-run crash program to reach advanced AI first, for national security. | req trans-manhattan | opt accel-natsec, rival, gov-trust
+IDEO cern M | International joint project ("CERN for AI") | A multinational project that builds the most advanced AI jointly, so that no one country or company controls it. | req trans-joint | opt intl-trust, paced-global
+IDEO gradual-disempowerment M | Gradual disempowerment | Holds that humans may lose control gradually, as AI replaces the labor and institutions that gave people leverage. | req xrisk-gradual | opt bel-takeoff-years, power
+IDEO s-risk M | Suffering-focused (s-risk) | Focuses on preventing outcomes with vast suffering, which it judges worse than extinction; associated with the Center on Long-Term Risk. | req xrisk-suffering | opt 
+IDEO biosecurity-first N | Biosecurity-first safety | Sees AI help for building biological weapons as the most urgent danger. | req misuse-bio | opt check-evals
+IDEO cyber-first N | Cyber-first safety | Sees AI-driven attacks on software and infrastructure as the most urgent danger. | req misuse-cyber | opt check-evals
+IDEO power-concentration M | AI-enabled coup prevention | Forethought researchers' concern that a small group, such as lab leaders or a head of state, could use AI to seize power. | req power | opt trans-open, control-not-speed, courts-trust
+IDEO heterodox-rationalist N | Heterodox rationalism | Shares the rationalist community's framework but puts the odds of catastrophe well below the most pessimistic estimates. | req xrisk, bel-cat-moderate | opt paced, bel-align-solvable
+IDEO laissez-faire N | Laissez-faire | Leave AI to markets with as little regulation as possible. | req check-none | opt accel, markets-trust, gov-distrust
+IDEO licensing N | Licensing regime | A government agency approves frontier models before release, as drug regulators approve medicines. | req check-license | opt gov-trust
+IDEO iaea-for-ai N | Arms-control internationalism ("IAEA for AI") | An international agency inspects and verifies AI development, modeled on the International Atomic Energy Agency. | req check-international | opt intl-trust, trans-joint
+IDEO liability N | Liability-first | Let courts make developers pay for the harms their systems cause, instead of approving models in advance. | req check-liability | opt courts-trust
+IDEO transparency N | Transparency-only | Require developers to disclose safety tests and report incidents, and leave decisions to the public and markets. | req check-transparency | opt public-trust
+IDEO compute-gov N | Compute governance | Govern AI through its hardware: track advanced chips and control who can use large computing clusters. | req check-compute | opt rival, gov-trust
+
+LABEL l1-accel | Accelerationism | Develop AI as fast as possible. | req accel | opt slowness, check-none
+LABEL l1-dacc | Differential acceleration | Speed up defensive and decentralized technology first. | req differential | opt power
+LABEL l1-steady | Incrementalism | Keep going at about today's pace, or regulate uses as with any technology. | req steady/normal | opt overblown, check-liability
+LABEL l1-responsible | Responsible scaling | Build at the frontier, or slow down through the companies' own commitments. | req frontier-responsible/paced-labs | opt check-evals, check-self
+LABEL l1-pacing | Governed pacing | Slow down through governments, democratic or global. | req paced-democracies/paced-global | opt check-evals, check-license, check-international
+LABEL l1-pause | Pause | Pause frontier development or prohibit superintelligence. | req paused/asi-ban | opt xrisk
+LABEL l1-stop | Abolition | Stop frontier AI development entirely. | req stop | opt xrisk-takeover
+LABEL l1-control | Power-first | The question is who controls AI and who benefits, not how fast it goes. | req control-not-speed | opt power, harms

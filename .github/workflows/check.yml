@@ -1,0 +1,18 @@
+name: Check and build the quiz
+on:
+  push:
+  pull_request:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Parse the content files
+        run: python tools/parse.py content/*.txt > data/quiz.json
+      - name: Check references, reachability and ties
+        run: python tools/check.py data/quiz.json
+      - name: Build the page
+        run: python tools/build.py data/quiz.json web/template.html index.html

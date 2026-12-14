@@ -1,0 +1,102 @@
+SECTION 4. Distribution of power | topic
+
+TREE rules N if=loc-us | Who should write the rules for AI in the United States?
+- rules-federal | One federal rulebook that overrides state laws
+- rules-states | States and cities, experimenting with their own laws
+- rules-courts | Courts, case by case
+- rules-industry | Industry standards bodies
+- rules-intl | International agreements
+- rules-few | As few rules as possible
+
+TREE rules-world N unless=loc-us | Who should write the rules for AI in your country?
+- rules-national | Your own national government
+- rules-bloc | A regional bloc, such as the EU or the African Union
+- rules-adopt | Adopt rules written by the US or the EU instead of writing your own
+- rules-w-intl | International agreements
+- rules-w-few | As few rules as possible
+
+TREE antitrust N | Should the biggest AI companies be broken up or restrained?
+- at-breakup | Yes; separate chips, cloud services and models into different companies
+- at-utility | Regulate them as public utilities
+- at-nationalize | Nationalize the frontier labs >> For what reason?
+  - nat-left | So the gains are shared publicly
+  - nat-security | For national security
+- at-scale | No; scale is needed to compete with rival countries
+- at-open | No; open-source competition will keep them in check
+
+TREE surveillance N | Should police and governments use AI to identify and track people, such as facial recognition in public places?
+- surv-yes | Yes; it makes people safer
+- surv-warrant | Only with a warrant and a court's oversight
+- surv-ban | No; ban it in public places
+- surv-ban-all | No, and ban it for companies and employers too
+
+TREE govai M | Should governments use AI to make decisions about people, such as benefits, policing or sentencing?
+- govai-yes | Yes; it will be fairer and faster
+- govai-assist | Only to assist human officials
+- govai-never | No; decisions about people must be made by people
+- govai-plural | Only systems from several independent providers, so no one controls the state's AI
+
+TREE govai-later M later=govai unless=bel-time-never | Should government use of AI change once AI can do most work?
+- later-same-govai | No; the same as now
+- later-govai-yes | Use it for decisions about people
+- later-govai-assist | Only to assist officials
+- later-govai-never | Keep decisions about people human
+- later-govai-plural | Only from several independent providers
+
+TREE order L premise | If superintelligence is built, how should power be arranged afterwards?
+- ord-singleton | One global authority, to prevent war and races
+- ord-multipolar | Many independent powers checking each other
+- ord-delegates | Councils of aligned AI delegates deliberating on our behalf
+- ord-viatopia | Keep options open, so society can keep correcting its course
+- ord-personal | Every person gets their own superintelligence, aligned to them
+- ord-patchwork | Many small competing jurisdictions that people can leave >> What kind?
+  - patch-charter | Cities run like companies
+  - patch-network | Online communities that become states
+  - patch-monarch | Governed by sovereign chief executives
+- ord-handover | Hand control to AI; humans live well but don't govern
+
+IDEO preemption N | Federal preemption | One national AI rulebook, so companies don't face fifty different state laws. | req rules-federal | opt gov-trust
+IDEO state-labs N | Laboratories of democracy | Let states and cities try different AI laws and learn from each other. | req rules-states | opt gov-distrust
+IDEO common-law N | Common-law governance | Let courts develop AI rules through individual cases. | req rules-courts | opt check-liability
+IDEO industry-standards N | Industry self-governance | Industry bodies set technical standards; governments stay out. | req rules-industry | opt check-self, labs-trust
+IDEO intl-rules N | International rulemaking | AI rules should be set by international agreement. | req rules-intl | opt intl-trust
+IDEO national-rules N | National AI regulation | Each country writes its own AI rules for its own conditions. | req rules-national | opt gov-trust
+IDEO regional-bloc N | Regional rulemaking | A regional bloc, such as the EU or the African Union, writes AI rules for its members. | req rules-bloc | opt
+IDEO rule-taking N | Rule adoption | Smaller countries adopt rules written by larger powers; the EU's global influence through its rules is often called the Brussels effect. | req rules-adopt | opt
+IDEO intl-rules-world N | International rulemaking | AI rules should be set by international agreement. | req rules-w-intl | opt intl-trust
+IDEO minimal-rules-world N | Minimal regulation | Write as few AI rules as possible. | req rules-w-few | opt check-none
+IDEO minimal-rules N | Minimal regulation | Write as few AI rules as possible. | req rules-few | opt check-none, markets-trust
+IDEO neo-brandeis N | Neo-Brandeisian antitrust | Follows Lina Khan's school: break up concentrated control of chips, cloud and models. | req at-breakup | opt lab-least-all
+IDEO utility N | Public-utility regulation | Treat frontier AI firms like electric or phone utilities, with regulated prices and duties. | req at-utility | opt
+IDEO nationalize-left M | Public ownership of AI | Nationalize frontier labs so the public shares in the gains. | req nat-left | opt own-public
+IDEO nationalize-security M | Security nationalization | Bring frontier labs under state control for national security. | req nat-security | opt sec-national, trans-manhattan
+IDEO national-champions N | National champions | Large AI firms are national assets in a race with rival countries. | req at-scale | opt rival, accel-natsec
+IDEO open-competition N | Open-source competition | Open models, not antitrust, will keep the big firms in check. | req at-open | opt open-max
+IDEO algorithmic-gov M | Algorithmic governance | AI decisions in government will be more consistent and fairer than human ones. | req govai-yes | opt ai-trust
+IDEO assisted-gov M | AI-assisted government | AI helps officials, but people make the final decisions. | req govai-assist | opt
+IDEO human-decision M | Human-decision principle | Decisions about people's rights must always be made by people. | req govai-never | opt human-costs
+IDEO multi-provider M | Multiple providers | Governments should buy AI from several independent providers, so no single company controls the state's systems. | req govai-plural | opt power
+IDEO singleton L | Singleton | Nick Bostrom's term for a single world authority, here chosen to prevent war and races. | req ord-singleton | opt intl-trust
+IDEO multipolar L | Multipolar pluralism | Many independent powers, human and AI, keep each other in check. | req ord-multipolar | opt trans-open
+IDEO trusteeship L | Trusteeship idealism | Aligned AI delegates deliberate on behalf of electorates, with transparency and appeals. | req ord-delegates | opt ai-trust
+IDEO viatopia L | Viatopia | Will MacAskill's (Forethought) aim: a society that can keep steering itself toward near-best outcomes. | req ord-viatopia | opt
+IDEO personal-asi L | Personalized superintelligence | Mark Zuckerberg's vision: each person's AI follows their own values, not one central model's. | req ord-personal | opt open-max
+IDEO charter-cities L | Charter cities | Settlements run like companies, where exit is the main way to have a say. | req patch-charter | opt
+IDEO network-state L | Network state | Balaji Srinivasan's idea of online communities that acquire land and become states. | req patch-network | opt
+IDEO neoreaction L | Neoreaction | Curtis Yarvin's view that democracy has failed and polities should be run by sovereign chief executives. | req patch-monarch | opt public-distrust
+
+IDEO public-safety-ai N | Public-safety AI | Police should use AI identification tools to prevent and solve crimes. | req surv-yes | opt gov-trust
+IDEO warrant-requirement N | Warrant requirement | AI identification and tracking only with a warrant and a court's oversight. | req surv-warrant | opt courts-trust
+IDEO facial-recognition-ban N | Facial-recognition ban | Ban AI identification of people in public places; San Francisco banned police use of facial recognition in 2019, and the EU's AI Act restricts it. | req surv-ban | opt
+IDEO privacy-maximalism N | Privacy maximalism | Ban AI identification and tracking by governments, companies and employers alike. | req surv-ban-all | opt harms-bias
+
+LABEL l4-privacy | Civil liberties | Ban or strictly limit AI surveillance of people. | req surv-ban/surv-ban-all | opt surv-warrant, govai-never
+LABEL l4-federalism | Federalism | Let states and cities set their own AI rules. | req rules-states | opt
+LABEL l4-central | National regulation | One national rulebook. | req rules-federal/rules-national | opt
+LABEL l4-antitrust | Antitrust | Break up or regulate the biggest AI companies. | req at-breakup/at-utility | opt
+LABEL l4-nationalize | Nationalization | Bring frontier labs under public ownership. | req at-nationalize | opt
+LABEL l4-champions | National champions | Large AI firms are national assets in a race with rivals. | req at-scale | opt
+LABEL l4-minimal | Minimal state | As few rules as possible; competition does the rest. | req rules-few/rules-w-few/at-open | opt
+LABEL l4-human | Human-centered governance | Decisions about people stay with people. | req govai-never/govai-assist | opt
+LABEL l4-plural | Pluralism | No single provider or power should control AI. | req govai-plural/ord-multipolar | opt
+LABEL l4-intl | Internationalism | Rules set by international agreements or regional blocs. | req rules-intl/rules-w-intl/rules-bloc | opt

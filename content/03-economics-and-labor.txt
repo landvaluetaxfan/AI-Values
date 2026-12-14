@@ -1,0 +1,94 @@
+SECTION 3. Economics and labor | topic
+
+TREE jobs N | If AI takes over much of today's work, what should happen for workers?
+- jobs-market | Let the market adjust; new kinds of work will appear
+- jobs-retrain | Retraining and wage insurance to help people move
+- jobs-protect | Protect jobs by law, with human-only roles and limits on automation
+- jobs-union | Workers should bargain over how AI is used at work
+- jobs-shorter | Share the gains as a shorter working week
+- jobs-ubi | Pay everyone an income, whether or not they work >> How should it be paid for?
+  - ubi-tax | A tax on AI companies or on robots
+  - ubi-fund | A public ownership stake in AI firms
+  - ubi-dividend | Taxes on land, energy and other scarce inputs, paid out as a dividend
+
+TREE ownership M | Who should own the wealth that AI produces?
+- own-private | Whoever builds and invests in it
+- own-windfall | Companies, but they must share windfall profits
+- own-fund | Everyone, through a public wealth fund
+- own-compute | Everyone, through a guaranteed share of computing power
+- own-coop | Workers and users, through cooperatives
+- own-public | The public, through publicly owned AI
+
+TREE ownership-later M later=ownership unless=bel-time-never | Should ownership of AI's wealth change once AI can do most work?
+- later-same-ownership | No; the same as now
+- later-own-private | Whoever builds and invests in it
+- later-own-windfall | Companies, sharing windfall profits
+- later-own-fund | Everyone, through a public wealth fund
+- later-own-compute | Everyone, through a share of computing power
+- later-own-coop | Cooperatives
+- later-own-public | The public, through publicly owned AI
+
+TREE creators N | Should AI companies pay for the books, art and writing they trained on?
+- train-free | No; training is learning, like reading
+- train-optout | No payment, but creators should be able to opt out
+- train-license | Yes, through licensing deals
+- train-consent | Only with consent; training without it should stop
+- train-royalty | Yes, everyone whose data was used should receive ongoing royalties
+
+TREE energy N | Where should the electricity for AI data centers come from?
+- en-all | Every kind of power plant, built as fast as possible
+- en-clean | Only clean sources, such as solar, wind, geothermal and nuclear
+- en-own | Data centers should pay for their own power, so household bills don't rise
+- en-limit | Nowhere; data-center growth should be limited to protect the climate and local communities
+- en-market | Leave it to the market
+
+TREE postlabor L premise | If machines come to do nearly all work, what is the economy for?
+- pl-growth | Endless growth; more is better
+- pl-sufficiency | Enough for everyone, and then stop
+- pl-meaning | Meaning and status, through things people make for each other
+- pl-markets | Markets much as now, with everyone holding a stake
+- pl-georgist | Private ownership, with rents on land and resources taxed and shared
+- pl-common | Common ownership with planning >> Who should do the planning?
+  - pl-plan-democratic | People, through democratic institutions
+  - pl-plan-machine | AI systems
+
+IDEO market-adjustment N | Labor-market optimism | Past technologies created more jobs than they destroyed, and AI will too. | req jobs-market | opt overblown-benefits, own-private
+IDEO retraining N | Transition assistance | Help displaced workers retrain and insure their wages during the change. | req jobs-retrain | opt steady
+IDEO neo-luddism N | Neo-Luddism | Named after the 19th-century weavers who fought machines that cut their pay; protect work from automation by law. | req jobs-protect | opt harms-labor
+IDEO labor-first N | Labor-first | Unions bargain over how AI is deployed, as the Writers Guild of America did in 2023. | req jobs-union | opt harms-labor, labs-distrust
+IDEO left-acc M | Left accelerationism | Nick Srnicek and Alex Williams' 2013 manifesto: full automation, shorter work and a basic income. | req jobs-shorter | opt own-public, accel
+IDEO robot-tax N | Robot tax | Tax the companies or machines that replace workers and pay out the proceeds. | req ubi-tax | opt harms-labor
+IDEO moore-everything M | Moore's Law for Everything | Sam Altman's 2021 essay: a public fund holding shares in AI companies pays every citizen a dividend. | req ubi-fund | opt own-fund
+IDEO geoist-dividend M | Geoist AI dividend | Fund a citizen's dividend by taxing land, energy and other scarce inputs instead of work (a label coined for this quiz). | req ubi-dividend | opt pl-georgist
+IDEO free-markets M | Free-market ownership | Those who build and invest in AI should own its returns. | req own-private | opt jobs-market, check-none
+IDEO windfall M | Windfall clause | Companies pledge in advance to share profits above a very high threshold. | req own-windfall | opt
+IDEO wealth-fund M | Sovereign AI wealth fund | A public fund owns a stake in AI and pays dividends to all citizens. | req own-fund | opt jobs-ubi
+IDEO basic-compute M | Universal basic compute | Everyone receives a guaranteed share of computing power instead of, or alongside, money. | req own-compute | opt
+IDEO data-coops M | Data and worker cooperatives | Workers and users own AI and their data jointly through cooperatives. | req own-coop | opt train-royalty
+IDEO technofeudalism M | Technofeudalism critique | Yanis Varoufakis' argument that tech platforms extract rent like feudal lords; cloud capital should be socialized. | req own-public | opt lab-least-all
+IDEO fair-use N | Training is learning | Training on published work is fair use, like a person learning by reading. | req train-free | opt open-max
+IDEO opt-out N | Creator opt-out | Training may continue, but creators can exclude their work. | req train-optout | opt
+IDEO licensing-market N | Licensed training | AI companies should license the work they train on, as music services license songs. | req train-license | opt
+IDEO creators-rights N | Creators' rights | Training without consent is theft; the 2026 "Stealing Isn't Innovation" campaign is an example. | req train-consent | opt art-theft
+IDEO data-dignity N | Data dignity | Jaron Lanier's proposal that everyone whose data trains AI should be paid for it, continuously. | req train-royalty | opt own-coop
+IDEO abundance-movement L | Abundance movement | Growth is the moral project; delay has real costs. | req pl-growth | opt accel-abundance
+IDEO sufficiency L | Sufficiency movement | Once everyone has enough, more is not better. | req pl-sufficiency | opt
+IDEO post-labor L | Post-labor economics | David Shapiro and others: when wages vanish, the problem becomes distribution and meaning. | req pl-meaning | opt own-fund
+IDEO dividend-socialism L | Dividend socialism | Markets continue, but the public holds a share of all automated industry. | req pl-markets, own-fund | opt
+IDEO georgists L | Georgism | Follows Henry George: private title, with the rental value of land and resources taxed and paid out as a dividend. | req pl-georgist | opt ubi-dividend
+IDEO falc L | Fully Automated Luxury Communism | Aaron Bastani's 2019 vision of democratic common ownership of an automated economy. | req pl-plan-democratic | opt own-public, jobs-shorter
+IDEO machine-planning L | Machine planning | Common ownership with the economy planned by AI. | req pl-plan-machine | opt ai-trust
+
+IDEO energy-dominance N | Energy dominance | Build every kind of power plant to win the AI race; the phrase comes from the Trump administration's energy policy. | req en-all | opt accel-natsec
+IDEO clean-buildout N | Clean buildout | Power AI with clean sources and use its demand to speed up the energy transition. | req en-clean | opt
+IDEO ratepayer-protection N | Ratepayer protection | Data centers should pay for their own power and grid upgrades, so that household electricity bills don't rise. | req en-own | opt
+IDEO climate-limits N | Climate limits | Limit the growth of data centers to protect the climate, water supplies and nearby communities. | req en-limit | opt harms-environment, pause-datacenter
+IDEO market-power N | Market-led power | Let electricity markets decide how data centers are powered. | req en-market | opt check-none
+
+LABEL l3-market | Market capitalism | Private ownership of AI, with markets and retraining handling the change. | req own-private, jobs-market/jobs-retrain | opt
+LABEL l3-dividend | Dividend capitalism | Private enterprise, with AI's gains shared through funds, windfall pledges or compute. | req own-fund/own-windfall/own-compute | opt
+LABEL l3-ubi | Basic income | Pay everyone an income, whether or not they work. | req jobs-ubi | opt
+LABEL l3-labor | Labor protection | Protect jobs by law or through union bargaining. | req jobs-protect/jobs-union | opt train-consent
+LABEL l3-coop | Cooperativism | Workers and users own AI together. | req own-coop | opt jobs-union
+LABEL l3-public | Public ownership | The public owns AI, with planning where needed. | req own-public | opt pl-common
+LABEL l3-georgist | Georgism | Tax land, resources and other scarce inputs and share the proceeds. | req ubi-dividend/pl-georgist | opt
