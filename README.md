@@ -30,3 +30,11 @@ The GitHub Action in `.github/workflows/check.yml` runs the same three steps on 
 3. **Labels.** One category label per section (beliefs, trust and the ten topics), in the quiz's own terms, like the NeoValues badges.
 4. **Overall worldview.** Ideologies that require several answers from different questions, reported as an exact match or "next closest (k/n)". A worldview resting on transformative AI counts for less if you said it will never arrive.
 5. **Named positions and trajectories.** Every answer with a recognized name, and any view you said should change once AI can do most work.
+
+## Optional sections
+
+Three sections sit behind a "go deeper?" gate, and each gate controls only its own section:
+
+- `content/08-human-future.txt`: the deep long-term future.
+- `content/10a-this-year.txt`: this year's specific fights. These questions name 2026 events, so review and update them each year.
+- `content/10b-wider-politics.txt`: politics outside AI. The results compare these answers with the AI answers and note where they break.

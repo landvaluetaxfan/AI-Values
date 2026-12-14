@@ -225,6 +225,9 @@ def main(path):
                 picks += [f"{r['id']}-{random.choice(it['cols'])['key']}" for r in it["rows"]]
                 clicks += len(it["rows"])
                 continue
+            if it["type"] == "gate":
+                deep = random.random() < 0.5
+                continue
             if it["type"] != "tree" or (it.get("deep") and not deep):
                 continue
             o = random.choice(it["options"])

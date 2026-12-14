@@ -1,0 +1,59 @@
+SECTION 11. This year's fights (2026) | topic
+# Questions tied to specific 2026 disputes. Review and refresh these each year.
+GATE this-year | Answer questions about this year's specific fights? (optional, about six questions)
+
+TREE military N deep | Should AI companies be able to refuse military uses of their models, such as mass surveillance or fully autonomous weapons?
+- mil-limits | Yes; companies may set limits on how their models are used
+- mil-gov | No; the elected government decides how the military uses AI
+- mil-law | Limits belong in law passed by legislatures, not in company contracts
+- mil-none | Companies should refuse all military work
+
+TREE chips-china N deep | Should chipmakers be allowed to sell older advanced AI chips, such as Nvidia's H200, to China?
+- chip-no | No
+- chip-cut | Yes, to approved buyers, with the government taking a cut of the sales
+- chip-free | Yes, freely
+
+TREE cn-open N deep | Should Chinese open-weight models, such as Kimi or GLM, be restricted?
+- cno-ban | Yes; restrict them broadly
+- cno-gov | Keep them out of government and critical infrastructure only
+- cno-fine | No; open models from any country are fine
+- cno-american | No; answer them by building better American open models
+
+TREE waico N deep | China launched the World AI Cooperation Organization in July 2026. Should countries join it?
+- waico-yes | Yes
+- waico-no | No
+- waico-both | Join both US-led and China-led AI forums
+- waico-depends | It depends on the terms
+
+TREE pac N deep | AI companies and their executives spent tens of millions of dollars on the 2026 elections. Should that spending be limited?
+- pac-free | No; it is protected political speech
+- pac-disclose | Require full disclosure, but don't cap it
+- pac-cap | Yes; cap it
+
+TREE eu-act N deep if=loc-eu | In 2026 the EU postponed the AI Act's rules for high-risk systems. Was that right?
+- eu-simplify | Yes, and it should simplify further
+- eu-fornow | Yes, as a temporary delay
+- eu-no | No; the rules should have applied on schedule
+- eu-scrap | The AI Act should be repealed
+
+IDEO mil-limits N | Company red lines | AI companies may refuse uses they judge dangerous; in 2026 Anthropic refused to drop its limits on mass surveillance and fully autonomous weapons, and the Pentagon designated it a supply-chain risk. | req mil-limits | opt
+IDEO mil-gov N | Government decides | An elected government, not a company, decides how the military uses AI; the Pentagon took this position in its 2026 dispute with Anthropic. | req mil-gov | opt gov-trust
+IDEO mil-law N | Limits by statute | Limits on military AI should be written into law by legislatures instead of company contracts. | req mil-law | opt
+IDEO mil-none N | No military AI work | AI companies should refuse all military work, as some Google employees demanded in the 2018 protests over Project Maven. | req mil-none | opt war-ban
+IDEO chip-no N | Chip embargo | No advanced AI chips for China, old or new. | req chip-no | opt ex-allies
+IDEO chip-cut N | Managed chip sales | Sell older advanced chips to approved Chinese buyers with a government cut, as under the 2026 H200 arrangement, which gave the United States 25 percent of sales. | req chip-cut | opt
+IDEO chip-free N | Free chip trade | Let chipmakers sell to China freely. | req chip-free | opt ex-open
+IDEO cno-ban N | Chinese model restrictions | Restrict Chinese open-weight models broadly. | req cno-ban | opt
+IDEO cno-gov N | Critical-systems exclusion | Keep Chinese models out of government and critical infrastructure, but allow them elsewhere. | req cno-gov | opt
+IDEO cno-fine N | Open models from anywhere | Open-weight models from any country are fine; in 2026 Hugging Face used a Chinese open model to investigate a breach of its own systems. | req cno-fine | opt open-max
+IDEO cno-american N | American open models | Answer Chinese open models by building better American ones. | req cno-american | opt
+IDEO waico-yes N | WAICO membership | Join the World AI Cooperation Organization, which China launched in July 2026 with 29 founding countries. | req waico-yes | opt
+IDEO waico-no N | Stay out of WAICO | Stay out of China's AI governance body, as Western governments have. | req waico-no | opt
+IDEO waico-both N | Forum hedging | Join both US-led and China-led AI forums. | req waico-both | opt
+IDEO pac-free N | Spending as speech | Political spending by AI companies is protected speech and should not be capped. | req pac-free | opt
+IDEO pac-disclose N | Disclosure | Require full disclosure of AI companies' political spending. | req pac-disclose | opt
+IDEO pac-cap N | Spending limits | Cap political spending by AI companies and their executives. | req pac-cap | opt
+IDEO eu-simplify N | Further simplification | The EU should keep simplifying its AI rules after the 2026 Digital Omnibus postponed the rules for high-risk systems. | req eu-simplify | opt
+IDEO eu-fornow N | Temporary delay | The postponement of the AI Act's high-risk rules was right, but only for now. | req eu-fornow | opt
+IDEO eu-no N | AI Act on schedule | The AI Act's high-risk rules should have applied on schedule. | req eu-no | opt
+IDEO eu-scrap N | Repeal the AI Act | The EU should repeal the AI Act. | req eu-scrap | opt

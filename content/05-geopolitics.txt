@@ -11,6 +11,14 @@ TREE uschina N | How should the United States and China handle AI?
 - cn-china | China's approach, development and safety together, should lead
 - cn-overblown | The race is mostly invented by those who profit from it
 
+TREE lead N | Who should lead the world in AI?
+- lead-us | The United States
+- lead-cn | China
+- lead-democracies | A coalition of democracies
+- lead-eu | Europe
+- lead-un | No single country; govern it together through the United Nations
+- lead-none | No one; AI power should stay spread out
+
 TREE exports N | Who should be able to buy the most advanced AI chips?
 - ex-allies | Close allies only
 - ex-tiered | Allies freely; other countries with conditions
@@ -18,7 +26,10 @@ TREE exports N | Who should be able to buy the most advanced AI chips?
 - ex-fewer | Fewer buyers everywhere, to slow the spread overall
 
 TREE middle N | What should countries outside the US and China do?
-- mid-align | Choose one side's technology and align with it
+- mid-align | Choose one side's technology and align with it >> Which side?
+  - align-us | The United States
+  - align-cn | China
+  - align-terms | Whichever offers better terms
 - mid-sovereign | Build their own sovereign AI >> In what way?
   - sov-europe | A third, independent technology stack, as Europe proposes
   - sov-capital | Buy in with capital and energy, hedging between sides, as the Gulf states do
@@ -47,6 +58,15 @@ IDEO managed-competition N | Managed competition | Compete with China, while kee
 IDEO us-china-cooperation N | US–China cooperation | Treat AI risk as shared and cooperate as equals; a position held by some researchers in both countries. | req cn-cooperate | opt paced-global, intl-trust
 IDEO china-dev-safety N | Development and safety together | China's stated position: pursue AI development and safety jointly, and reject pacing plans seen as excluding China. | req cn-china | opt
 IDEO race-skeptic N | Race skepticism | The US–China "AI race" is exaggerated by those who profit from it. | req cn-overblown | opt labs-distrust
+IDEO lead-us N | American AI leadership | The United States should lead the world in AI. | req lead-us | opt cn-us-lead
+IDEO lead-cn N | Chinese AI leadership | China should lead the world in AI. | req lead-cn | opt cn-china
+IDEO lead-democracies N | Democratic coalition | Democracies should lead in AI together, not one country alone. | req lead-democracies | opt cn-why-democracy
+IDEO lead-eu N | European leadership | Europe should lead in AI as a third pole between the United States and China. | req lead-eu | opt sov-europe
+IDEO lead-un N | UN-centered governance | No single country should lead; AI should be governed together through the United Nations. | req lead-un | opt mid-nonaligned
+IDEO lead-none N | No AI hegemon | No country should lead; AI power should stay spread out. | req lead-none | opt ord-multipolar
+IDEO align-us N | US alignment | Countries outside the two powers should build on American AI. | req align-us | opt
+IDEO align-cn N | China alignment | Countries outside the two powers should build on Chinese AI. | req align-cn | opt
+IDEO align-terms N | Transactional alignment | Countries outside the two powers should take whichever side offers better terms. | req align-terms | opt
 IDEO ai-blocs N | AI clubs and blocs | Allied countries pool AI chips and models and keep them from rivals. | req ex-allies | opt mid-align
 IDEO tiered-diffusion N | Tiered diffusion | Sell chips freely to allies and with conditions to others. | req ex-tiered | opt
 IDEO open-trade N | Open trade in chips | Export controls backfire by pushing rivals to build their own. | req ex-open | opt cn-overblown
@@ -68,11 +88,11 @@ IDEO continentalists L | Continentalism | Regional unions, not single states, sh
 IDEO great-power-realism L | Great-power realism | The future will be divided between the American and Chinese orders. | req wo-blocs | opt
 IDEO nonaligned-future L | Non-aligned majority | A majority of nations balances the great powers and refuses their terms. | req wo-nonaligned | opt
 
-LABEL l5-dem-hawk | Democratic hawkishness | Democracies must stay ahead of authoritarian rivals. | req cn-why-democracy | opt ex-allies
+LABEL l5-dem-hawk | Democratic hawkishness | Democracies must stay ahead of authoritarian rivals. | req cn-why-democracy | opt ex-allies, lead-democracies
 LABEL l5-realpolitik | Realpolitik | National strength, economic advantage or the logic of the race comes first. | req cn-why-power/cn-why-economy/cn-why-inevitable | opt
 LABEL l5-managed | Managed competition | Compete with China, with guardrails and conditional access. | req cn-managed/ex-tiered | opt
 LABEL l5-cooperation | Cooperation | Govern AI jointly with China as equals. | req cn-cooperate | opt mid-nonaligned
-LABEL l5-chinese | Chinese model | China's approach of development and safety together should lead. | req cn-china | opt
+LABEL l5-chinese | Chinese model | China's approach of development and safety together should lead. | req cn-china | opt lead-cn
 LABEL l5-sovereign | Multipolar sovereignty | Countries build their own AI or stay non-aligned. | req mid-sovereign/mid-nonaligned/mid-applied | opt
 LABEL l5-skeptic | Race skepticism | The race is overstated and export controls backfire. | req cn-overblown/ex-open | opt
 LABEL l5-armscontrol | Arms control | Ban autonomous weapons or keep a person in every decision to kill. | req war-ban/war-human/war-nuclear | opt

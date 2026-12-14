@@ -1,0 +1,47 @@
+SECTION 12. Your wider politics | topic
+# General political orientation, used to show where AI views break from wider politics.
+GATE wider-politics | Answer five questions about your politics outside AI? (optional; your answers stay in your browser)
+
+TREE pol-econ N deep | On the economy in general, which comes closest to your view?
+- pe-market | Free markets, with low taxes and light regulation
+- pe-mixed | A mixed economy with a strong safety net
+- pe-left | Much more redistribution and public ownership
+- pe-national | Protect national industry and workers from global competition
+
+TREE pol-social N deep | On social and cultural questions, which comes closest?
+- ps-trad | Traditional values and institutions should be preserved
+- ps-moderate | Change is fine, but it should come slowly
+- ps-prog | Society should keep expanding rights and inclusion
+- ps-lib | The state should stay out of personal life
+
+TREE pol-foreign N deep | In foreign policy, which comes closest?
+- pf-intl | Lead alliances and defend allies
+- pf-restraint | Restraint; avoid foreign entanglements
+- pf-national | National interest first, case by case
+- pf-multi | Work through the United Nations and international law
+
+TREE pol-establish N deep | How do you feel about your country's political establishment?
+- est-defend | It mostly works and should be defended
+- est-reform | It needs reform from within
+- est-outsider | It is broken and needs outsiders to shake it up
+- est-teardown | It should be torn down and rebuilt
+
+TREE pol-climate N deep | How urgent is climate change?
+- clim-top | One of the most urgent problems we face
+- clim-important | Important, among other priorities
+- clim-overstated | Real, but overstated
+- clim-not | Not a real problem
+
+LABEL p-left | Socialist left | Wants much more redistribution and public ownership, with progressive social views. | req pe-left, ps-prog | opt
+LABEL p-left-lib | Left libertarianism | Wants redistribution and public ownership, and a state that stays out of personal life. | req pe-left, ps-lib | opt
+LABEL p-progressive | Progressive liberalism | A mixed economy with a strong safety net, and expanding rights. | req pe-mixed, ps-prog | opt
+LABEL p-centrist | Centrism | A mixed economy, with social change that comes slowly. | req pe-mixed, ps-moderate | opt est-defend, est-reform
+LABEL p-christian-dem | Social conservatism with a safety net | A strong safety net together with traditional values. | req pe-mixed, ps-trad | opt
+LABEL p-conservative | Conservatism | Free markets and traditional values. | req pe-market, ps-trad | opt
+LABEL p-market-liberal | Market liberalism | Free markets with moderate or progressive social views. | req pe-market, ps-prog/ps-moderate | opt
+LABEL p-libertarian | Libertarianism | Free markets and a state that stays out of personal life. | req pe-market, ps-lib | opt
+LABEL p-national-pop | National populism | Protect national industry and workers, keep traditional values, and shake up the establishment. | req pe-national, ps-trad | opt est-outsider, est-teardown
+LABEL p-left-trad | Communitarian left | Redistribution or protection for workers, with traditional social values. | req pe-left, ps-trad | opt
+LABEL p-economic-nationalist | Economic nationalism | Protect national industry and workers, with moderate or progressive social views. | req pe-national, ps-moderate/ps-prog/ps-lib | opt
+LABEL p-socdem | Social democracy | Much more redistribution, with social change that comes slowly. | req pe-left, ps-moderate | opt
+LABEL p-social-liberal | Social liberalism | A mixed economy with a safety net, and a state that stays out of personal life. | req pe-mixed, ps-lib | opt

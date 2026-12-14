@@ -178,6 +178,8 @@ const ICON = {
   align: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M12 7a5 5 0 1 0 0 10a5 5 0 1 0 0-10M12 11v2',
   epist: 'M4 5h7a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4zM20 5h-7a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h7z',
   impact: 'M13 2L4 14h7l-1 8 9-12h-7z',
+  fights: 'M5 21V4h12l-2 4 2 4H5',
+  politics: 'M3 21h18M5 21V11M10 21V11M14 21V11M19 21V11M2 11l10-7 10 7z',
   camp: 'M12 3l8 3v6c0 5-3.5 8-8 9c-4.5-1-8-4-8-9V6zM9 12l2 2 4-4'
 };
 const SEC = {
@@ -194,7 +196,9 @@ const SEC = {
   '7. Moral status': ['moral', '#ee4b2b', '#fff', 'Moral status'],
   '8. The human future': ['future', '#111', '#fff', 'The future'],
   '9. Alignment': ['align', '#0f8a5f', '#fff', 'Alignment'],
-  '10. Epistemics and information': ['epist', '#ffd23f', '#111', 'Epistemics']
+  '10. Epistemics and information': ['epist', '#ffd23f', '#111', 'Epistemics'],
+  "11. This year's fights (2026)": ['fights', '#ee4b2b', '#fff', 'This year'],
+  '12. Your wider politics': ['politics', '#1f4fd1', '#fff', 'Wider politics']
 };
 const icon = (k, color, size = 22) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ICON[k]}"></path></svg>`;
 
@@ -236,11 +240,13 @@ const premise = new Set(trees.filter(t => t.premise).flatMap(t => t.options.flat
 let steps = [], idx = 0, pending = null;
 
 const held = () => new Set(steps.flatMap(s => s.badges || [s.badge]).filter(Boolean));
-const gateNo = () => steps.some(s => s.gate && s.value === false);
+// Each optional section's questions depend only on the gate just before them
+const gateOf = items.map((_, i) => { for (let j = i; j >= 0; j--) if (items[j].type === 'gate') return j; return -1; });
+const gateNo = i => steps.some(s => s.gate && s.idx === gateOf[i] && s.value === false);
 
 function visible(i) {
   const it = items[i];
-  if (it.type === 'tree' && it.deep && gateNo()) return false;
+  if (it.type === 'tree' && it.deep && gateNo(i)) return false;
   const h = held();
   if (it.if && !it.if.some(b => h.has(b))) return false;
   if (it.unless && it.unless.some(b => h.has(b))) return false;
@@ -363,8 +369,29 @@ function finish() {
   text.push(`Camp: ${U.name}` + (subNamed ? ` (type: ${mem[0].name})` : ` (between ${mem[0].name} and ${mem[1].name})`));
 
   // Labels: one colored tile per section
-  const secs = [...new Set(DATA.labels.map(l => l.section))].filter(x => x !== 'Impacts');
-  secs.push('Impacts');
+  const answeredSec = new Set(hb.map(b => info[b] && info[b].section));
+  const WIDE = ['Impacts', '12. Your wider politics'];
+  const secs = [...new Set(DATA.labels.map(l => l.section))].filter(x => !WIDE.includes(x));
+  secs.push(...WIDE.filter(x => x === 'Impacts' || answeredSec.has(x)));
+  // Where AI views break from wider politics: simple counts of answers that lean one way
+  const count = list => list.filter(b => h.has(b)).length;
+  const notes = [];
+  const aiLeft = count(['own-public', 'own-coop', 'own-fund', 'jobs-ubi', 'jobs-union', 'jobs-protect', 'ubi-tax', 'at-breakup', 'nat-left', 'pac-cap']);
+  const aiRight = count(['own-private', 'jobs-market', 'train-free', 'en-market', 'compute-private', 'rules-few', 'check-none', 'pac-free']);
+  if (h.has('pe-market') && aiLeft - aiRight >= 2) notes.push('On the economics of AI you lean further left than you do on the economy in general.');
+  if (h.has('pe-left') && aiRight - aiLeft >= 2) notes.push('On the economics of AI you lean more toward markets than you do on the economy in general.');
+  const aiHawk = count(['cn-us-lead', 'ex-allies', 'sec-national', 'war-deter', 'chip-no', 'lead-us', 'lead-democracies', 'trans-manhattan']);
+  const aiDove = count(['cn-cooperate', 'cn-overblown', 'ex-open', 'war-ban', 'lead-un', 'lead-none', 'waico-yes', 'chip-free']);
+  if ((h.has('pf-restraint') || h.has('pf-multi')) && aiHawk - aiDove >= 2) notes.push('You favor restraint or international law abroad in general, but take a hawkish line on AI and China.');
+  if (h.has('pf-intl') && aiDove - aiHawk >= 2) notes.push('You back strong alliances in general, but take a conciliatory line on AI and China.');
+  const aiTrad = count(['kids-none', 'faith-idol', 'art-no', 'comp-restrict', 'comp-harmful', 'enh-limit', 'suc-faith', 'optout-yes']);
+  const aiProg = count(['kids-free', 'comp-yes', 'art-yes', 'enh-choice', 'sp-fair', 'faith-cocreator']);
+  if ((h.has('ps-prog') || h.has('ps-lib')) && aiTrad - aiProg >= 2) notes.push('You are socially liberal in general, but cautious and traditional about AI in family life, faith and culture.');
+  if (h.has('ps-trad') && aiProg - aiTrad >= 2) notes.push('You hold traditional social views in general, but welcome AI in childhood, art and relationships.');
+  if ((h.has('est-outsider') || h.has('est-teardown')) && count(['gov-trust', 'intl-trust', 'check-license', 'check-international']) >= 2) notes.push("You distrust your country's political establishment, but want governments to oversee AI.");
+  if (h.has('est-defend') && count(['gov-distrust', 'courts-distrust', 'intl-distrust']) >= 2) notes.push('You defend the political establishment in general, but distrust it to make decisions about AI.');
+  if ((h.has('clim-top')) && h.has('en-all')) notes.push('You call climate change one of the most urgent problems, but would power AI with every kind of power plant.');
+  if ((h.has('clim-overstated') || h.has('clim-not')) && (h.has('en-limit') || h.has('en-clean'))) notes.push('You doubt the urgency of climate change, but want AI powered only by clean sources or limited for the climate.');
   const IMP = {transform: ['#ee4b2b', '#fff', 'Transformed'], lot: ['#f4a08d', '#111', 'A lot'], modest: ['#fff', '#111', 'Modestly'], little: ['#e8e4da', '#777', 'Barely']};
   const SHORTDOM = {'imp-sci': 'Science', 'imp-code': 'Software', 'imp-office': 'Office work', 'imp-phys': 'Physical work', 'imp-war': 'Warfare',
     'imp-media': 'Media', 'imp-edu': 'Education', 'imp-art': 'Creative work', 'imp-gov': 'Government'};
@@ -373,6 +400,13 @@ function finish() {
     const best = DATA.labels.filter(l => l.section === sec).map(l => ({l, s: score(l, h)})).sort((x, y) => cmp(x.s, y.s))[0];
     const [k, bg, fg, short] = SEC[sec];
     text.push(`${short}: ${best.l.name}${best.s.exact ? '' : ' (closest)'}`);
+    if (sec === '12. Your wider politics') {
+      if (notes.length) text.push('Breaks from wider politics: ' + notes.join(' '));
+      return `<div class="tile wide" style="background:${bg};color:${fg}"><div class="em">${icon(k, fg)}</div>
+        <details><summary><small>${esc(short)}${best.s.exact ? '' : ' · closest'}</small><b>${esc(best.l.name)}</b></summary><p>${esc(best.l.description)}</p></details>
+        <div style="flex:1 1 100%;font-size:14px;line-height:1.4;margin-top:4px">${notes.length ? '<b style="font-size:13px;display:block;margin-bottom:4px">Where your AI views break from your wider politics</b>' + notes.map(n => `<div style="margin-top:4px">${esc(n)}</div>`).join('')
+          : 'Your AI views line up with your wider politics on the economy, foreign policy, culture and climate.'}</div></div>`;
+    }
     if (sec === 'Impacts' && ig) {
       const cells = ig.rows.map(r => { const c = ig.cols.find(c => h.has(`${r.id}-${c.key}`)); return {r, k: c ? c.key : null}; });
       const big = cells.filter(c => c.k === 'transform').map(c => SHORTDOM[c.r.id]);

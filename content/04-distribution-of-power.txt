@@ -1,7 +1,10 @@
 SECTION 4. Distribution of power | topic
 
 TREE rules N if=loc-us | Who should write the rules for AI in the United States?
-- rules-federal | One federal rulebook that overrides state laws
+- rules-federal | One federal rulebook that overrides state laws >> What kind of federal rulebook?
+  - fed-light | A light national standard, with few obligations on developers
+  - fed-strong | A strong national law with real obligations on developers
+  - fed-floor | A national minimum that states may go beyond
 - rules-states | States and cities, experimenting with their own laws
 - rules-courts | Courts, case by case
 - rules-industry | Industry standards bodies
@@ -56,6 +59,9 @@ TREE order L premise | If superintelligence is built, how should power be arrang
 - ord-handover | Hand control to AI; humans live well but don't govern
 
 IDEO preemption N | Federal preemption | One national AI rulebook, so companies don't face fifty different state laws. | req rules-federal | opt gov-trust
+IDEO fed-light N | Light national standard | One light, uniform national standard that overrides state laws; the White House proposed this to Congress in March 2026. | req fed-light | opt check-none
+IDEO fed-strong N | Strong national standard | One national AI law with real obligations on developers, replacing the patchwork of state laws. | req fed-strong | opt check-license
+IDEO fed-floor N | National floor | A national minimum that states may go beyond, as opponents of preemption in Congress propose. | req fed-floor | opt rules-states
 IDEO state-labs N | Laboratories of democracy | Let states and cities try different AI laws and learn from each other. | req rules-states | opt gov-distrust
 IDEO common-law N | Common-law governance | Let courts develop AI rules through individual cases. | req rules-courts | opt check-liability
 IDEO industry-standards N | Industry self-governance | Industry bodies set technical standards; governments stay out. | req rules-industry | opt check-self, labs-trust

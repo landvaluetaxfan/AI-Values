@@ -1594,7 +1594,22 @@
      "options": [
       {
        "badge": "rules-federal",
-       "label": "One federal rulebook that overrides state laws"
+       "label": "One federal rulebook that overrides state laws",
+       "follow_up": "What kind of federal rulebook?",
+       "options": [
+        {
+         "badge": "fed-light",
+         "label": "A light national standard, with few obligations on developers"
+        },
+        {
+         "badge": "fed-strong",
+         "label": "A strong national law with real obligations on developers"
+        },
+        {
+         "badge": "fed-floor",
+         "label": "A national minimum that states may go beyond"
+        }
+       ]
       },
       {
        "badge": "rules-states",
@@ -1903,6 +1918,41 @@
     },
     {
      "type": "tree",
+     "id": "lead",
+     "horizon": "N",
+     "question": "Who should lead the world in AI?",
+     "skip": false,
+     "deep": false,
+     "options": [
+      {
+       "badge": "lead-us",
+       "label": "The United States"
+      },
+      {
+       "badge": "lead-cn",
+       "label": "China"
+      },
+      {
+       "badge": "lead-democracies",
+       "label": "A coalition of democracies"
+      },
+      {
+       "badge": "lead-eu",
+       "label": "Europe"
+      },
+      {
+       "badge": "lead-un",
+       "label": "No single country; govern it together through the United Nations"
+      },
+      {
+       "badge": "lead-none",
+       "label": "No one; AI power should stay spread out"
+      }
+     ],
+     "premise": false
+    },
+    {
+     "type": "tree",
      "id": "exports",
      "horizon": "N",
      "question": "Who should be able to buy the most advanced AI chips?",
@@ -1938,7 +1988,22 @@
      "options": [
       {
        "badge": "mid-align",
-       "label": "Choose one side's technology and align with it"
+       "label": "Choose one side's technology and align with it",
+       "follow_up": "Which side?",
+       "options": [
+        {
+         "badge": "align-us",
+         "label": "The United States"
+        },
+        {
+         "badge": "align-cn",
+         "label": "China"
+        },
+        {
+         "badge": "align-terms",
+         "label": "Whichever offers better terms"
+        }
+       ]
       },
       {
        "badge": "mid-sovereign",
@@ -3277,6 +3342,320 @@
       {
        "badge": "real-arbiter",
        "label": "A trusted AI should serve as a shared referee"
+      }
+     ],
+     "premise": false
+    }
+   ]
+  },
+  {
+   "name": "11. This year's fights (2026)",
+   "kind": "topic",
+   "items": [
+    {
+     "type": "gate",
+     "id": "this-year",
+     "question": "Answer questions about this year's specific fights? (optional, about six questions)"
+    },
+    {
+     "type": "tree",
+     "id": "military",
+     "horizon": "N",
+     "question": "Should AI companies be able to refuse military uses of their models, such as mass surveillance or fully autonomous weapons?",
+     "skip": false,
+     "deep": true,
+     "options": [
+      {
+       "badge": "mil-limits",
+       "label": "Yes; companies may set limits on how their models are used"
+      },
+      {
+       "badge": "mil-gov",
+       "label": "No; the elected government decides how the military uses AI"
+      },
+      {
+       "badge": "mil-law",
+       "label": "Limits belong in law passed by legislatures, not in company contracts"
+      },
+      {
+       "badge": "mil-none",
+       "label": "Companies should refuse all military work"
+      }
+     ],
+     "premise": false
+    },
+    {
+     "type": "tree",
+     "id": "chips-china",
+     "horizon": "N",
+     "question": "Should chipmakers be allowed to sell older advanced AI chips, such as Nvidia's H200, to China?",
+     "skip": false,
+     "deep": true,
+     "options": [
+      {
+       "badge": "chip-no",
+       "label": "No"
+      },
+      {
+       "badge": "chip-cut",
+       "label": "Yes, to approved buyers, with the government taking a cut of the sales"
+      },
+      {
+       "badge": "chip-free",
+       "label": "Yes, freely"
+      }
+     ],
+     "premise": false
+    },
+    {
+     "type": "tree",
+     "id": "cn-open",
+     "horizon": "N",
+     "question": "Should Chinese open-weight models, such as Kimi or GLM, be restricted?",
+     "skip": false,
+     "deep": true,
+     "options": [
+      {
+       "badge": "cno-ban",
+       "label": "Yes; restrict them broadly"
+      },
+      {
+       "badge": "cno-gov",
+       "label": "Keep them out of government and critical infrastructure only"
+      },
+      {
+       "badge": "cno-fine",
+       "label": "No; open models from any country are fine"
+      },
+      {
+       "badge": "cno-american",
+       "label": "No; answer them by building better American open models"
+      }
+     ],
+     "premise": false
+    },
+    {
+     "type": "tree",
+     "id": "waico",
+     "horizon": "N",
+     "question": "China launched the World AI Cooperation Organization in July 2026. Should countries join it?",
+     "skip": false,
+     "deep": true,
+     "options": [
+      {
+       "badge": "waico-yes",
+       "label": "Yes"
+      },
+      {
+       "badge": "waico-no",
+       "label": "No"
+      },
+      {
+       "badge": "waico-both",
+       "label": "Join both US-led and China-led AI forums"
+      },
+      {
+       "badge": "waico-depends",
+       "label": "It depends on the terms"
+      }
+     ],
+     "premise": false
+    },
+    {
+     "type": "tree",
+     "id": "pac",
+     "horizon": "N",
+     "question": "AI companies and their executives spent tens of millions of dollars on the 2026 elections. Should that spending be limited?",
+     "skip": false,
+     "deep": true,
+     "options": [
+      {
+       "badge": "pac-free",
+       "label": "No; it is protected political speech"
+      },
+      {
+       "badge": "pac-disclose",
+       "label": "Require full disclosure, but don't cap it"
+      },
+      {
+       "badge": "pac-cap",
+       "label": "Yes; cap it"
+      }
+     ],
+     "premise": false
+    },
+    {
+     "type": "tree",
+     "id": "eu-act",
+     "horizon": "N",
+     "question": "In 2026 the EU postponed the AI Act's rules for high-risk systems. Was that right?",
+     "skip": false,
+     "deep": true,
+     "options": [
+      {
+       "badge": "eu-simplify",
+       "label": "Yes, and it should simplify further"
+      },
+      {
+       "badge": "eu-fornow",
+       "label": "Yes, as a temporary delay"
+      },
+      {
+       "badge": "eu-no",
+       "label": "No; the rules should have applied on schedule"
+      },
+      {
+       "badge": "eu-scrap",
+       "label": "The AI Act should be repealed"
+      }
+     ],
+     "premise": false,
+     "if": [
+      "loc-eu"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "12. Your wider politics",
+   "kind": "topic",
+   "items": [
+    {
+     "type": "gate",
+     "id": "wider-politics",
+     "question": "Answer five questions about your politics outside AI? (optional; your answers stay in your browser)"
+    },
+    {
+     "type": "tree",
+     "id": "pol-econ",
+     "horizon": "N",
+     "question": "On the economy in general, which comes closest to your view?",
+     "skip": false,
+     "deep": true,
+     "options": [
+      {
+       "badge": "pe-market",
+       "label": "Free markets, with low taxes and light regulation"
+      },
+      {
+       "badge": "pe-mixed",
+       "label": "A mixed economy with a strong safety net"
+      },
+      {
+       "badge": "pe-left",
+       "label": "Much more redistribution and public ownership"
+      },
+      {
+       "badge": "pe-national",
+       "label": "Protect national industry and workers from global competition"
+      }
+     ],
+     "premise": false
+    },
+    {
+     "type": "tree",
+     "id": "pol-social",
+     "horizon": "N",
+     "question": "On social and cultural questions, which comes closest?",
+     "skip": false,
+     "deep": true,
+     "options": [
+      {
+       "badge": "ps-trad",
+       "label": "Traditional values and institutions should be preserved"
+      },
+      {
+       "badge": "ps-moderate",
+       "label": "Change is fine, but it should come slowly"
+      },
+      {
+       "badge": "ps-prog",
+       "label": "Society should keep expanding rights and inclusion"
+      },
+      {
+       "badge": "ps-lib",
+       "label": "The state should stay out of personal life"
+      }
+     ],
+     "premise": false
+    },
+    {
+     "type": "tree",
+     "id": "pol-foreign",
+     "horizon": "N",
+     "question": "In foreign policy, which comes closest?",
+     "skip": false,
+     "deep": true,
+     "options": [
+      {
+       "badge": "pf-intl",
+       "label": "Lead alliances and defend allies"
+      },
+      {
+       "badge": "pf-restraint",
+       "label": "Restraint; avoid foreign entanglements"
+      },
+      {
+       "badge": "pf-national",
+       "label": "National interest first, case by case"
+      },
+      {
+       "badge": "pf-multi",
+       "label": "Work through the United Nations and international law"
+      }
+     ],
+     "premise": false
+    },
+    {
+     "type": "tree",
+     "id": "pol-establish",
+     "horizon": "N",
+     "question": "How do you feel about your country's political establishment?",
+     "skip": false,
+     "deep": true,
+     "options": [
+      {
+       "badge": "est-defend",
+       "label": "It mostly works and should be defended"
+      },
+      {
+       "badge": "est-reform",
+       "label": "It needs reform from within"
+      },
+      {
+       "badge": "est-outsider",
+       "label": "It is broken and needs outsiders to shake it up"
+      },
+      {
+       "badge": "est-teardown",
+       "label": "It should be torn down and rebuilt"
+      }
+     ],
+     "premise": false
+    },
+    {
+     "type": "tree",
+     "id": "pol-climate",
+     "horizon": "N",
+     "question": "How urgent is climate change?",
+     "skip": false,
+     "deep": true,
+     "options": [
+      {
+       "badge": "clim-top",
+       "label": "One of the most urgent problems we face"
+      },
+      {
+       "badge": "clim-important",
+       "label": "Important, among other priorities"
+      },
+      {
+       "badge": "clim-overstated",
+       "label": "Real, but overstated"
+      },
+      {
+       "badge": "clim-not",
+       "label": "Not a real problem"
       }
      ],
      "premise": false
@@ -4630,6 +5009,45 @@
    ]
   },
   {
+   "id": "fed-light",
+   "horizon": "N",
+   "name": "Light national standard",
+   "description": "One light, uniform national standard that overrides state laws; the White House proposed this to Congress in March 2026.",
+   "section": "4. Distribution of power",
+   "required": [
+    "fed-light"
+   ],
+   "optional": [
+    "check-none"
+   ]
+  },
+  {
+   "id": "fed-strong",
+   "horizon": "N",
+   "name": "Strong national standard",
+   "description": "One national AI law with real obligations on developers, replacing the patchwork of state laws.",
+   "section": "4. Distribution of power",
+   "required": [
+    "fed-strong"
+   ],
+   "optional": [
+    "check-license"
+   ]
+  },
+  {
+   "id": "fed-floor",
+   "horizon": "N",
+   "name": "National floor",
+   "description": "A national minimum that states may go beyond, as opponents of preemption in Congress propose.",
+   "section": "4. Distribution of power",
+   "required": [
+    "fed-floor"
+   ],
+   "optional": [
+    "rules-states"
+   ]
+  },
+  {
    "id": "state-labs",
    "horizon": "N",
    "name": "Laboratories of democracy",
@@ -5111,6 +5529,117 @@
    "optional": [
     "labs-distrust"
    ]
+  },
+  {
+   "id": "lead-us",
+   "horizon": "N",
+   "name": "American AI leadership",
+   "description": "The United States should lead the world in AI.",
+   "section": "5. Geopolitics",
+   "required": [
+    "lead-us"
+   ],
+   "optional": [
+    "cn-us-lead"
+   ]
+  },
+  {
+   "id": "lead-cn",
+   "horizon": "N",
+   "name": "Chinese AI leadership",
+   "description": "China should lead the world in AI.",
+   "section": "5. Geopolitics",
+   "required": [
+    "lead-cn"
+   ],
+   "optional": [
+    "cn-china"
+   ]
+  },
+  {
+   "id": "lead-democracies",
+   "horizon": "N",
+   "name": "Democratic coalition",
+   "description": "Democracies should lead in AI together, not one country alone.",
+   "section": "5. Geopolitics",
+   "required": [
+    "lead-democracies"
+   ],
+   "optional": [
+    "cn-why-democracy"
+   ]
+  },
+  {
+   "id": "lead-eu",
+   "horizon": "N",
+   "name": "European leadership",
+   "description": "Europe should lead in AI as a third pole between the United States and China.",
+   "section": "5. Geopolitics",
+   "required": [
+    "lead-eu"
+   ],
+   "optional": [
+    "sov-europe"
+   ]
+  },
+  {
+   "id": "lead-un",
+   "horizon": "N",
+   "name": "UN-centered governance",
+   "description": "No single country should lead; AI should be governed together through the United Nations.",
+   "section": "5. Geopolitics",
+   "required": [
+    "lead-un"
+   ],
+   "optional": [
+    "mid-nonaligned"
+   ]
+  },
+  {
+   "id": "lead-none",
+   "horizon": "N",
+   "name": "No AI hegemon",
+   "description": "No country should lead; AI power should stay spread out.",
+   "section": "5. Geopolitics",
+   "required": [
+    "lead-none"
+   ],
+   "optional": [
+    "ord-multipolar"
+   ]
+  },
+  {
+   "id": "align-us",
+   "horizon": "N",
+   "name": "US alignment",
+   "description": "Countries outside the two powers should build on American AI.",
+   "section": "5. Geopolitics",
+   "required": [
+    "align-us"
+   ],
+   "optional": []
+  },
+  {
+   "id": "align-cn",
+   "horizon": "N",
+   "name": "China alignment",
+   "description": "Countries outside the two powers should build on Chinese AI.",
+   "section": "5. Geopolitics",
+   "required": [
+    "align-cn"
+   ],
+   "optional": []
+  },
+  {
+   "id": "align-terms",
+   "horizon": "N",
+   "name": "Transactional alignment",
+   "description": "Countries outside the two powers should take whichever side offers better terms.",
+   "section": "5. Geopolitics",
+   "required": [
+    "align-terms"
+   ],
+   "optional": []
   },
   {
    "id": "ai-blocs",
@@ -7440,6 +7969,247 @@
    ]
   },
   {
+   "id": "mil-limits",
+   "horizon": "N",
+   "name": "Company red lines",
+   "description": "AI companies may refuse uses they judge dangerous; in 2026 Anthropic refused to drop its limits on mass surveillance and fully autonomous weapons, and the Pentagon designated it a supply-chain risk.",
+   "section": "11. This year's fights (2026)",
+   "required": [
+    "mil-limits"
+   ],
+   "optional": []
+  },
+  {
+   "id": "mil-gov",
+   "horizon": "N",
+   "name": "Government decides",
+   "description": "An elected government, not a company, decides how the military uses AI; the Pentagon took this position in its 2026 dispute with Anthropic.",
+   "section": "11. This year's fights (2026)",
+   "required": [
+    "mil-gov"
+   ],
+   "optional": [
+    "gov-trust"
+   ]
+  },
+  {
+   "id": "mil-law",
+   "horizon": "N",
+   "name": "Limits by statute",
+   "description": "Limits on military AI should be written into law by legislatures instead of company contracts.",
+   "section": "11. This year's fights (2026)",
+   "required": [
+    "mil-law"
+   ],
+   "optional": []
+  },
+  {
+   "id": "mil-none",
+   "horizon": "N",
+   "name": "No military AI work",
+   "description": "AI companies should refuse all military work, as some Google employees demanded in the 2018 protests over Project Maven.",
+   "section": "11. This year's fights (2026)",
+   "required": [
+    "mil-none"
+   ],
+   "optional": [
+    "war-ban"
+   ]
+  },
+  {
+   "id": "chip-no",
+   "horizon": "N",
+   "name": "Chip embargo",
+   "description": "No advanced AI chips for China, old or new.",
+   "section": "11. This year's fights (2026)",
+   "required": [
+    "chip-no"
+   ],
+   "optional": [
+    "ex-allies"
+   ]
+  },
+  {
+   "id": "chip-cut",
+   "horizon": "N",
+   "name": "Managed chip sales",
+   "description": "Sell older advanced chips to approved Chinese buyers with a government cut, as under the 2026 H200 arrangement, which gave the United States 25 percent of sales.",
+   "section": "11. This year's fights (2026)",
+   "required": [
+    "chip-cut"
+   ],
+   "optional": []
+  },
+  {
+   "id": "chip-free",
+   "horizon": "N",
+   "name": "Free chip trade",
+   "description": "Let chipmakers sell to China freely.",
+   "section": "11. This year's fights (2026)",
+   "required": [
+    "chip-free"
+   ],
+   "optional": [
+    "ex-open"
+   ]
+  },
+  {
+   "id": "cno-ban",
+   "horizon": "N",
+   "name": "Chinese model restrictions",
+   "description": "Restrict Chinese open-weight models broadly.",
+   "section": "11. This year's fights (2026)",
+   "required": [
+    "cno-ban"
+   ],
+   "optional": []
+  },
+  {
+   "id": "cno-gov",
+   "horizon": "N",
+   "name": "Critical-systems exclusion",
+   "description": "Keep Chinese models out of government and critical infrastructure, but allow them elsewhere.",
+   "section": "11. This year's fights (2026)",
+   "required": [
+    "cno-gov"
+   ],
+   "optional": []
+  },
+  {
+   "id": "cno-fine",
+   "horizon": "N",
+   "name": "Open models from anywhere",
+   "description": "Open-weight models from any country are fine; in 2026 Hugging Face used a Chinese open model to investigate a breach of its own systems.",
+   "section": "11. This year's fights (2026)",
+   "required": [
+    "cno-fine"
+   ],
+   "optional": [
+    "open-max"
+   ]
+  },
+  {
+   "id": "cno-american",
+   "horizon": "N",
+   "name": "American open models",
+   "description": "Answer Chinese open models by building better American ones.",
+   "section": "11. This year's fights (2026)",
+   "required": [
+    "cno-american"
+   ],
+   "optional": []
+  },
+  {
+   "id": "waico-yes",
+   "horizon": "N",
+   "name": "WAICO membership",
+   "description": "Join the World AI Cooperation Organization, which China launched in July 2026 with 29 founding countries.",
+   "section": "11. This year's fights (2026)",
+   "required": [
+    "waico-yes"
+   ],
+   "optional": []
+  },
+  {
+   "id": "waico-no",
+   "horizon": "N",
+   "name": "Stay out of WAICO",
+   "description": "Stay out of China's AI governance body, as Western governments have.",
+   "section": "11. This year's fights (2026)",
+   "required": [
+    "waico-no"
+   ],
+   "optional": []
+  },
+  {
+   "id": "waico-both",
+   "horizon": "N",
+   "name": "Forum hedging",
+   "description": "Join both US-led and China-led AI forums.",
+   "section": "11. This year's fights (2026)",
+   "required": [
+    "waico-both"
+   ],
+   "optional": []
+  },
+  {
+   "id": "pac-free",
+   "horizon": "N",
+   "name": "Spending as speech",
+   "description": "Political spending by AI companies is protected speech and should not be capped.",
+   "section": "11. This year's fights (2026)",
+   "required": [
+    "pac-free"
+   ],
+   "optional": []
+  },
+  {
+   "id": "pac-disclose",
+   "horizon": "N",
+   "name": "Disclosure",
+   "description": "Require full disclosure of AI companies' political spending.",
+   "section": "11. This year's fights (2026)",
+   "required": [
+    "pac-disclose"
+   ],
+   "optional": []
+  },
+  {
+   "id": "pac-cap",
+   "horizon": "N",
+   "name": "Spending limits",
+   "description": "Cap political spending by AI companies and their executives.",
+   "section": "11. This year's fights (2026)",
+   "required": [
+    "pac-cap"
+   ],
+   "optional": []
+  },
+  {
+   "id": "eu-simplify",
+   "horizon": "N",
+   "name": "Further simplification",
+   "description": "The EU should keep simplifying its AI rules after the 2026 Digital Omnibus postponed the rules for high-risk systems.",
+   "section": "11. This year's fights (2026)",
+   "required": [
+    "eu-simplify"
+   ],
+   "optional": []
+  },
+  {
+   "id": "eu-fornow",
+   "horizon": "N",
+   "name": "Temporary delay",
+   "description": "The postponement of the AI Act's high-risk rules was right, but only for now.",
+   "section": "11. This year's fights (2026)",
+   "required": [
+    "eu-fornow"
+   ],
+   "optional": []
+  },
+  {
+   "id": "eu-no",
+   "horizon": "N",
+   "name": "AI Act on schedule",
+   "description": "The AI Act's high-risk rules should have applied on schedule.",
+   "section": "11. This year's fights (2026)",
+   "required": [
+    "eu-no"
+   ],
+   "optional": []
+  },
+  {
+   "id": "eu-scrap",
+   "horizon": "N",
+   "name": "Repeal the AI Act",
+   "description": "The EU should repeal the AI Act.",
+   "section": "11. This year's fights (2026)",
+   "required": [
+    "eu-scrap"
+   ],
+   "optional": []
+  },
+  {
    "id": "w-eacc",
    "horizon": "NL",
    "name": "Effective accelerationism (worldview)",
@@ -7514,7 +8284,10 @@
    ],
    "optional": [
     "bel-cn-months",
-    "bel-cn-ahead"
+    "bel-cn-ahead",
+    "chip-no",
+    "mil-gov",
+    "lead-us"
    ]
   },
   {
@@ -7562,7 +8335,10 @@
     "faith-idol",
     "jobs-protect"
    ],
-   "optional": []
+   "optional": [
+    "pe-national",
+    "ps-trad"
+   ]
   },
   {
    "id": "w-pop-left",
@@ -7577,7 +8353,9 @@
     "harms-labor"
    ],
    "optional": [
-    "en-limit"
+    "en-limit",
+    "pe-left",
+    "pac-cap"
    ]
   },
   {
@@ -7625,7 +8403,9 @@
     "at-open",
     "labs-distrust"
    ],
-   "optional": []
+   "optional": [
+    "cno-fine"
+   ]
   },
   {
    "id": "w-geolib",
@@ -7736,7 +8516,10 @@
     "cn-overblown",
     "ex-open"
    ],
-   "optional": []
+   "optional": [
+    "waico-yes",
+    "lead-un"
+   ]
   },
   {
    "id": "w-eurostack",
@@ -7750,7 +8533,10 @@
     "label-all",
     "rules-bloc/rules-intl"
    ],
-   "optional": []
+   "optional": [
+    "lead-eu",
+    "eu-no"
+   ]
   },
   {
    "id": "w-transhumanist",
@@ -7792,7 +8578,12 @@
     "jobs-market",
     "train-free"
    ],
-   "optional": []
+   "optional": [
+    "pe-market",
+    "ps-lib",
+    "fed-light",
+    "pac-free"
+   ]
   },
   {
    "id": "w-dem-socialist",
@@ -7806,7 +8597,10 @@
     "at-breakup",
     "news-public"
    ],
-   "optional": []
+   "optional": [
+    "pe-left",
+    "pac-cap"
+   ]
   },
   {
    "id": "w-abundance",
@@ -7822,7 +8616,8 @@
    ],
    "optional": [
     "en-all",
-    "en-clean"
+    "en-clean",
+    "fed-strong"
    ]
   },
   {
@@ -7908,7 +8703,8 @@
    "optional": [
     "war-deter-reluctant",
     "mood-uneasy",
-    "mood-hopeful"
+    "mood-hopeful",
+    "lead-democracies"
    ]
   },
   {
@@ -8164,7 +8960,9 @@
    "minus": [
     "cn-cooperate",
     "open-max",
-    "ex-open"
+    "ex-open",
+    "chip-free",
+    "waico-yes"
    ]
   },
   {
@@ -8198,7 +8996,8 @@
    "minus": [
     "at-breakup",
     "check-liability",
-    "pause-datacenter"
+    "pause-datacenter",
+    "pac-cap"
    ]
   },
   {
@@ -8214,7 +9013,8 @@
    ],
    "minus": [
     "check-none",
-    "at-scale"
+    "at-scale",
+    "eu-scrap"
    ]
   },
   {
@@ -8243,7 +9043,8 @@
    ],
    "minus": [
     "cn-us-lead",
-    "ex-allies"
+    "ex-allies",
+    "waico-no"
    ]
   },
   {
@@ -8279,7 +9080,8 @@
    ],
    "minus": [
     "labs-trust",
-    "own-private"
+    "own-private",
+    "pac-free"
    ]
   },
   {
@@ -8456,7 +9258,8 @@
    ],
    "minus": [
     "closed",
-    "nonprolif"
+    "nonprolif",
+    "cno-ban"
    ]
   },
   {
@@ -8699,7 +9502,8 @@
    "minus": [
     "war-ban",
     "war-deter-reluctant",
-    "mood-uneasy"
+    "mood-uneasy",
+    "mil-none"
    ]
   },
   {
@@ -8771,7 +9575,8 @@
    ],
    "minus": [
     "check-none",
-    "lab-least-anthropic"
+    "lab-least-anthropic",
+    "mil-gov"
    ]
   },
   {
@@ -9644,7 +10449,8 @@
     "cn-why-democracy"
    ],
    "optional": [
-    "ex-allies"
+    "ex-allies",
+    "lead-democracies"
    ]
   },
   {
@@ -9687,7 +10493,9 @@
    "required": [
     "cn-china"
    ],
-   "optional": []
+   "optional": [
+    "lead-cn"
+   ]
   },
   {
    "id": "l5-sovereign",
@@ -10124,6 +10932,155 @@
    "section": "10. Epistemics and information",
    "required": [
     "real-plural"
+   ],
+   "optional": []
+  },
+  {
+   "id": "p-left",
+   "name": "Socialist left",
+   "description": "Wants much more redistribution and public ownership, with progressive social views.",
+   "section": "12. Your wider politics",
+   "required": [
+    "pe-left",
+    "ps-prog"
+   ],
+   "optional": []
+  },
+  {
+   "id": "p-left-lib",
+   "name": "Left libertarianism",
+   "description": "Wants redistribution and public ownership, and a state that stays out of personal life.",
+   "section": "12. Your wider politics",
+   "required": [
+    "pe-left",
+    "ps-lib"
+   ],
+   "optional": []
+  },
+  {
+   "id": "p-progressive",
+   "name": "Progressive liberalism",
+   "description": "A mixed economy with a strong safety net, and expanding rights.",
+   "section": "12. Your wider politics",
+   "required": [
+    "pe-mixed",
+    "ps-prog"
+   ],
+   "optional": []
+  },
+  {
+   "id": "p-centrist",
+   "name": "Centrism",
+   "description": "A mixed economy, with social change that comes slowly.",
+   "section": "12. Your wider politics",
+   "required": [
+    "pe-mixed",
+    "ps-moderate"
+   ],
+   "optional": [
+    "est-defend",
+    "est-reform"
+   ]
+  },
+  {
+   "id": "p-christian-dem",
+   "name": "Social conservatism with a safety net",
+   "description": "A strong safety net together with traditional values.",
+   "section": "12. Your wider politics",
+   "required": [
+    "pe-mixed",
+    "ps-trad"
+   ],
+   "optional": []
+  },
+  {
+   "id": "p-conservative",
+   "name": "Conservatism",
+   "description": "Free markets and traditional values.",
+   "section": "12. Your wider politics",
+   "required": [
+    "pe-market",
+    "ps-trad"
+   ],
+   "optional": []
+  },
+  {
+   "id": "p-market-liberal",
+   "name": "Market liberalism",
+   "description": "Free markets with moderate or progressive social views.",
+   "section": "12. Your wider politics",
+   "required": [
+    "pe-market",
+    "ps-prog/ps-moderate"
+   ],
+   "optional": []
+  },
+  {
+   "id": "p-libertarian",
+   "name": "Libertarianism",
+   "description": "Free markets and a state that stays out of personal life.",
+   "section": "12. Your wider politics",
+   "required": [
+    "pe-market",
+    "ps-lib"
+   ],
+   "optional": []
+  },
+  {
+   "id": "p-national-pop",
+   "name": "National populism",
+   "description": "Protect national industry and workers, keep traditional values, and shake up the establishment.",
+   "section": "12. Your wider politics",
+   "required": [
+    "pe-national",
+    "ps-trad"
+   ],
+   "optional": [
+    "est-outsider",
+    "est-teardown"
+   ]
+  },
+  {
+   "id": "p-left-trad",
+   "name": "Communitarian left",
+   "description": "Redistribution or protection for workers, with traditional social values.",
+   "section": "12. Your wider politics",
+   "required": [
+    "pe-left",
+    "ps-trad"
+   ],
+   "optional": []
+  },
+  {
+   "id": "p-economic-nationalist",
+   "name": "Economic nationalism",
+   "description": "Protect national industry and workers, with moderate or progressive social views.",
+   "section": "12. Your wider politics",
+   "required": [
+    "pe-national",
+    "ps-moderate/ps-prog/ps-lib"
+   ],
+   "optional": []
+  },
+  {
+   "id": "p-socdem",
+   "name": "Social democracy",
+   "description": "Much more redistribution, with social change that comes slowly.",
+   "section": "12. Your wider politics",
+   "required": [
+    "pe-left",
+    "ps-moderate"
+   ],
+   "optional": []
+  },
+  {
+   "id": "p-social-liberal",
+   "name": "Social liberalism",
+   "description": "A mixed economy with a safety net, and a state that stays out of personal life.",
+   "section": "12. Your wider politics",
+   "required": [
+    "pe-mixed",
+    "ps-lib"
    ],
    "optional": []
   }
