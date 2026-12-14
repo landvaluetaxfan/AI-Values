@@ -661,14 +661,23 @@ const SHARE_URL = '';
 $('sharebtn').addEventListener('click', async () => { $('share').style.display = 'block'; await drawShare(); $('closeshare').focus(); });
 $('closeshare').addEventListener('click', () => { $('share').style.display = 'none'; $('sharebtn').focus(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('share').style.display === 'block') $('closeshare').click(); });
-$('download').addEventListener('click', () => {
-  try {
-    $('card').toBlob(b => {
-      if (!b) { $('sharenote').textContent = 'Download was blocked here; take a screenshot instead.'; return; }
-      const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'ai-values-result.png';
-      document.body.append(a); a.click(); a.remove();
-    });
-  } catch (e) { $('sharenote').textContent = 'Download was blocked here; take a screenshot instead.'; }
+// Downloads: inside Claude's artifact viewer, files go through its downloads capability;
+// on an ordinary website (such as GitHub Pages) a plain download link works.
+const inClaude = !!(window.claude && typeof window.claude.use === 'function');
+const dlReady = inClaude ? Promise.resolve(window.claude.use('downloads')).catch(() => null) : Promise.resolve(null);
+const note = t => { $('sharenote').textContent = t; };
+$('download').addEventListener('click', async () => {
+  const blob = await new Promise(r => { try { $('card').toBlob(r, 'image/png'); } catch (e) { r(null); } });
+  if (!blob) { note('Download is not available here; take a screenshot instead.'); return; }
+  if (inClaude) {
+    const dl = await Promise.race([dlReady, new Promise(r => setTimeout(() => r(null), 4000))]);
+    if (!dl) { note('Download is not available here; take a screenshot instead.'); return; }
+    try { await dl.save({filename: 'ai-values-result.png', data: blob}); note('Saved.'); }
+    catch (e) { note(e && e.code === 'declined' ? 'Download cancelled.' : e && e.code === 'rate_limited' ? 'Please wait a moment, then try again.' : 'Download is not available here; take a screenshot instead.'); }
+    return;
+  }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'ai-values-result.png';
+  document.body.append(a); a.click(); a.remove();
 });
 
 $('retake').addEventListener('click', () => {
