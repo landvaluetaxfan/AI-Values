@@ -73,6 +73,16 @@ LABEL out-gradual | Gradualism | Expects powerful AI to arrive over decades, wit
 LABEL out-fizzler | AI skepticism | Doubts that AI will ever do most human work; in rationalist slang, a "Fizzler". | req bel-time-never | opt bel-cat-low
 LABEL out-agnostic | Agnosticism | Unsure when transformative AI will arrive or how risky it is. | req bel-time-unsure/bel-cat-unsure/bel-cat-unknowable | opt bel-takeoff-unsure
 
+TREE hype - | Is today's AI overhyped?
+- hype-over | Yes, heavily; much of it is a bubble
+- hype-some | Somewhat; real but oversold
+- hype-fair | About right
+- hype-under | No; people still underestimate it
+
+IDEO bubble-view N | AI bubble | Much of today's AI investment and excitement is a bubble that will deflate. | req hype-over | opt
+IDEO oversold N | Real but oversold | AI is useful, but its near-term promise is oversold. | req hype-some | opt
+IDEO underestimated N | Underestimated AI | People still underestimate how capable AI is and how fast it is improving. | req hype-under | opt
+
 SECTION Impacts | beliefs
 GRID impact | By 2035, how much will AI have changed each of these?
 COLS transform: Transformed; lot: A lot; modest: Modestly; little: Barely

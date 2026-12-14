@@ -96,3 +96,26 @@ LABEL l5-chinese | Chinese model | China's approach of development and safety to
 LABEL l5-sovereign | Multipolar sovereignty | Countries build their own AI or stay non-aligned. | req mid-sovereign/mid-nonaligned/mid-applied | opt
 LABEL l5-skeptic | Race skepticism | The race is overstated and export controls backfire. | req cn-overblown/ex-open | opt
 LABEL l5-armscontrol | Arms control | Ban autonomous weapons or keep a person in every decision to kill. | req war-ban/war-human/war-nuclear | opt
+
+TREE treaty N | Which international agreement on AI would you support most?
+- tr-testing | A shared network for testing frontier models
+- tr-military | Limits on military uses, such as autonomous weapons
+- tr-compute | Caps on the computing power used to train models
+- tr-agency | An international agency to inspect AI labs, like the agency that inspects nuclear programs
+- tr-none | None; international agreements on AI won't work
+
+TREE talent N | Should countries recruit AI researchers from abroad?
+- tal-open | Yes; make it easy for them to come
+- tal-allies | Yes, but only from allied countries
+- tal-limit | No; train our own people instead
+- tal-security | Only after strict security screening
+
+IDEO tr-testing N | Shared safety testing | Countries should test frontier models together; Britain and the United States set up government AI safety institutes in 2023, and others followed. | req tr-testing | opt
+IDEO tr-military N | Military AI limits | An international agreement should limit military uses of AI, such as autonomous weapons. | req tr-military | opt war-ban
+IDEO tr-compute N | Compute caps | An international agreement should cap the computing power used to train AI. | req tr-compute | opt
+IDEO tr-agency N | International inspection | An international agency should inspect AI labs, as the International Atomic Energy Agency inspects nuclear programs. | req tr-agency | opt check-international
+IDEO tr-none N | Treaty skepticism | International agreements on AI won't work. | req tr-none | opt
+IDEO tal-open N | Open talent | Countries should make it easy for AI researchers to immigrate. | req tal-open | opt
+IDEO tal-allies N | Allied talent | Recruit AI researchers from allied countries only. | req tal-allies | opt
+IDEO tal-limit N | Homegrown talent | Train domestic AI researchers instead of recruiting abroad. | req tal-limit | opt
+IDEO tal-security N | Screened talent | Recruit AI researchers from abroad only after security screening. | req tal-security | opt

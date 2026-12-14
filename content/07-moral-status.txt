@@ -64,3 +64,14 @@ LABEL l7-precaution | Precautionary welfare | Low-cost protections while AI cons
 LABEL l7-rights | AI rights | AI systems deserve consent, refusal, pay, personhood or votes. | req owe-consent/owe-refuse/owe-pay/owe-person/owe-vote | opt
 LABEL l7-safetyfirst | Safety first | Human safety comes before possible AI interests. | req ten-safety | opt owe-nothing
 LABEL l7-partnership | Partnership | Treating AI well and keeping it safe go together. | req ten-compatible/ten-cooperate | opt
+
+TREE legal-rights M | Should an AI ever be able to hold legal rights, such as owning property or going to court?
+- lr-never | Never
+- lr-corp | Yes, as a legal tool, the way companies can
+- lr-conscious | Only if it is shown to be conscious
+- lr-now | Yes; some AI systems already deserve some rights
+
+IDEO lr-never M | No AI legal rights | AI should never hold legal rights. | req lr-never | opt
+IDEO lr-corp M | AI legal personhood | AI may hold legal rights as a legal tool, the way companies do. | req lr-corp | opt
+IDEO lr-conscious M | Rights upon consciousness | AI should hold legal rights only if it is shown to be conscious. | req lr-conscious | opt
+IDEO lr-now M | AI rights now | Some AI systems already deserve some legal rights. | req lr-now | opt

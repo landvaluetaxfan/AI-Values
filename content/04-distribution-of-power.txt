@@ -106,3 +106,24 @@ LABEL l4-minimal | Minimal state | As few rules as possible; competition does th
 LABEL l4-human | Human-centered governance | Decisions about people stay with people. | req govai-never/govai-assist | opt
 LABEL l4-plural | Pluralism | No single provider or power should control AI. | req govai-plural/ord-multipolar | opt
 LABEL l4-intl | Internationalism | Rules set by international agreements or regional blocs. | req rules-intl/rules-w-intl/rules-bloc | opt
+
+TREE personal-data N | Should AI companies be allowed to train on your personal data, such as your posts and chats?
+- pdat-yes | Yes
+- pdat-optout | Yes, unless you opt out
+- pdat-optin | Only if you opt in
+- pdat-never | Never
+
+TREE courts N | Should courts use AI?
+- ct-research | Only for research and paperwork
+- ct-draft | To draft rulings, with a judge reviewing every word
+- ct-small | To decide small disputes, with a right to appeal to a human judge
+- ct-no | No
+
+IDEO pdat-yes N | Open training data | AI companies may train on public personal data. | req pdat-yes | opt train-free
+IDEO pdat-optout N | Opt-out | AI companies may train on personal data unless people opt out. | req pdat-optout | opt
+IDEO pdat-optin N | Opt-in consent | AI companies may train on personal data only with people's consent. | req pdat-optin | opt train-consent
+IDEO pdat-never N | No personal data | AI companies should never train on personal data. | req pdat-never | opt
+IDEO ct-research N | Court support tools | Courts may use AI for research and paperwork only. | req ct-research | opt
+IDEO ct-draft N | AI-drafted rulings | Judges may use AI to draft rulings, reviewing every word. | req ct-draft | opt
+IDEO ct-small N | AI small-claims courts | AI may decide small disputes, with an appeal to a human judge. | req ct-small | opt
+IDEO ct-no N | Human courts | Courts should not use AI. | req ct-no | opt govai-never

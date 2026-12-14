@@ -68,3 +68,24 @@ LABEL l2-closed | Secured frontier | Keep frontier models closed and secured lik
 LABEL l2-decentral | Decentralism | Spread computing power among many small owners. | req compute-distributed | opt
 LABEL l2-public | Public infrastructure | Computing power held by governments or international institutions. | req compute-public/compute-intl | opt
 LABEL l2-tool | Tool AI | AI should advise, or act only with a person's approval. | req agent-none/agent-human | opt
+
+TREE open-science N | Should AI research findings be published openly?
+- os-all | Yes, all of it
+- os-safety | Publish safety research, but keep dangerous capability research private
+- os-delay | Publish after a delay, once the risks are understood
+- os-secret | No; companies and governments should keep it private
+
+TREE agent-money N | Should AI agents be allowed to spend money, sign contracts or hire people on your behalf?
+- am-free | Yes, freely, within limits you set
+- am-approve | Yes, but a person must approve each action
+- am-small | Only for small, routine purchases
+- am-no | No
+
+IDEO os-all N | Open science | All AI research should be published openly. | req os-all | opt open-max
+IDEO os-safety N | Selective publication | Publish safety research, but keep dangerous capability research private. | req os-safety | opt
+IDEO os-delay N | Delayed publication | Publish AI research once its risks are understood. | req os-delay | opt
+IDEO os-secret N | Research secrecy | AI research should be kept private by the companies and governments that do it. | req os-secret | opt sec-national
+IDEO am-free M | Agent autonomy | AI agents may act for people in the economy freely, within limits the person sets. | req am-free | opt
+IDEO am-approve M | Human sign-off | A person must approve each economic action an AI agent takes. | req am-approve | opt
+IDEO am-small M | Limited agent spending | AI agents may make only small, routine purchases. | req am-small | opt
+IDEO am-no M | No economic agents | AI agents should not spend money, sign contracts or hire people. | req am-no | opt

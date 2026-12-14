@@ -17,115 +17,42 @@ TREE succession L premise | If AI comes to surpass humanity, would it be accepta
 - suc-faith | No; humans have a unique place in creation
 - suc-human | No; human values must stay in charge
 
-TREE family L premise | If AI makes the resources beyond Earth reachable, what should humanity do with them?
-- fam-settlers | Claim and settle them, early
-- fam-stewards | Protect and conserve them
-- fam-holders | Divide them into individual shares that people own and trade
-- fam-builders | Use them for common projects and public goods
-- fam-inclusionists | First decide who counts: future generations and digital minds deserve a say
-- fam-deferrers | Wait and reflect before doing anything irreversible
+TREE family L premise | Suppose AI makes travel and mining in space cheap. What should happen to the resources beyond Earth, such as asteroids and other planets?
+- fam-settlers | Settle and use them as soon as we can
+- fam-stewards | Protect most of them and use them only with great care
+- fam-holders | Let people and companies own and trade them
+- fam-builders | Use them for shared public projects
+- fam-deferrers | Wait until we understand the consequences before using them
 
-GATE deep-future | Go deeper into the long-term future? (about five more questions)
+GATE deep-future | Answer four more questions about the far future? (optional)
 
-TREE settlers-detail L deep skip if=fam-settlers | Settlers disagree over speed, priority and risk. Which comes closest to you?
-- g-frontier-pioneers | Early access to distant sites, with self-government
-- g-probe-lobby | Legal certainty for the industries that build interstellar probes
-- g-homestead-migrants | Individual titles for households
-- g-industrial-expanders | Early allocation to self-reproducing industry
-- g-planetary-colonists | Long-term settlement on planetary surfaces
-- g-risk-acceptors | Ambitious exploration, accepting risk
-- g-legacy-builders | Projects that last for generations
-- g-claim-first | Defend first-come claims against later changes
-- g-speed-pragmatists | Expansion staged to match capacity
-- g-rapid-distributors | Put released claims to use quickly
+TREE reach L deep | How far into space should humanity, and whatever comes after it, eventually spread?
+- reach-all | As far as possible, as soon as possible
+- reach-galaxy | Across our own galaxy, but leave the rest alone
+- reach-near | Stay near home and study the rest before touching it
+- reach-none | Nowhere; leave space untouched
 
-TREE stewards-detail L deep skip if=fam-stewards | Stewards disagree over permanent bans versus monitored settlement. Which comes closest to you?
-- g-preserve-keepers | Binding sanctuaries, with penalties for destruction
-- g-near-space | Modest, regulated exploration nearby only
-- g-wilderness | Unmodified environments protected for their own sake
-- g-eco-guardians | Surveys before engineering any world that might hold life
-- g-cautious-neighbors | Controls on spillover harms, with consultation and liability
-- g-heritage | Preservation of cultural records and heritage
-- g-observers | Study before intervening
-- g-min-footprint | Low-impact, monitored habitation
-- g-intergenerational | Reserves and periodic review instead of irreversible decisions
-- g-slow-settlers | Expansion only once knowledge triggers and sunset reviews are credible
-
-TREE holders-detail L deep skip if=fam-holders | Holders disagree over free markets versus family, community and waiting-period limits. Which comes closest to you?
-- g-equal-share | Equal initial shares, with no privilege for incumbents
-- g-open-exchange | Liquid, transparent trading, with no transfer limits
-- g-kin-holders | Shares managed by families, with inheritance protected
-- g-speculators | Liquid markets in future claims
-- g-community-holders | Voluntary cooperative ownership
-- g-private-ventures | Resource rights joined to private industry
-- g-pledge-givers | Shares pledged to moral causes through trusts
-- g-waiting-period | Cooling-off periods and anti-manipulation rules
-- g-anti-pooling | No mandatory pooled trusts
-- g-direct-use | Easy tools to use shares directly for projects
-
-TREE builders-detail L deep skip if=fam-builders | Builders disagree over expert planning versus participatory control. Which comes closest to you?
-- g-public-works | Shared infrastructure funded by public projects
-- g-research-funders | Openly tested, independently verified science
-- g-shared-sky | Cosmic resources as a common inheritance
-- g-moral-projects | Projects justified by welfare or rights
-- g-trustees | Durable, auditable fiduciary institutions
-- g-civic-councils | Local councils sharing in implementation
-- g-regional-commons | Fair sharing of investment across regions
-- g-planners | Coherent investment plans over symbolic announcements
-- g-mutual-benefit | Bargains between groups with measurable gains
-- g-institution-loyalists | Defend the founding post-AGI institution against informal substitutes
-
-TREE inclusionists-detail L deep skip if=fam-inclusionists | Inclusionists disagree over which minds and future persons get represented, and on what terms. Which comes closest to you?
-- g-later-gen | Political weight for future people, and limits on irreversible depletion
-- g-digital-rights | Due process and protection from deletion for persistent artificial persons
-- g-emulation-families | Marriage and inheritance for copied or uploaded persons
-- g-agent-operators | Clear duties and safeguards for persistent AI agents
-- g-youth | Generational accountability and ways to revisit earlier decisions
-- g-universal-franchise | Broad voting rights, with checks against duplication
-- g-sentience | Precautionary welfare protection where consciousness is uncertain
-- g-copy-limit | Limits on copying and its effects on elections
-- g-representation | New forms of representation, such as trustees or weighted votes
-- g-cautious-inclusion | Welfare rights now; enfranchisement later, if evidence supports it
-
-TREE deferrers-detail L deep skip if=fam-deferrers | Deferrers disagree over human deliberation versus delegating inquiry to AI. Which comes closest to you?
-- g-reflection-first | Moral deliberation before irreversible action
-- g-council-delegators | Deliberation by aligned AI delegates, with appeals
-- g-moral-realists | Fund research into what is actually right
-- g-research-patrons | Foundational research before large spending
-- g-wait-and-see | Reversible pilots and clear reporting
-- g-philosophers | Open moral debate; forecasts aren't verdicts
-- g-verification-hawks | Independent audits and adversarial safety reviews
-- g-slow-constitution | High thresholds and staged amendments
-- g-adjudication | Transparent adjudication bound by precedent
-- g-hedgers | Diversified reserves instead of one irreversible bet
-
-TREE reach L deep | How far should humanity and its successors spread?
-- reach-all | Settle everything reachable, and soon
-- reach-galaxy | Settle our galaxy and preserve the rest
-- reach-near | Stay near home and observe before touching anything
-- reach-none | Leave the cosmos untouched
-
-TREE resources L deep skip | How should resources beyond Earth be divided?
-- res-vote | By assembly vote, as a commons
-- res-shares | In equal shares for everyone >> May shares be sold?
+TREE resources L deep skip | If resources in space are divided up, who should get them?
+- res-vote | Nobody owns them; everyone votes on how they're used
+- res-shares | Everyone gets an equal share >> Should people be allowed to sell their share?
   - res-sell | Yes, at once
-  - res-hold | Only after a waiting period
-- res-first | To whoever reaches them first
-- res-auction | By auction
-- res-need | By need
-- res-welfare | By each being's capacity for well-being
+  - res-hold | Only after waiting several years
+- res-first | Whoever gets there first
+- res-auction | Whoever bids the most at auction
+- res-need | Whoever needs them most
+- res-welfare | Shared out by how much each being can benefit, including digital minds
 
-TREE franchise L deep | Should future generations and digital minds have a say now?
+TREE franchise L deep | Should people not yet born, and AI minds that may have experiences, have a say in decisions made now?
 - fg-all | Yes, both
-- fg-future | Future people yes, digital minds no
-- fg-digital | Digital minds yes, future people no
-- fg-none | No; only living humans should vote
+- fg-future | Future people yes; AI minds no
+- fg-digital | AI minds yes; future people no
+- fg-none | No; only people alive today
 
-TREE timing L deep | How soon should humanity make irreversible choices about its long-term future?
+TREE timing L deep | How soon should humanity make big choices about its long-term future that can't be undone?
 - tm-now | Soon; delay has real costs
 - tm-reflect | Only after a long period of reflection
 - tm-never | Avoid irreversible choices; keep options open
-- tm-ai | Let aligned AI work out the answers
+- tm-ai | Let trustworthy AI work out the answers
 
 IDEO merge-thesis M | Merge thesis | Humans keep up with AI by connecting to it through brain–computer interfaces. | req enh-merge | opt
 IDEO bio-enhancement M | Biological enhancement | Genetic and biological enhancement so humans stay relevant. | req enh-bio | opt
@@ -140,98 +67,36 @@ IDEO no-human-future L | The no-human future | The philosopher Vincent Lê's 202
 IDEO kin-preference L | Kin-preference anti-successionism | Nina Panickssery's view: a preference for our own kind is a sufficient reason to reject replacement. | req suc-kin | opt
 IDEO faith-anti-succession L | Religious anti-successionism | Human beings hold a unique place in creation, and no machine can take it. | req suc-faith | opt faith-idol
 IDEO human-preservation L | Human preservationism | Human beings and human values must remain in charge permanently. | req suc-human | opt
-IDEO settlers L | Settlers | A family of positions from "The Light of Other Stars" (speculative): claim and settle new resources early. | req fam-settlers | opt
-IDEO stewards L | Stewards | Speculative family: protect and conserve resources beyond Earth. | req fam-stewards | opt
-IDEO holders L | Holders | Speculative family: individual, tradeable title to cosmic resources. | req fam-holders | opt
-IDEO builders L | Builders | Speculative family: use cosmic resources for common projects and public goods. | req fam-builders | opt
-IDEO inclusionists L | Inclusionists | Speculative family: decide first who counts, including future people and digital minds. | req fam-inclusionists | opt
-IDEO deferrers L | Deferrers | Speculative family: delay irreversible choices for reflection, by humans or by AI. | req fam-deferrers | opt
-IDEO horizon L | Horizon | Speculative party: settle everything reachable, and soon. | req reach-all | opt
-IDEO hearth L | Hearth | Speculative party: settle our galaxy and preserve the rest. | req reach-galaxy | opt
+IDEO settlers L | Early space settlement | Settle and use resources beyond Earth as soon as possible. | req fam-settlers | opt
+IDEO stewards L | Space conservation | Protect most of space and use it only with great care. | req fam-stewards | opt
+IDEO holders L | Private space property | People and companies should own and trade resources in space. | req fam-holders | opt
+IDEO builders L | Space as a public resource | Use resources in space for shared public projects. | req fam-builders | opt
+IDEO deferrers L | Wait before using space | Hold off on using space until the consequences are understood. | req fam-deferrers | opt
+IDEO horizon L | Maximal expansion | Spread as far as possible, as soon as possible. | req reach-all | opt
+IDEO hearth L | Galactic settlement with preserves | Settle our own galaxy and leave the rest untouched. | req reach-galaxy | opt
 IDEO contemplative L | Contemplative non-intervention | Look long before touching anything in the cosmos. | req reach-none | opt
-IDEO commons L | Commons | Speculative party: shared uses decided by assembly vote. | req res-vote | opt
-IDEO homestead L | Homestead | Speculative party: equal shares for everyone, freely traded. | req res-shares | opt
+IDEO commons L | Collective control of space | Nobody owns space resources; everyone votes on their use. | req res-vote | opt
+IDEO homestead L | Equal shares of space | Everyone gets an equal share of resources beyond Earth. | req res-shares | opt
 IDEO first-possession L | First possession | Resources belong to whoever reaches and uses them first, in the tradition of John Locke. | req res-first | opt
 IDEO auction L | Auction allocation | Allocate cosmic resources by auction (a label coined for this quiz). | req res-auction | opt
 IDEO need-based L | Need-based allocation | Allocate by need. | req res-need | opt
 IDEO moral-weight L | Moral-weight allocation | Allocate in proportion to each being's capacity for well-being. | req res-welfare | opt
-IDEO continuity L | Continuity | Speculative party: votes and protection for later generations and digital minds. | req fg-all | opt
+IDEO continuity L | Votes for future people and AI minds | People not yet born, and AI minds that may have experiences, deserve a say now. | req fg-all | opt
 IDEO living-franchise L | Living-human franchise | Only living humans should vote, now and later. | req fg-none | opt suc-human
 IDEO later-generations L | Later-generation advocacy | Future people deserve political weight now. | req fg-future | opt
 IDEO digital-franchise L | Digital franchise | Digital minds deserve a vote now. | req fg-digital | opt
 IDEO long-reflection L | The Long Reflection | Toby Ord and Will MacAskill's idea of a long period of reflection before irreversible choices. | req tm-reflect | opt
 IDEO option-value L | Option value | Avoid irreversible choices and keep the future open. | req tm-never | opt
-IDEO concord L | Concord | Speculative party: defer hard choices to councils of aligned AI delegates. | req tm-ai | opt ai-trust
-
-IDEO grp-frontier-pioneers L | Frontier Pioneers | Early access to distant sites, with self-government. One of the Settlers interest groups in "The Light of Other Stars" (speculative). | req g-frontier-pioneers | opt
-IDEO grp-probe-lobby L | Probe Lobbyists | Legal certainty for the industries that build interstellar probes. One of the Settlers interest groups in "The Light of Other Stars" (speculative). | req g-probe-lobby | opt
-IDEO grp-homestead-migrants L | Homestead Migrants | Individual titles for households. One of the Settlers interest groups in "The Light of Other Stars" (speculative). | req g-homestead-migrants | opt
-IDEO grp-industrial-expanders L | Industrial Expanders | Early allocation to self-reproducing industry. One of the Settlers interest groups in "The Light of Other Stars" (speculative). | req g-industrial-expanders | opt
-IDEO grp-planetary-colonists L | Planetary Colonists | Long-term settlement on planetary surfaces. One of the Settlers interest groups in "The Light of Other Stars" (speculative). | req g-planetary-colonists | opt
-IDEO grp-risk-acceptors L | Risk Acceptors | Ambitious exploration, accepting risk. One of the Settlers interest groups in "The Light of Other Stars" (speculative). | req g-risk-acceptors | opt
-IDEO grp-legacy-builders L | Legacy Builders | Projects that last for generations. One of the Settlers interest groups in "The Light of Other Stars" (speculative). | req g-legacy-builders | opt
-IDEO grp-claim-first L | Claim-First Loyalists | Defend first-come claims against later changes. One of the Settlers interest groups in "The Light of Other Stars" (speculative). | req g-claim-first | opt
-IDEO grp-speed-pragmatists L | Speed Pragmatists | Expansion staged to match capacity. One of the Settlers interest groups in "The Light of Other Stars" (speculative). | req g-speed-pragmatists | opt
-IDEO grp-rapid-distributors L | Rapid Distributors | Put released claims to use quickly. One of the Settlers interest groups in "The Light of Other Stars" (speculative). | req g-rapid-distributors | opt
-IDEO grp-preserve-keepers L | Preserve Keepers | Binding sanctuaries, with penalties for destruction. One of the Stewards interest groups in "The Light of Other Stars" (speculative). | req g-preserve-keepers | opt
-IDEO grp-near-space L | Near-Space Settlers | Modest, regulated exploration nearby only. One of the Stewards interest groups in "The Light of Other Stars" (speculative). | req g-near-space | opt
-IDEO grp-wilderness L | Wilderness Advocates | Unmodified environments protected for their own sake. One of the Stewards interest groups in "The Light of Other Stars" (speculative). | req g-wilderness | opt
-IDEO grp-eco-guardians L | Ecological Guardians | Surveys before engineering any world that might hold life. One of the Stewards interest groups in "The Light of Other Stars" (speculative). | req g-eco-guardians | opt
-IDEO grp-cautious-neighbors L | Cautious Neighbors | Controls on spillover harms, with consultation and liability. One of the Stewards interest groups in "The Light of Other Stars" (speculative). | req g-cautious-neighbors | opt
-IDEO grp-heritage L | Heritage Protectors | Preservation of cultural records and heritage. One of the Stewards interest groups in "The Light of Other Stars" (speculative). | req g-heritage | opt
-IDEO grp-observers L | Observers' Bloc | Study before intervening. One of the Stewards interest groups in "The Light of Other Stars" (speculative). | req g-observers | opt
-IDEO grp-min-footprint L | Minimal-Footprint Colonists | Low-impact, monitored habitation. One of the Stewards interest groups in "The Light of Other Stars" (speculative). | req g-min-footprint | opt
-IDEO grp-intergenerational L | Intergenerational Stewards | Reserves and periodic review instead of irreversible decisions. One of the Stewards interest groups in "The Light of Other Stars" (speculative). | req g-intergenerational | opt
-IDEO grp-slow-settlers L | Slow Settlers | Expansion only once knowledge triggers and sunset reviews are credible. One of the Stewards interest groups in "The Light of Other Stars" (speculative). | req g-slow-settlers | opt
-IDEO grp-equal-share L | Equal-Share Traders | Equal initial shares, with no privilege for incumbents. One of the Holders interest groups in "The Light of Other Stars" (speculative). | req g-equal-share | opt
-IDEO grp-open-exchange L | Open-Exchange Holders | Liquid, transparent trading, with no transfer limits. One of the Holders interest groups in "The Light of Other Stars" (speculative). | req g-open-exchange | opt
-IDEO grp-kin-holders L | Kin Holders | Shares managed by families, with inheritance protected. One of the Holders interest groups in "The Light of Other Stars" (speculative). | req g-kin-holders | opt
-IDEO grp-speculators L | Share Speculators | Liquid markets in future claims. One of the Holders interest groups in "The Light of Other Stars" (speculative). | req g-speculators | opt
-IDEO grp-community-holders L | Community Holders | Voluntary cooperative ownership. One of the Holders interest groups in "The Light of Other Stars" (speculative). | req g-community-holders | opt
-IDEO grp-private-ventures L | Private Ventures | Resource rights joined to private industry. One of the Holders interest groups in "The Light of Other Stars" (speculative). | req g-private-ventures | opt
-IDEO grp-pledge-givers L | Pledge Givers | Shares pledged to moral causes through trusts. One of the Holders interest groups in "The Light of Other Stars" (speculative). | req g-pledge-givers | opt
-IDEO grp-waiting-period L | Waiting-Period Holders | Cooling-off periods and anti-manipulation rules. One of the Holders interest groups in "The Light of Other Stars" (speculative). | req g-waiting-period | opt
-IDEO grp-anti-pooling L | Anti-Pooling Holders | No mandatory pooled trusts. One of the Holders interest groups in "The Light of Other Stars" (speculative). | req g-anti-pooling | opt
-IDEO grp-direct-use L | Direct-Use Holders | Easy tools to use shares directly for projects. One of the Holders interest groups in "The Light of Other Stars" (speculative). | req g-direct-use | opt
-IDEO grp-public-works L | Public Works Builders | Shared infrastructure funded by public projects. One of the Builders interest groups in "The Light of Other Stars" (speculative). | req g-public-works | opt
-IDEO grp-research-funders L | Research Funders | Openly tested, independently verified science. One of the Builders interest groups in "The Light of Other Stars" (speculative). | req g-research-funders | opt
-IDEO grp-shared-sky L | Shared-Sky Advocates | Cosmic resources as a common inheritance. One of the Builders interest groups in "The Light of Other Stars" (speculative). | req g-shared-sky | opt
-IDEO grp-moral-projects L | Moral Project Funders | Projects justified by welfare or rights. One of the Builders interest groups in "The Light of Other Stars" (speculative). | req g-moral-projects | opt
-IDEO grp-trustees L | Long-Term Trustees | Durable, auditable fiduciary institutions. One of the Builders interest groups in "The Light of Other Stars" (speculative). | req g-trustees | opt
-IDEO grp-civic-councils L | Civic Councils | Local councils sharing in implementation. One of the Builders interest groups in "The Light of Other Stars" (speculative). | req g-civic-councils | opt
-IDEO grp-regional-commons L | Regional Commons | Fair sharing of investment across regions. One of the Builders interest groups in "The Light of Other Stars" (speculative). | req g-regional-commons | opt
-IDEO grp-planners L | Infrastructure Planners | Coherent investment plans over symbolic announcements. One of the Builders interest groups in "The Light of Other Stars" (speculative). | req g-planners | opt
-IDEO grp-mutual-benefit L | Mutual Benefit Pools | Bargains between groups with measurable gains. One of the Builders interest groups in "The Light of Other Stars" (speculative). | req g-mutual-benefit | opt
-IDEO grp-institution-loyalists L | Assembly Loyalists | Defend the founding post-AGI institution against informal substitutes. One of the Builders interest groups in "The Light of Other Stars" (speculative). | req g-institution-loyalists | opt
-IDEO grp-later-gen L | Later-Generation Advocates | Political weight for future people, and limits on irreversible depletion. One of the Inclusionists interest groups in "The Light of Other Stars" (speculative). | req g-later-gen | opt
-IDEO grp-digital-rights L | Digital Rights Advocates | Due process and protection from deletion for persistent artificial persons. One of the Inclusionists interest groups in "The Light of Other Stars" (speculative). | req g-digital-rights | opt
-IDEO grp-emulation-families L | Emulation Families | Marriage and inheritance for copied or uploaded persons. One of the Inclusionists interest groups in "The Light of Other Stars" (speculative). | req g-emulation-families | opt
-IDEO grp-agent-operators L | Agent Operators | Clear duties and safeguards for persistent AI agents. One of the Inclusionists interest groups in "The Light of Other Stars" (speculative). | req g-agent-operators | opt
-IDEO grp-youth L | Youth Cohort | Generational accountability and ways to revisit earlier decisions. One of the Inclusionists interest groups in "The Light of Other Stars" (speculative). | req g-youth | opt
-IDEO grp-universal-franchise L | Universal Franchise | Broad voting rights, with checks against duplication. One of the Inclusionists interest groups in "The Light of Other Stars" (speculative). | req g-universal-franchise | opt
-IDEO grp-sentience L | Sentience Advocates | Precautionary welfare protection where consciousness is uncertain. One of the Inclusionists interest groups in "The Light of Other Stars" (speculative). | req g-sentience | opt
-IDEO grp-copy-limit L | Copy-Limit Reformers | Limits on copying and its effects on elections. One of the Inclusionists interest groups in "The Light of Other Stars" (speculative). | req g-copy-limit | opt
-IDEO grp-representation L | Representation Reformers | New forms of representation, such as trustees or weighted votes. One of the Inclusionists interest groups in "The Light of Other Stars" (speculative). | req g-representation | opt
-IDEO grp-cautious-inclusion L | Cautious Inclusionists | Welfare rights now; enfranchisement later, if evidence supports it. One of the Inclusionists interest groups in "The Light of Other Stars" (speculative). | req g-cautious-inclusion | opt
-IDEO grp-reflection-first L | Reflection First | Moral deliberation before irreversible action. One of the Deferrers interest groups in "The Light of Other Stars" (speculative). | req g-reflection-first | opt
-IDEO grp-council-delegators L | Council Delegators | Deliberation by aligned AI delegates, with appeals. One of the Deferrers interest groups in "The Light of Other Stars" (speculative). | req g-council-delegators | opt
-IDEO grp-moral-realists L | Moral Realists | Fund research into what is actually right. One of the Deferrers interest groups in "The Light of Other Stars" (speculative). | req g-moral-realists | opt
-IDEO grp-research-patrons L | Research Patrons | Foundational research before large spending. One of the Deferrers interest groups in "The Light of Other Stars" (speculative). | req g-research-patrons | opt
-IDEO grp-wait-and-see L | Wait-and-See Centrists | Reversible pilots and clear reporting. One of the Deferrers interest groups in "The Light of Other Stars" (speculative). | req g-wait-and-see | opt
-IDEO grp-philosophers L | Philosophers' Bloc | Open moral debate; forecasts aren't verdicts. One of the Deferrers interest groups in "The Light of Other Stars" (speculative). | req g-philosophers | opt
-IDEO grp-verification-hawks L | Verification Hawks | Independent audits and adversarial safety reviews. One of the Deferrers interest groups in "The Light of Other Stars" (speculative). | req g-verification-hawks | opt
-IDEO grp-slow-constitution L | Slow Constitutionalists | High thresholds and staged amendments. One of the Deferrers interest groups in "The Light of Other Stars" (speculative). | req g-slow-constitution | opt
-IDEO grp-adjudication L | Arbiter Reliants | Transparent adjudication bound by precedent. One of the Deferrers interest groups in "The Light of Other Stars" (speculative). | req g-adjudication | opt
-IDEO grp-hedgers L | Uncertainty Hedgers | Diversified reserves instead of one irreversible bet. One of the Deferrers interest groups in "The Light of Other Stars" (speculative). | req g-hedgers | opt
+IDEO concord L | Delegation to AI | Let trustworthy AI work out humanity's long-term choices. | req tm-ai | opt ai-trust
 
 LABEL l8-humanism | Humanism | Humanity should not be replaced. | req suc-kin/suc-faith/suc-human | opt
 LABEL l8-succession | Successionism | Replacement or handover to AI is acceptable. | req suc-worthy/suc-consent/suc-handover/suc-inevitable | opt
 LABEL l8-transhuman | Transhumanism | Humans should enhance, upload or merge with AI. | req enh-merge/enh-bio/enh-upload/enh-longevity | opt
 LABEL l8-bioconservative | Bioconservatism | Firm limits on modifying people. | req enh-limit | opt
 LABEL l8-freedom | Morphological freedom | Each person chooses how to change themselves. | req enh-choice | opt
-LABEL l8-expansion | Expansionism | Claim and settle what lies beyond Earth. | req fam-settlers/reach-all | opt
+LABEL l8-expansion | Expansionism | Settle and use what lies beyond Earth. | req fam-settlers/reach-all | opt
 LABEL l8-conservation | Conservationism | Protect what lies beyond Earth. | req fam-stewards/reach-near/reach-none | opt
-LABEL l8-property | Propertarianism | Divide cosmic resources into owned shares or claims. | req fam-holders/res-shares/res-first/res-auction | opt
-LABEL l8-commonwealth | Common projects | Use cosmic resources for public goods decided together. | req fam-builders/res-vote | opt
-LABEL l8-inclusion | Inclusionism | Future people and digital minds deserve a say. | req fam-inclusionists/fg-all | opt
-LABEL l8-deliberation | Deliberationism | Reflect before making irreversible choices. | req fam-deferrers/tm-reflect/tm-never | opt
+LABEL l8-property | Space property | Resources in space should be owned, by shares or claims. | req fam-holders/res-shares/res-first/res-auction | opt
+LABEL l8-commonwealth | Common projects | Use resources in space for public projects decided together. | req fam-builders/res-vote | opt
+LABEL l8-inclusion | Wider franchise | People not yet born and AI minds deserve a say. | req fg-all | opt
+LABEL l8-deliberation | Deliberation first | Think carefully before making choices that can't be undone. | req fam-deferrers/tm-reflect/tm-never | opt

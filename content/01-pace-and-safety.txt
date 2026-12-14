@@ -125,3 +125,36 @@ LABEL l1-pacing | Governed pacing | Slow down through governments, democratic or
 LABEL l1-pause | Pause | Pause frontier development or prohibit superintelligence. | req paused/asi-ban | opt xrisk
 LABEL l1-stop | Abolition | Stop frontier AI development entirely. | req stop | opt xrisk-takeover
 LABEL l1-control | Power-first | The question is who controls AI and who benefits, not how fast it goes. | req control-not-speed | opt power, harms
+
+TREE danger-found N | If testing finds that a new model has a dangerous capability, such as helping build weapons, what should happen?
+- dc-disclose | Release it, but disclose the finding
+- dc-safeguard | Release it only with safeguards that block the misuse
+- dc-delay | Delay the release until the problem is fixed
+- dc-stop | Stop developing models with that capability
+
+TREE whistle N | Should employees of AI companies be legally protected if they warn the public or government about risks?
+- wb-strong | Yes, with strong legal protection, even against confidentiality agreements
+- wb-gov | Yes, but only for warnings to regulators or Congress, not the press
+- wb-internal | They should raise concerns inside the company first
+- wb-none | No; company confidentiality should hold
+
+TREE liability N | When AI causes serious harm, who should be legally responsible?
+- li-developer | The company that built the model
+- li-deployer | The business that used it in its product
+- li-user | The person who used it
+- li-shared | All of them, in proportion to their role
+- li-none | Nobody, unless they broke an existing law
+
+IDEO dc-disclose N | Disclose and release | A dangerous capability is not a reason to withhold a model, if the finding is made public. | req dc-disclose | opt
+IDEO dc-safeguard N | Release with safeguards | Release a model with dangerous capabilities only behind safeguards that block misuse, the approach of the frontier labs' published safety frameworks. | req dc-safeguard | opt
+IDEO dc-delay N | Fix before release | Delay a release until a dangerous capability is fixed. | req dc-delay | opt
+IDEO dc-stop N | Capability red lines | Stop developing models with certain dangerous capabilities altogether. | req dc-stop | opt
+IDEO wb-strong N | Right to warn | AI employees should be free to warn the public about risks; current and former OpenAI and Google DeepMind staff called for this in a June 2024 letter titled "A Right to Warn about Advanced Artificial Intelligence." | req wb-strong | opt
+IDEO wb-gov N | Protected disclosure to government | AI employees should be protected when they report dangers to regulators or Congress, as in the AI Whistleblower Protection Act that Senator Chuck Grassley introduced in May 2025. | req wb-gov | opt
+IDEO wb-internal N | Internal channels first | AI employees should raise concerns inside their company before going outside it. | req wb-internal | opt
+IDEO wb-none N | Confidentiality holds | AI companies' confidentiality agreements should hold. | req wb-none | opt
+IDEO li-developer N | Developer liability | The company that built a model is responsible for serious harms it causes. | req li-developer | opt
+IDEO li-deployer N | Deployer liability | The business that puts AI into a product is responsible for its harms. | req li-deployer | opt
+IDEO li-user N | User responsibility | The person who uses AI is responsible for what they do with it. | req li-user | opt
+IDEO li-shared N | Shared liability | Responsibility for AI harms is shared in proportion to each party's role. | req li-shared | opt
+IDEO li-none N | No new liability | AI harms should be handled under existing law, with no new liability. | req li-none | opt check-none

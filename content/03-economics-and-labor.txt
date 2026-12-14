@@ -92,3 +92,48 @@ LABEL l3-labor | Labor protection | Protect jobs by law or through union bargain
 LABEL l3-coop | Cooperativism | Workers and users own AI together. | req own-coop | opt jobs-union
 LABEL l3-public | Public ownership | The public owns AI, with planning where needed. | req own-public | opt pl-common
 LABEL l3-georgist | Georgism | Tax land, resources and other scarce inputs and share the proceeds. | req ubi-dividend/pl-georgist | opt
+
+TREE worker-help N | If AI displaces workers, what would help them most?
+- wh-retrain | Paid retraining for new jobs
+- wh-wage | Wage insurance that tops up pay in a lower-paying new job
+- wh-week | A shorter working week, so the remaining work is shared
+- wh-guarantee | A public job guarantee
+- wh-none | Nothing special; the market will create new jobs
+
+TREE private-decisions N | Should companies use AI to decide who gets hired, a loan or insurance?
+- pd-yes | Yes; it can be fairer and faster than people
+- pd-explain | Yes, but people get an explanation and a right to appeal
+- pd-human | AI can assist, but a person must make the final decision
+- pd-ban | No; ban it for these decisions
+
+TREE lab-form N | How should the companies building the most powerful AI be organized?
+- lf-normal | As ordinary companies answerable to shareholders
+- lf-pbc | As public benefit companies with a legal duty to a mission
+- lf-nonprofit | Under nonprofit control
+- lf-public | Under public ownership
+- lf-coop | As cooperatives owned by their workers or users
+
+TREE siting N | Should local communities be able to block new data centers?
+- si-veto | Yes; local residents should have the final say
+- si-deal | Only if the company fails to offer fair benefits, such as lower power bills or local jobs
+- si-state | No; the state or region should decide
+- si-national | No; data centers should get fast national approval
+
+IDEO wh-retrain N | Retraining | Paid retraining for workers whom AI displaces. | req wh-retrain | opt jobs-retrain
+IDEO wh-wage N | Wage insurance | Top up the pay of displaced workers who take lower-paying jobs. | req wh-wage | opt
+IDEO wh-week N | Shorter working week | Share the remaining work by shortening the working week. | req wh-week | opt
+IDEO wh-guarantee N | Job guarantee | The government should offer a job to anyone who wants one. | req wh-guarantee | opt
+IDEO wh-none N | Market adjustment | No special programs; new jobs will appear as they have before. | req wh-none | opt jobs-market
+IDEO pd-yes N | Algorithmic decisions | AI can decide hiring, lending and insurance, and may be fairer than people. | req pd-yes | opt
+IDEO pd-explain N | Right to an explanation | People affected by AI decisions are owed an explanation and an appeal; the EU's data protection law, the GDPR, gives a version of this. | req pd-explain | opt
+IDEO pd-human N | Human final decision | AI may assist, but a person makes the final decision about hiring, loans and insurance. | req pd-human | opt
+IDEO pd-ban N | Ban on automated decisions | AI should not decide who is hired, lent money or insured. | req pd-ban | opt
+IDEO lf-normal N | Shareholder companies | AI companies should be ordinary companies answerable to their shareholders. | req lf-normal | opt
+IDEO lf-pbc N | Public benefit companies | AI companies should carry a legal duty to a public mission; Anthropic is a public benefit corporation, and OpenAI's for-profit arm became one in October 2025. | req lf-pbc | opt
+IDEO lf-nonprofit N | Nonprofit control | The most powerful AI should be developed under nonprofit control, as OpenAI's original structure intended. | req lf-nonprofit | opt
+IDEO lf-public N | Public AI labs | The most powerful AI should be developed under public ownership. | req lf-public | opt own-public
+IDEO lf-coop N | Cooperative AI | AI companies should be owned by their workers or users. | req lf-coop | opt own-coop
+IDEO si-veto N | Local veto | Local residents should have the final say over new data centers; several US cities and counties have passed moratoriums. | req si-veto | opt pause-datacenter
+IDEO si-deal N | Community benefits | Data centers should win local approval by offering fair benefits, such as lower power bills or local jobs. | req si-deal | opt
+IDEO si-state N | State siting | States or regions, not towns, should decide where data centers go. | req si-state | opt
+IDEO si-national N | National fast-track | Data centers should get fast national approval. | req si-national | opt en-all

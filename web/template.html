@@ -234,12 +234,12 @@ const icon = (k, color, size = 22) => `<svg width="${size}" height="${size}" vie
 // Map axes: positive pace = slower; positive control = more centralized
 const PACE = {accel: -2, differential: -1, steady: -0.6, normal: -0.6, 'frontier-responsible': 0, 'control-not-speed': 0, paced: 1, paused: 1.6, 'asi-ban': 1.6, stop: 2,
   slowness: -1.2, overblown: -0.6, xrisk: 0.8, 'trans-halt': 1.2, 'trans-open': -0.6, 'mood-excited': -0.8, 'mood-alarmed': 0.8, 'mood-opposed': 1,
-  'pause-datacenter': 1.6, 'bel-cat-high': 0.8, 'bel-cat-low': -0.6, 'jobs-protect': 0.6, 'en-all': -1, 'en-limit': 1.2, 'work-faster': 0.3, 'grow-explosive': -0.6};
+  'pause-datacenter': 1.6, 'bel-cat-high': 0.8, 'bel-cat-low': -0.6, 'jobs-protect': 0.6, 'en-all': -1, 'en-limit': 1.2, 'work-faster': 0.3, 'grow-explosive': -0.6, 'dc-stop': 1.2, 'dc-delay': 0.6, 'dc-disclose': -0.8, 'hype-under': -0.4, 'am-free': -0.6, 'am-no': 0.6};
 const CTRL = {'rules-federal': 1, 'rules-national': 1, 'rules-intl': 0.6, 'rules-bloc': 0.6, 'rules-few': -1.2, 'rules-w-few': -1.2, 'rules-states': -0.6,
   'at-nationalize': 1.4, 'at-breakup': 0.4, 'at-open': -1.2, 'at-scale': 0.6, 'compute-public': 1.2, 'compute-intl': 1.2, 'compute-distributed': -1.6, 'compute-private': -0.4,
   'compute-cap': 0.6, 'open-max': -1.4, 'open-delay': -0.6, 'open-tiered': 0.2, closed: 0.8, nonprolif: 1.4, 'sec-national': 1.2, 'sec-pointless': -1.4,
   'govai-yes': 0.6, 'govai-plural': -0.6, 'ord-singleton': 1.6, 'ord-multipolar': -1, 'ord-patchwork': -1.6, 'ord-personal': -1.2, 'check-license': 1,
-  'check-international': 1.2, 'check-none': -1.4, 'check-compute': 1, 'gov-trust': 0.6, 'opensource-trust': -0.8, 'cn-us-lead': 0.6, 'ex-allies': 0.6, 'ex-open': -0.8, 'surv-yes': 1.2, 'surv-ban': -0.6, 'surv-ban-all': -0.8};
+  'check-international': 1.2, 'check-none': -1.4, 'check-compute': 1, 'gov-trust': 0.6, 'opensource-trust': -0.8, 'cn-us-lead': 0.6, 'ex-allies': 0.6, 'ex-open': -0.8, 'surv-yes': 1.2, 'surv-ban': -0.6, 'surv-ban-all': -0.8, 'tr-agency': 1.2, 'si-national': 0.8, 'si-veto': -0.6, 'os-all': -1, 'os-secret': 1, 'lf-public': 1, 'lf-coop': -0.8, 'vw-gov': 0.8, 'vw-user': -0.8};
 const axis = (badges, W) => { const v = badges.filter(b => b in W).map(b => W[b]); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : 0; };
 const toPct = v => 50 + Math.max(-2, Math.min(2, v)) * 21;
 
@@ -380,6 +380,46 @@ for (const g of grids) for (const r of g.rows) for (const c of g.cols) treeOf[`$
 const hz = s => [...s].map(c => HZ[c]).join(', ');
 
 let lastText = '', shareData = null, IMP = {}, SHORTDOM = {};
+// Combined camps: names for the pairing of a respondent's top two camps (order does not matter)
+const COMBO = {
+  'accelerationists+optimists': ['Techno-optimist', 'Build fast and expect abundance.'],
+  'accelerationists+open': ['Open-source accelerationist', 'Build fast and release powerful models freely.'],
+  'accelerationists+futurists': ['Transhumanist accelerationist', 'Build fast to transform the human condition.'],
+  'accelerationists+security': ['Race-to-win hawk', 'Speed matters because a rival must not get there first.'],
+  'accelerationists+safety': ['Reluctant builder', 'Takes the danger seriously, but thinks careful labs building at the frontier is the safer bet.'],
+  'accelerationists+machine-curious': ['Post-human accelerationist', 'Build fast, and let AI minds share in or inherit the future.'],
+  'optimists+institutionalists': ['Steady-regulation moderate', 'Keep building, with standards, audits and steady regulation.'],
+  'optimists+safety': ['Careful optimist', 'Expects great benefits if the risks are handled seriously.'],
+  'optimists+security': ['Democratic tech hawk', 'Build quickly so that democracies lead.'],
+  'optimists+labor': ['Shared-prosperity optimist', 'Welcomes AI if workers share in the gains.'],
+  'optimists+open': ['Open builder', 'Build widely and share the tools.'],
+  'optimists+futurists': ['Abundance futurist', 'AI as the road to plenty and a longer, better human life.'],
+  'safety+stop': ['Hard-line safety', 'Sees catastrophe as likely enough to stop advanced AI, not just slow it.'],
+  'safety+security': ['Security-minded safety', 'Wants dangerous AI locked down against both misuse and rivals.'],
+  'safety+institutionalists': ['Regulatory safety', 'Wants safety enforced by regulators, standards and audits.'],
+  'safety+machine-curious': ['Safety with model welfare', 'Takes both AI risk and AI welfare seriously.'],
+  'safety+humanists': ['Keep-it-human safety', 'Keep AI a tool, so that people stay in charge.'],
+  'safety+futurists': ['Longtermist', 'Steer AI carefully for the sake of a long future.'],
+  'safety+open': ['Decentralized safety', 'Fears concentrated power as much as runaway AI.'],
+  'humanists+stop': ['Human-first moratorium', 'Halt advanced AI to protect human work, faith and family.'],
+  'labor+stop': ['Populist moratorium', 'Halt the AI build-out to protect workers and communities.'],
+  'critics+stop': ['AI refusal', 'Rejects the AI build-out altogether.'],
+  'institutionalists+security': ['Security institutionalist', 'Government-led AI policy focused on national security.'],
+  'security+sovereignty': ['Techno-nationalist', 'AI as national power, built and controlled at home.'],
+  'critics+labor': ['Labor-left critic', 'The harms of AI fall on workers and creators now.'],
+  'critics+humanists': ['Humanist critic', 'AI threatens human work, art and meaning.'],
+  'critics+institutionalists': ['Accountability advocate', 'Enforce the law against the harms AI causes today.'],
+  'humanists+labor': ['Pro-worker humanist', 'People, their work and their communities come first.'],
+  'institutionalists+labor': ['Social-democratic regulator', 'Firm regulation and a strong deal for workers.'],
+  'labor+sovereignty': ['Economic nationalist', 'Keep the jobs and gains from AI at home.'],
+  'open+sovereignty': ['Sovereign open source', 'Open models so every country can build its own AI.'],
+  'critics+open': ['Anti-monopoly critic', 'Break Big Tech\'s grip and spread AI out.'],
+  'futurists+open': ['Decentralized futurist', 'A radical future, built without central control.'],
+  'institutionalists+sovereignty': ['Digital sovereigntist', 'Rules and capacity built at home, through the state.'],
+  'futurists+machine-curious': ['Post-humanist', 'Welcomes minds beyond the human, biological or digital.'],
+  'humanists+sovereignty': ['Cultural sovereigntist', 'Protect a nation\'s people and culture from foreign AI.'],
+  'humanists+institutionalists': ['Protective regulator', 'Rules that keep AI from harming families and communities.']
+};
 function finish() {
   const h = held(), text = [], hb = [...h];
 
@@ -402,12 +442,22 @@ function finish() {
   let mix = fits.map((f, i) => ({name: f.u.name, pct: Math.round(f.w / tot * 100), color: MIXC[i],
     type: [...f.u.members].sort((x, y) => arch(A[y], h) - arch(A[x], h)).map(m => A[m])[0].name})).filter(m => m.pct >= 5);
   if (!mix.length) mix = [{name: U.name, pct: 100, color: MIXC[0], type: mem[0].name}];
+  // Combined camp from the top two camps, if the second one is a real presence
+  let combined = null;
+  if (fits.length > 1 && fits[1].w / tot >= 0.15) {
+    const key = [fits[0].u.id, fits[1].u.id].sort().join('+');
+    combined = COMBO[key] ? {name: COMBO[key][0], desc: COMBO[key][1], pair: `${fits[0].u.name} + ${fits[1].u.name}`}
+      : {name: `Between ${fits[0].u.name} and ${fits[1].u.name}`, desc: '', pair: ''};
+    $('archetype').querySelector('.sub').insertAdjacentHTML('beforeend',
+      `<div style="margin-top:10px">Combined camp: <b>${esc(combined.name)}</b>${combined.pair ? ` <span style="opacity:.8">(${esc(combined.pair)})</span>` : ''}${combined.desc ? '. ' + esc(combined.desc) : ''}</div>`);
+  }
   mix[0].pct += 100 - mix.reduce((a, m) => a + m.pct, 0);
   $('mix').innerHTML = `<h2>Your camp mix (relative fit)</h2><div class="mixbar">${mix.map(m => `<i style="width:${m.pct}%;background:${m.color}" title="${esc(m.name)}"></i>`).join('')}</div>
     <div class="mixkey">${mix.map(m => `<div><span style="background:${m.color}"></span><div><b>${esc(m.name)}</b> ${m.pct}%<small>Closest type: ${esc(m.type)}</small></div></div>`).join('')}</div>`;
   text.push('Camp mix: ' + mix.map(m => `${m.name} ${m.pct}%`).join(', '));
-  const share = {camp: U.name, type: subNamed ? `Your type: ${mem[0].name}` : `Between ${mem[0].name} and ${mem[1].name}`, mix, tiles: []};
+  const share = {combined: combined && combined.name, camp: U.name, type: subNamed ? `Your type: ${mem[0].name}` : `Between ${mem[0].name} and ${mem[1].name}`, mix, tiles: []};
   text.push(`Camp: ${U.name}` + (subNamed ? ` (type: ${mem[0].name})` : ` (between ${mem[0].name} and ${mem[1].name})`));
+  if (combined) text.push(`Combined camp: ${combined.name}`);
 
   // Labels: one colored tile per section
   const answeredSec = new Set(hb.map(b => info[b] && info[b].section));
@@ -578,8 +628,9 @@ async function drawShare() {
   emblem('camp', 100, 150, 56, '#1f4fd1', '#fff');
   let size = 66; font(700, size, G);
   while (x.measureText(d.camp).width > 860 && size > 40) font(700, size -= 2, G);
-  text(d.camp, 180, 160, '#fff');
-  font(400, 24, I); wrap(d.type, 860, 1).forEach((l, i) => text(l, 182, 205 + i * 30, '#fff'));
+  text(d.camp, 180, 150, '#fff');
+  font(400, 23, I); wrap(d.type, 860, 1).forEach(l => text(l, 182, 198, '#fff'));
+  if (d.combined) { font(600, 21, I); wrap('Combined camp: ' + d.combined, 860, 1).forEach(l => text(l, 182, 230, 'rgba(255,255,255,.85)')); }
 
   // Camp mix
   x.fillStyle = '#f1efe8'; x.fillRect(0, 250, W, 170);

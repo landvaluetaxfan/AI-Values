@@ -46,3 +46,34 @@ LABEL l10-media | Public-interest media | Protect and fund journalism, or make A
 LABEL l10-tools | Epistemic optimism | AI can strengthen shared understanding. | req real-tools/real-arbiter | opt
 LABEL l10-institutions | Institutional defense | Defend the institutions that hold reality together. | req real-defend | opt
 LABEL l10-plural | Epistemic pluralism | People can choose their own information worlds. | req real-plural | opt
+
+TREE deepfakes N | What should happen with sexual deepfakes of real people?
+- df-crime | Make sharing them a crime and require platforms to remove them
+- df-tools | Also ban the apps that make them
+- df-remove | Require removal, but don't make it a crime
+- df-existing | Existing laws on harassment and defamation are enough
+
+TREE persuasion N | Should AI be allowed to try to change people's minds, such as in ads or political messages?
+- pe-yes | Yes
+- pe-disclose | Yes, if it is disclosed
+- pe-request | Only when the person asks for it
+- pe-no | No
+
+TREE misinfo N | Who should decide what counts as misinformation in AI answers?
+- mi-company | The AI company
+- mi-checkers | Independent fact-checkers
+- mi-gov | Government regulators
+- mi-sources | Nobody; show sources and let users judge
+
+IDEO df-crime N | Criminal deepfake law | Sharing sexual deepfakes should be a crime and platforms should remove them; the US TAKE IT DOWN Act of May 2025 does both, with removal within 48 hours. | req df-crime | opt
+IDEO df-tools N | Ban nudify apps | Ban the apps that make sexual deepfakes, as well as sharing them. | req df-tools | opt
+IDEO df-remove N | Removal without crime | Require removal of sexual deepfakes, but don't make sharing them a crime. | req df-remove | opt
+IDEO df-existing N | Existing law suffices | Existing laws on harassment and defamation are enough for deepfakes. | req df-existing | opt
+IDEO pe-yes N | Free AI persuasion | AI may be used to persuade, like any other medium. | req pe-yes | opt
+IDEO pe-disclose N | Disclosed persuasion | AI persuasion is allowed only if it is disclosed. | req pe-disclose | opt
+IDEO pe-request N | Persuasion on request | AI should try to change minds only when asked. | req pe-request | opt
+IDEO pe-no N | No AI persuasion | AI should not be used to change people's minds. | req pe-no | opt
+IDEO mi-company N | Company moderation | AI companies decide what counts as misinformation in their answers. | req mi-company | opt
+IDEO mi-checkers N | Independent fact-checking | Independent fact-checkers decide what counts as misinformation. | req mi-checkers | opt
+IDEO mi-gov N | Regulated accuracy | Government regulators decide what counts as misinformation. | req mi-gov | opt
+IDEO mi-sources N | Sources, not verdicts | Nobody decides; AI should show its sources and let users judge. | req mi-sources | opt

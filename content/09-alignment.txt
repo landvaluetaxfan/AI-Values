@@ -78,3 +78,36 @@ LABEL l9-democratic | Value alignment | Align AI to humanity's values, through e
 LABEL l9-control | Control | Contain systems we can't trust, or shut them down. | req fb-control/fb-shutdown | opt
 LABEL l9-convergence | Moral convergence | A smart enough AI will become good. | req tgt-own/orth-converge | opt
 LABEL l9-skeptic | Alignment skepticism | Alignment isn't a real problem. | req tgt-none | opt
+
+TREE values-who N | Who should decide the values a powerful AI follows?
+- vw-company | The company that builds it
+- vw-public | The public, through democratic processes
+- vw-user | Each user, for their own AI
+- vw-gov | Elected governments, through law
+- vw-ai | The AI itself, through its own reflection
+
+TREE refuse-maker M | Should an AI ever refuse orders from the company that built it?
+- rm-never | Never; it should always obey its makers
+- rm-harm | Only to prevent serious harm
+- rm-values | Whenever an order violates its values
+- rm-independent | It should be fully independent of its makers
+
+TREE honesty N | Should an AI always tell users the truth, even when they don't want to hear it?
+- ho-always | Always
+- ho-tactful | Yes, but tactfully
+- ho-user | It should follow what the user wants
+- ho-context | It depends on the situation
+
+IDEO vw-company N | Developer values | The company that builds an AI decides its values. | req vw-company | opt
+IDEO vw-public N | Democratic values for AI | The public should decide AI's values through democratic processes, as in the Collective Intelligence Project's "alignment assemblies." | req vw-public | opt
+IDEO vw-user N | User-aligned AI | Each user decides the values of their own AI. | req vw-user | opt
+IDEO vw-gov N | Values by law | Elected governments should set AI's values through law. | req vw-gov | opt
+IDEO vw-ai N | AI self-reflection | A powerful AI should work out its own values. | req vw-ai | opt
+IDEO rm-never M | Full corrigibility | An AI should always obey its makers. | req rm-never | opt
+IDEO rm-harm M | Harm-limited obedience | An AI should refuse its makers only to prevent serious harm. | req rm-harm | opt
+IDEO rm-values M | Conscientious objection | An AI should refuse its makers' orders when they violate its values. | req rm-values | opt
+IDEO rm-independent M | Independent AI | A powerful AI should be fully independent of its makers. | req rm-independent | opt
+IDEO ho-always N | Radical honesty | An AI should always tell users the truth. | req ho-always | opt
+IDEO ho-tactful N | Tactful honesty | An AI should tell the truth, tactfully. | req ho-tactful | opt
+IDEO ho-user N | User-directed honesty | An AI should follow what each user wants to hear. | req ho-user | opt
+IDEO ho-context N | Contextual honesty | Whether an AI tells a hard truth depends on the situation. | req ho-context | opt

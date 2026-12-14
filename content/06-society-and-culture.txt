@@ -70,3 +70,34 @@ LABEL l6-free-speech | Free expression | AI should say what it judges true, or w
 LABEL l6-neutral | Neutrality | AI should stay neutral on contested questions or stay out of them. | req sp-neutral/sp-abstain | opt
 LABEL l6-equity | Equity | AI should correct for bias against marginalized groups. | req sp-fair | opt
 LABEL l6-spiritual | Spiritual futurism | AI as part of a spiritual or sacred story. | req faith-cocreator/faith-awe/faith-awaken | opt
+
+TREE schools N | How should schools handle AI?
+- sch-embrace | Use it fully, as a tutor and teaching tool
+- sch-mixed | Teach with it, but keep some work and tests AI-free
+- sch-ban | Keep it out of classrooms
+- sch-teacher | Let each teacher decide
+
+TREE health N | Should AI give medical advice?
+- hl-direct | Yes, directly to patients
+- hl-doctor | Only with a doctor checking its advice
+- hl-admin | Only for paperwork, such as notes and scheduling
+- hl-no | No
+
+TREE kids-age N | Should children be barred from using AI chatbots under a certain age?
+- ka-16 | Yes, under 16, as Australia did for social media
+- ka-verify | Yes, with age checks and parental controls
+- ka-parents | No; parents should decide
+- ka-none | No limits
+
+IDEO sch-embrace N | AI-first schooling | Schools should use AI fully, as a tutor and teaching tool. | req sch-embrace | opt
+IDEO sch-mixed N | Blended schooling | Teach with AI, but keep some work and tests AI-free. | req sch-mixed | opt
+IDEO sch-ban N | AI-free classrooms | Keep AI out of classrooms. | req sch-ban | opt
+IDEO sch-teacher N | Teacher discretion | Each teacher decides how AI is used in class. | req sch-teacher | opt
+IDEO hl-direct N | AI doctors | AI should give medical advice directly to patients. | req hl-direct | opt
+IDEO hl-doctor N | Supervised medical AI | AI may advise on health only with a doctor checking. | req hl-doctor | opt
+IDEO hl-admin N | Administrative medical AI | AI in medicine should be limited to paperwork. | req hl-admin | opt
+IDEO hl-no N | No medical AI | AI should not give medical advice. | req hl-no | opt
+IDEO ka-16 N | Under-16 ban | Bar children under 16 from AI chatbots; Australia banned under-16s from social media in December 2025. | req ka-16 | opt kids-none
+IDEO ka-verify N | Age checks | Require age checks and parental controls for AI chatbots. | req ka-verify | opt
+IDEO ka-parents N | Parental choice | Parents, not the law, should decide whether children use AI chatbots. | req ka-parents | opt
+IDEO ka-none N | No age limits | No age limits for AI chatbots. | req ka-none | opt

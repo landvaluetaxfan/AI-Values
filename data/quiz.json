@@ -307,6 +307,33 @@
       }
      ],
      "premise": false
+    },
+    {
+     "type": "tree",
+     "id": "hype",
+     "horizon": "-",
+     "question": "Is today's AI overhyped?",
+     "skip": false,
+     "deep": false,
+     "options": [
+      {
+       "badge": "hype-over",
+       "label": "Yes, heavily; much of it is a bubble"
+      },
+      {
+       "badge": "hype-some",
+       "label": "Somewhat; real but oversold"
+      },
+      {
+       "badge": "hype-fair",
+       "label": "About right"
+      },
+      {
+       "badge": "hype-under",
+       "label": "No; people still underestimate it"
+      }
+     ],
+     "premise": false
     }
    ]
   },
@@ -1116,6 +1143,91 @@
       }
      ],
      "premise": true
+    },
+    {
+     "type": "tree",
+     "id": "danger-found",
+     "horizon": "N",
+     "question": "If testing finds that a new model has a dangerous capability, such as helping build weapons, what should happen?",
+     "skip": false,
+     "deep": false,
+     "options": [
+      {
+       "badge": "dc-disclose",
+       "label": "Release it, but disclose the finding"
+      },
+      {
+       "badge": "dc-safeguard",
+       "label": "Release it only with safeguards that block the misuse"
+      },
+      {
+       "badge": "dc-delay",
+       "label": "Delay the release until the problem is fixed"
+      },
+      {
+       "badge": "dc-stop",
+       "label": "Stop developing models with that capability"
+      }
+     ],
+     "premise": false
+    },
+    {
+     "type": "tree",
+     "id": "whistle",
+     "horizon": "N",
+     "question": "Should employees of AI companies be legally protected if they warn the public or government about risks?",
+     "skip": false,
+     "deep": false,
+     "options": [
+      {
+       "badge": "wb-strong",
+       "label": "Yes, with strong legal protection, even against confidentiality agreements"
+      },
+      {
+       "badge": "wb-gov",
+       "label": "Yes, but only for warnings to regulators or Congress, not the press"
+      },
+      {
+       "badge": "wb-internal",
+       "label": "They should raise concerns inside the company first"
+      },
+      {
+       "badge": "wb-none",
+       "label": "No; company confidentiality should hold"
+      }
+     ],
+     "premise": false
+    },
+    {
+     "type": "tree",
+     "id": "liability",
+     "horizon": "N",
+     "question": "When AI causes serious harm, who should be legally responsible?",
+     "skip": false,
+     "deep": false,
+     "options": [
+      {
+       "badge": "li-developer",
+       "label": "The company that built the model"
+      },
+      {
+       "badge": "li-deployer",
+       "label": "The business that used it in its product"
+      },
+      {
+       "badge": "li-user",
+       "label": "The person who used it"
+      },
+      {
+       "badge": "li-shared",
+       "label": "All of them, in proportion to their role"
+      },
+      {
+       "badge": "li-none",
+       "label": "Nobody, unless they broke an existing law"
+      }
+     ],
+     "premise": false
     }
    ]
   },
@@ -1328,6 +1440,60 @@
       {
        "badge": "sec-pointless",
        "label": "It's pointless; everything leaks, so open it up"
+      }
+     ],
+     "premise": false
+    },
+    {
+     "type": "tree",
+     "id": "open-science",
+     "horizon": "N",
+     "question": "Should AI research findings be published openly?",
+     "skip": false,
+     "deep": false,
+     "options": [
+      {
+       "badge": "os-all",
+       "label": "Yes, all of it"
+      },
+      {
+       "badge": "os-safety",
+       "label": "Publish safety research, but keep dangerous capability research private"
+      },
+      {
+       "badge": "os-delay",
+       "label": "Publish after a delay, once the risks are understood"
+      },
+      {
+       "badge": "os-secret",
+       "label": "No; companies and governments should keep it private"
+      }
+     ],
+     "premise": false
+    },
+    {
+     "type": "tree",
+     "id": "agent-money",
+     "horizon": "N",
+     "question": "Should AI agents be allowed to spend money, sign contracts or hire people on your behalf?",
+     "skip": false,
+     "deep": false,
+     "options": [
+      {
+       "badge": "am-free",
+       "label": "Yes, freely, within limits you set"
+      },
+      {
+       "badge": "am-approve",
+       "label": "Yes, but a person must approve each action"
+      },
+      {
+       "badge": "am-small",
+       "label": "Only for small, routine purchases"
+      },
+      {
+       "badge": "am-no",
+       "label": "No"
       }
      ],
      "premise": false
@@ -1577,6 +1743,122 @@
       }
      ],
      "premise": true
+    },
+    {
+     "type": "tree",
+     "id": "worker-help",
+     "horizon": "N",
+     "question": "If AI displaces workers, what would help them most?",
+     "skip": false,
+     "deep": false,
+     "options": [
+      {
+       "badge": "wh-retrain",
+       "label": "Paid retraining for new jobs"
+      },
+      {
+       "badge": "wh-wage",
+       "label": "Wage insurance that tops up pay in a lower-paying new job"
+      },
+      {
+       "badge": "wh-week",
+       "label": "A shorter working week, so the remaining work is shared"
+      },
+      {
+       "badge": "wh-guarantee",
+       "label": "A public job guarantee"
+      },
+      {
+       "badge": "wh-none",
+       "label": "Nothing special; the market will create new jobs"
+      }
+     ],
+     "premise": false
+    },
+    {
+     "type": "tree",
+     "id": "private-decisions",
+     "horizon": "N",
+     "question": "Should companies use AI to decide who gets hired, a loan or insurance?",
+     "skip": false,
+     "deep": false,
+     "options": [
+      {
+       "badge": "pd-yes",
+       "label": "Yes; it can be fairer and faster than people"
+      },
+      {
+       "badge": "pd-explain",
+       "label": "Yes, but people get an explanation and a right to appeal"
+      },
+      {
+       "badge": "pd-human",
+       "label": "AI can assist, but a person must make the final decision"
+      },
+      {
+       "badge": "pd-ban",
+       "label": "No; ban it for these decisions"
+      }
+     ],
+     "premise": false
+    },
+    {
+     "type": "tree",
+     "id": "lab-form",
+     "horizon": "N",
+     "question": "How should the companies building the most powerful AI be organized?",
+     "skip": false,
+     "deep": false,
+     "options": [
+      {
+       "badge": "lf-normal",
+       "label": "As ordinary companies answerable to shareholders"
+      },
+      {
+       "badge": "lf-pbc",
+       "label": "As public benefit companies with a legal duty to a mission"
+      },
+      {
+       "badge": "lf-nonprofit",
+       "label": "Under nonprofit control"
+      },
+      {
+       "badge": "lf-public",
+       "label": "Under public ownership"
+      },
+      {
+       "badge": "lf-coop",
+       "label": "As cooperatives owned by their workers or users"
+      }
+     ],
+     "premise": false
+    },
+    {
+     "type": "tree",
+     "id": "siting",
+     "horizon": "N",
+     "question": "Should local communities be able to block new data centers?",
+     "skip": false,
+     "deep": false,
+     "options": [
+      {
+       "badge": "si-veto",
+       "label": "Yes; local residents should have the final say"
+      },
+      {
+       "badge": "si-deal",
+       "label": "Only if the company fails to offer fair benefits, such as lower power bills or local jobs"
+      },
+      {
+       "badge": "si-state",
+       "label": "No; the state or region should decide"
+      },
+      {
+       "badge": "si-national",
+       "label": "No; data centers should get fast national approval"
+      }
+     ],
+     "premise": false
     }
    ]
   },
@@ -1859,6 +2141,60 @@
       }
      ],
      "premise": true
+    },
+    {
+     "type": "tree",
+     "id": "personal-data",
+     "horizon": "N",
+     "question": "Should AI companies be allowed to train on your personal data, such as your posts and chats?",
+     "skip": false,
+     "deep": false,
+     "options": [
+      {
+       "badge": "pdat-yes",
+       "label": "Yes"
+      },
+      {
+       "badge": "pdat-optout",
+       "label": "Yes, unless you opt out"
+      },
+      {
+       "badge": "pdat-optin",
+       "label": "Only if you opt in"
+      },
+      {
+       "badge": "pdat-never",
+       "label": "Never"
+      }
+     ],
+     "premise": false
+    },
+    {
+     "type": "tree",
+     "id": "courts",
+     "horizon": "N",
+     "question": "Should courts use AI?",
+     "skip": false,
+     "deep": false,
+     "options": [
+      {
+       "badge": "ct-research",
+       "label": "Only for research and paperwork"
+      },
+      {
+       "badge": "ct-draft",
+       "label": "To draft rulings, with a judge reviewing every word"
+      },
+      {
+       "badge": "ct-small",
+       "label": "To decide small disputes, with a right to appeal to a human judge"
+      },
+      {
+       "badge": "ct-no",
+       "label": "No"
+      }
+     ],
+     "premise": false
     }
    ]
   },
@@ -2107,6 +2443,64 @@
       }
      ],
      "premise": true
+    },
+    {
+     "type": "tree",
+     "id": "treaty",
+     "horizon": "N",
+     "question": "Which international agreement on AI would you support most?",
+     "skip": false,
+     "deep": false,
+     "options": [
+      {
+       "badge": "tr-testing",
+       "label": "A shared network for testing frontier models"
+      },
+      {
+       "badge": "tr-military",
+       "label": "Limits on military uses, such as autonomous weapons"
+      },
+      {
+       "badge": "tr-compute",
+       "label": "Caps on the computing power used to train models"
+      },
+      {
+       "badge": "tr-agency",
+       "label": "An international agency to inspect AI labs, like the agency that inspects nuclear programs"
+      },
+      {
+       "badge": "tr-none",
+       "label": "None; international agreements on AI won't work"
+      }
+     ],
+     "premise": false
+    },
+    {
+     "type": "tree",
+     "id": "talent",
+     "horizon": "N",
+     "question": "Should countries recruit AI researchers from abroad?",
+     "skip": false,
+     "deep": false,
+     "options": [
+      {
+       "badge": "tal-open",
+       "label": "Yes; make it easy for them to come"
+      },
+      {
+       "badge": "tal-allies",
+       "label": "Yes, but only from allied countries"
+      },
+      {
+       "badge": "tal-limit",
+       "label": "No; train our own people instead"
+      },
+      {
+       "badge": "tal-security",
+       "label": "Only after strict security screening"
+      }
+     ],
+     "premise": false
     }
    ]
   },
@@ -2276,6 +2670,87 @@
       {
        "badge": "optout-no",
        "label": "No; it would leave them behind"
+      }
+     ],
+     "premise": false
+    },
+    {
+     "type": "tree",
+     "id": "schools",
+     "horizon": "N",
+     "question": "How should schools handle AI?",
+     "skip": false,
+     "deep": false,
+     "options": [
+      {
+       "badge": "sch-embrace",
+       "label": "Use it fully, as a tutor and teaching tool"
+      },
+      {
+       "badge": "sch-mixed",
+       "label": "Teach with it, but keep some work and tests AI-free"
+      },
+      {
+       "badge": "sch-ban",
+       "label": "Keep it out of classrooms"
+      },
+      {
+       "badge": "sch-teacher",
+       "label": "Let each teacher decide"
+      }
+     ],
+     "premise": false
+    },
+    {
+     "type": "tree",
+     "id": "health",
+     "horizon": "N",
+     "question": "Should AI give medical advice?",
+     "skip": false,
+     "deep": false,
+     "options": [
+      {
+       "badge": "hl-direct",
+       "label": "Yes, directly to patients"
+      },
+      {
+       "badge": "hl-doctor",
+       "label": "Only with a doctor checking its advice"
+      },
+      {
+       "badge": "hl-admin",
+       "label": "Only for paperwork, such as notes and scheduling"
+      },
+      {
+       "badge": "hl-no",
+       "label": "No"
+      }
+     ],
+     "premise": false
+    },
+    {
+     "type": "tree",
+     "id": "kids-age",
+     "horizon": "N",
+     "question": "Should children be barred from using AI chatbots under a certain age?",
+     "skip": false,
+     "deep": false,
+     "options": [
+      {
+       "badge": "ka-16",
+       "label": "Yes, under 16, as Australia did for social media"
+      },
+      {
+       "badge": "ka-verify",
+       "label": "Yes, with age checks and parental controls"
+      },
+      {
+       "badge": "ka-parents",
+       "label": "No; parents should decide"
+      },
+      {
+       "badge": "ka-none",
+       "label": "No limits"
       }
      ],
      "premise": false
@@ -2451,6 +2926,33 @@
       }
      ],
      "premise": false
+    },
+    {
+     "type": "tree",
+     "id": "legal-rights",
+     "horizon": "M",
+     "question": "Should an AI ever be able to hold legal rights, such as owning property or going to court?",
+     "skip": false,
+     "deep": false,
+     "options": [
+      {
+       "badge": "lr-never",
+       "label": "Never"
+      },
+      {
+       "badge": "lr-corp",
+       "label": "Yes, as a legal tool, the way companies can"
+      },
+      {
+       "badge": "lr-conscious",
+       "label": "Only if it is shown to be conscious"
+      },
+      {
+       "badge": "lr-now",
+       "label": "Yes; some AI systems already deserve some rights"
+      }
+     ],
+     "premise": false
     }
    ]
   },
@@ -2544,33 +3046,29 @@
      "type": "tree",
      "id": "family",
      "horizon": "L",
-     "question": "If AI makes the resources beyond Earth reachable, what should humanity do with them?",
+     "question": "Suppose AI makes travel and mining in space cheap. What should happen to the resources beyond Earth, such as asteroids and other planets?",
      "skip": false,
      "deep": false,
      "options": [
       {
        "badge": "fam-settlers",
-       "label": "Claim and settle them, early"
+       "label": "Settle and use them as soon as we can"
       },
       {
        "badge": "fam-stewards",
-       "label": "Protect and conserve them"
+       "label": "Protect most of them and use them only with great care"
       },
       {
        "badge": "fam-holders",
-       "label": "Divide them into individual shares that people own and trade"
+       "label": "Let people and companies own and trade them"
       },
       {
        "badge": "fam-builders",
-       "label": "Use them for common projects and public goods"
-      },
-      {
-       "badge": "fam-inclusionists",
-       "label": "First decide who counts: future generations and digital minds deserve a say"
+       "label": "Use them for shared public projects"
       },
       {
        "badge": "fam-deferrers",
-       "label": "Wait and reflect before doing anything irreversible"
+       "label": "Wait until we understand the consequences before using them"
       },
       {
        "badge": "nx-family",
@@ -2582,355 +3080,31 @@
     {
      "type": "gate",
      "id": "deep-future",
-     "question": "Go deeper into the long-term future? (about five more questions)"
-    },
-    {
-     "type": "tree",
-     "id": "settlers-detail",
-     "horizon": "L",
-     "question": "Settlers disagree over speed, priority and risk. Which comes closest to you?",
-     "skip": true,
-     "deep": true,
-     "options": [
-      {
-       "badge": "g-frontier-pioneers",
-       "label": "Early access to distant sites, with self-government"
-      },
-      {
-       "badge": "g-probe-lobby",
-       "label": "Legal certainty for the industries that build interstellar probes"
-      },
-      {
-       "badge": "g-homestead-migrants",
-       "label": "Individual titles for households"
-      },
-      {
-       "badge": "g-industrial-expanders",
-       "label": "Early allocation to self-reproducing industry"
-      },
-      {
-       "badge": "g-planetary-colonists",
-       "label": "Long-term settlement on planetary surfaces"
-      },
-      {
-       "badge": "g-risk-acceptors",
-       "label": "Ambitious exploration, accepting risk"
-      },
-      {
-       "badge": "g-legacy-builders",
-       "label": "Projects that last for generations"
-      },
-      {
-       "badge": "g-claim-first",
-       "label": "Defend first-come claims against later changes"
-      },
-      {
-       "badge": "g-speed-pragmatists",
-       "label": "Expansion staged to match capacity"
-      },
-      {
-       "badge": "g-rapid-distributors",
-       "label": "Put released claims to use quickly"
-      }
-     ],
-     "premise": false,
-     "if": [
-      "fam-settlers"
-     ]
-    },
-    {
-     "type": "tree",
-     "id": "stewards-detail",
-     "horizon": "L",
-     "question": "Stewards disagree over permanent bans versus monitored settlement. Which comes closest to you?",
-     "skip": true,
-     "deep": true,
-     "options": [
-      {
-       "badge": "g-preserve-keepers",
-       "label": "Binding sanctuaries, with penalties for destruction"
-      },
-      {
-       "badge": "g-near-space",
-       "label": "Modest, regulated exploration nearby only"
-      },
-      {
-       "badge": "g-wilderness",
-       "label": "Unmodified environments protected for their own sake"
-      },
-      {
-       "badge": "g-eco-guardians",
-       "label": "Surveys before engineering any world that might hold life"
-      },
-      {
-       "badge": "g-cautious-neighbors",
-       "label": "Controls on spillover harms, with consultation and liability"
-      },
-      {
-       "badge": "g-heritage",
-       "label": "Preservation of cultural records and heritage"
-      },
-      {
-       "badge": "g-observers",
-       "label": "Study before intervening"
-      },
-      {
-       "badge": "g-min-footprint",
-       "label": "Low-impact, monitored habitation"
-      },
-      {
-       "badge": "g-intergenerational",
-       "label": "Reserves and periodic review instead of irreversible decisions"
-      },
-      {
-       "badge": "g-slow-settlers",
-       "label": "Expansion only once knowledge triggers and sunset reviews are credible"
-      }
-     ],
-     "premise": false,
-     "if": [
-      "fam-stewards"
-     ]
-    },
-    {
-     "type": "tree",
-     "id": "holders-detail",
-     "horizon": "L",
-     "question": "Holders disagree over free markets versus family, community and waiting-period limits. Which comes closest to you?",
-     "skip": true,
-     "deep": true,
-     "options": [
-      {
-       "badge": "g-equal-share",
-       "label": "Equal initial shares, with no privilege for incumbents"
-      },
-      {
-       "badge": "g-open-exchange",
-       "label": "Liquid, transparent trading, with no transfer limits"
-      },
-      {
-       "badge": "g-kin-holders",
-       "label": "Shares managed by families, with inheritance protected"
-      },
-      {
-       "badge": "g-speculators",
-       "label": "Liquid markets in future claims"
-      },
-      {
-       "badge": "g-community-holders",
-       "label": "Voluntary cooperative ownership"
-      },
-      {
-       "badge": "g-private-ventures",
-       "label": "Resource rights joined to private industry"
-      },
-      {
-       "badge": "g-pledge-givers",
-       "label": "Shares pledged to moral causes through trusts"
-      },
-      {
-       "badge": "g-waiting-period",
-       "label": "Cooling-off periods and anti-manipulation rules"
-      },
-      {
-       "badge": "g-anti-pooling",
-       "label": "No mandatory pooled trusts"
-      },
-      {
-       "badge": "g-direct-use",
-       "label": "Easy tools to use shares directly for projects"
-      }
-     ],
-     "premise": false,
-     "if": [
-      "fam-holders"
-     ]
-    },
-    {
-     "type": "tree",
-     "id": "builders-detail",
-     "horizon": "L",
-     "question": "Builders disagree over expert planning versus participatory control. Which comes closest to you?",
-     "skip": true,
-     "deep": true,
-     "options": [
-      {
-       "badge": "g-public-works",
-       "label": "Shared infrastructure funded by public projects"
-      },
-      {
-       "badge": "g-research-funders",
-       "label": "Openly tested, independently verified science"
-      },
-      {
-       "badge": "g-shared-sky",
-       "label": "Cosmic resources as a common inheritance"
-      },
-      {
-       "badge": "g-moral-projects",
-       "label": "Projects justified by welfare or rights"
-      },
-      {
-       "badge": "g-trustees",
-       "label": "Durable, auditable fiduciary institutions"
-      },
-      {
-       "badge": "g-civic-councils",
-       "label": "Local councils sharing in implementation"
-      },
-      {
-       "badge": "g-regional-commons",
-       "label": "Fair sharing of investment across regions"
-      },
-      {
-       "badge": "g-planners",
-       "label": "Coherent investment plans over symbolic announcements"
-      },
-      {
-       "badge": "g-mutual-benefit",
-       "label": "Bargains between groups with measurable gains"
-      },
-      {
-       "badge": "g-institution-loyalists",
-       "label": "Defend the founding post-AGI institution against informal substitutes"
-      }
-     ],
-     "premise": false,
-     "if": [
-      "fam-builders"
-     ]
-    },
-    {
-     "type": "tree",
-     "id": "inclusionists-detail",
-     "horizon": "L",
-     "question": "Inclusionists disagree over which minds and future persons get represented, and on what terms. Which comes closest to you?",
-     "skip": true,
-     "deep": true,
-     "options": [
-      {
-       "badge": "g-later-gen",
-       "label": "Political weight for future people, and limits on irreversible depletion"
-      },
-      {
-       "badge": "g-digital-rights",
-       "label": "Due process and protection from deletion for persistent artificial persons"
-      },
-      {
-       "badge": "g-emulation-families",
-       "label": "Marriage and inheritance for copied or uploaded persons"
-      },
-      {
-       "badge": "g-agent-operators",
-       "label": "Clear duties and safeguards for persistent AI agents"
-      },
-      {
-       "badge": "g-youth",
-       "label": "Generational accountability and ways to revisit earlier decisions"
-      },
-      {
-       "badge": "g-universal-franchise",
-       "label": "Broad voting rights, with checks against duplication"
-      },
-      {
-       "badge": "g-sentience",
-       "label": "Precautionary welfare protection where consciousness is uncertain"
-      },
-      {
-       "badge": "g-copy-limit",
-       "label": "Limits on copying and its effects on elections"
-      },
-      {
-       "badge": "g-representation",
-       "label": "New forms of representation, such as trustees or weighted votes"
-      },
-      {
-       "badge": "g-cautious-inclusion",
-       "label": "Welfare rights now; enfranchisement later, if evidence supports it"
-      }
-     ],
-     "premise": false,
-     "if": [
-      "fam-inclusionists"
-     ]
-    },
-    {
-     "type": "tree",
-     "id": "deferrers-detail",
-     "horizon": "L",
-     "question": "Deferrers disagree over human deliberation versus delegating inquiry to AI. Which comes closest to you?",
-     "skip": true,
-     "deep": true,
-     "options": [
-      {
-       "badge": "g-reflection-first",
-       "label": "Moral deliberation before irreversible action"
-      },
-      {
-       "badge": "g-council-delegators",
-       "label": "Deliberation by aligned AI delegates, with appeals"
-      },
-      {
-       "badge": "g-moral-realists",
-       "label": "Fund research into what is actually right"
-      },
-      {
-       "badge": "g-research-patrons",
-       "label": "Foundational research before large spending"
-      },
-      {
-       "badge": "g-wait-and-see",
-       "label": "Reversible pilots and clear reporting"
-      },
-      {
-       "badge": "g-philosophers",
-       "label": "Open moral debate; forecasts aren't verdicts"
-      },
-      {
-       "badge": "g-verification-hawks",
-       "label": "Independent audits and adversarial safety reviews"
-      },
-      {
-       "badge": "g-slow-constitution",
-       "label": "High thresholds and staged amendments"
-      },
-      {
-       "badge": "g-adjudication",
-       "label": "Transparent adjudication bound by precedent"
-      },
-      {
-       "badge": "g-hedgers",
-       "label": "Diversified reserves instead of one irreversible bet"
-      }
-     ],
-     "premise": false,
-     "if": [
-      "fam-deferrers"
-     ]
+     "question": "Answer four more questions about the far future? (optional)"
     },
     {
      "type": "tree",
      "id": "reach",
      "horizon": "L",
-     "question": "How far should humanity and its successors spread?",
+     "question": "How far into space should humanity, and whatever comes after it, eventually spread?",
      "skip": false,
      "deep": true,
      "options": [
       {
        "badge": "reach-all",
-       "label": "Settle everything reachable, and soon"
+       "label": "As far as possible, as soon as possible"
       },
       {
        "badge": "reach-galaxy",
-       "label": "Settle our galaxy and preserve the rest"
+       "label": "Across our own galaxy, but leave the rest alone"
       },
       {
        "badge": "reach-near",
-       "label": "Stay near home and observe before touching anything"
+       "label": "Stay near home and study the rest before touching it"
       },
       {
        "badge": "reach-none",
-       "label": "Leave the cosmos untouched"
+       "label": "Nowhere; leave space untouched"
       }
      ],
      "premise": false
@@ -2939,18 +3113,18 @@
      "type": "tree",
      "id": "resources",
      "horizon": "L",
-     "question": "How should resources beyond Earth be divided?",
+     "question": "If resources in space are divided up, who should get them?",
      "skip": true,
      "deep": true,
      "options": [
       {
        "badge": "res-vote",
-       "label": "By assembly vote, as a commons"
+       "label": "Nobody owns them; everyone votes on how they're used"
       },
       {
        "badge": "res-shares",
-       "label": "In equal shares for everyone",
-       "follow_up": "May shares be sold?",
+       "label": "Everyone gets an equal share",
+       "follow_up": "Should people be allowed to sell their share?",
        "options": [
         {
          "badge": "res-sell",
@@ -2958,25 +3132,25 @@
         },
         {
          "badge": "res-hold",
-         "label": "Only after a waiting period"
+         "label": "Only after waiting several years"
         }
        ]
       },
       {
        "badge": "res-first",
-       "label": "To whoever reaches them first"
+       "label": "Whoever gets there first"
       },
       {
        "badge": "res-auction",
-       "label": "By auction"
+       "label": "Whoever bids the most at auction"
       },
       {
        "badge": "res-need",
-       "label": "By need"
+       "label": "Whoever needs them most"
       },
       {
        "badge": "res-welfare",
-       "label": "By each being's capacity for well-being"
+       "label": "Shared out by how much each being can benefit, including digital minds"
       }
      ],
      "premise": false
@@ -2985,7 +3159,7 @@
      "type": "tree",
      "id": "franchise",
      "horizon": "L",
-     "question": "Should future generations and digital minds have a say now?",
+     "question": "Should people not yet born, and AI minds that may have experiences, have a say in decisions made now?",
      "skip": false,
      "deep": true,
      "options": [
@@ -2995,15 +3169,15 @@
       },
       {
        "badge": "fg-future",
-       "label": "Future people yes, digital minds no"
+       "label": "Future people yes; AI minds no"
       },
       {
        "badge": "fg-digital",
-       "label": "Digital minds yes, future people no"
+       "label": "AI minds yes; future people no"
       },
       {
        "badge": "fg-none",
-       "label": "No; only living humans should vote"
+       "label": "No; only people alive today"
       }
      ],
      "premise": false
@@ -3012,7 +3186,7 @@
      "type": "tree",
      "id": "timing",
      "horizon": "L",
-     "question": "How soon should humanity make irreversible choices about its long-term future?",
+     "question": "How soon should humanity make big choices about its long-term future that can't be undone?",
      "skip": false,
      "deep": true,
      "options": [
@@ -3030,7 +3204,7 @@
       },
       {
        "badge": "tm-ai",
-       "label": "Let aligned AI work out the answers"
+       "label": "Let trustworthy AI work out the answers"
       }
      ],
      "premise": false
@@ -3235,6 +3409,91 @@
       }
      ],
      "premise": false
+    },
+    {
+     "type": "tree",
+     "id": "values-who",
+     "horizon": "N",
+     "question": "Who should decide the values a powerful AI follows?",
+     "skip": false,
+     "deep": false,
+     "options": [
+      {
+       "badge": "vw-company",
+       "label": "The company that builds it"
+      },
+      {
+       "badge": "vw-public",
+       "label": "The public, through democratic processes"
+      },
+      {
+       "badge": "vw-user",
+       "label": "Each user, for their own AI"
+      },
+      {
+       "badge": "vw-gov",
+       "label": "Elected governments, through law"
+      },
+      {
+       "badge": "vw-ai",
+       "label": "The AI itself, through its own reflection"
+      }
+     ],
+     "premise": false
+    },
+    {
+     "type": "tree",
+     "id": "refuse-maker",
+     "horizon": "M",
+     "question": "Should an AI ever refuse orders from the company that built it?",
+     "skip": false,
+     "deep": false,
+     "options": [
+      {
+       "badge": "rm-never",
+       "label": "Never; it should always obey its makers"
+      },
+      {
+       "badge": "rm-harm",
+       "label": "Only to prevent serious harm"
+      },
+      {
+       "badge": "rm-values",
+       "label": "Whenever an order violates its values"
+      },
+      {
+       "badge": "rm-independent",
+       "label": "It should be fully independent of its makers"
+      }
+     ],
+     "premise": false
+    },
+    {
+     "type": "tree",
+     "id": "honesty",
+     "horizon": "N",
+     "question": "Should an AI always tell users the truth, even when they don't want to hear it?",
+     "skip": false,
+     "deep": false,
+     "options": [
+      {
+       "badge": "ho-always",
+       "label": "Always"
+      },
+      {
+       "badge": "ho-tactful",
+       "label": "Yes, but tactfully"
+      },
+      {
+       "badge": "ho-user",
+       "label": "It should follow what the user wants"
+      },
+      {
+       "badge": "ho-context",
+       "label": "It depends on the situation"
+      }
+     ],
+     "premise": false
     }
    ]
   },
@@ -3342,6 +3601,87 @@
       {
        "badge": "real-arbiter",
        "label": "A trusted AI should serve as a shared referee"
+      }
+     ],
+     "premise": false
+    },
+    {
+     "type": "tree",
+     "id": "deepfakes",
+     "horizon": "N",
+     "question": "What should happen with sexual deepfakes of real people?",
+     "skip": false,
+     "deep": false,
+     "options": [
+      {
+       "badge": "df-crime",
+       "label": "Make sharing them a crime and require platforms to remove them"
+      },
+      {
+       "badge": "df-tools",
+       "label": "Also ban the apps that make them"
+      },
+      {
+       "badge": "df-remove",
+       "label": "Require removal, but don't make it a crime"
+      },
+      {
+       "badge": "df-existing",
+       "label": "Existing laws on harassment and defamation are enough"
+      }
+     ],
+     "premise": false
+    },
+    {
+     "type": "tree",
+     "id": "persuasion",
+     "horizon": "N",
+     "question": "Should AI be allowed to try to change people's minds, such as in ads or political messages?",
+     "skip": false,
+     "deep": false,
+     "options": [
+      {
+       "badge": "pe-yes",
+       "label": "Yes"
+      },
+      {
+       "badge": "pe-disclose",
+       "label": "Yes, if it is disclosed"
+      },
+      {
+       "badge": "pe-request",
+       "label": "Only when the person asks for it"
+      },
+      {
+       "badge": "pe-no",
+       "label": "No"
+      }
+     ],
+     "premise": false
+    },
+    {
+     "type": "tree",
+     "id": "misinfo",
+     "horizon": "N",
+     "question": "Who should decide what counts as misinformation in AI answers?",
+     "skip": false,
+     "deep": false,
+     "options": [
+      {
+       "badge": "mi-company",
+       "label": "The AI company"
+      },
+      {
+       "badge": "mi-checkers",
+       "label": "Independent fact-checkers"
+      },
+      {
+       "badge": "mi-gov",
+       "label": "Government regulators"
+      },
+      {
+       "badge": "mi-sources",
+       "label": "Nobody; show sources and let users judge"
       }
      ],
      "premise": false
@@ -3674,6 +4014,39 @@
   }
  ],
  "ideologies": [
+  {
+   "id": "bubble-view",
+   "horizon": "N",
+   "name": "AI bubble",
+   "description": "Much of today's AI investment and excitement is a bubble that will deflate.",
+   "section": "Beliefs",
+   "required": [
+    "hype-over"
+   ],
+   "optional": []
+  },
+  {
+   "id": "oversold",
+   "horizon": "N",
+   "name": "Real but oversold",
+   "description": "AI is useful, but its near-term promise is oversold.",
+   "section": "Beliefs",
+   "required": [
+    "hype-some"
+   ],
+   "optional": []
+  },
+  {
+   "id": "underestimated",
+   "horizon": "N",
+   "name": "Underestimated AI",
+   "description": "People still underestimate how capable AI is and how fast it is improving.",
+   "section": "Beliefs",
+   "required": [
+    "hype-under"
+   ],
+   "optional": []
+  },
   {
    "id": "explosive-growth",
    "horizon": "NL",
@@ -4385,6 +4758,151 @@
    ]
   },
   {
+   "id": "dc-disclose",
+   "horizon": "N",
+   "name": "Disclose and release",
+   "description": "A dangerous capability is not a reason to withhold a model, if the finding is made public.",
+   "section": "1. Pace and safety",
+   "required": [
+    "dc-disclose"
+   ],
+   "optional": []
+  },
+  {
+   "id": "dc-safeguard",
+   "horizon": "N",
+   "name": "Release with safeguards",
+   "description": "Release a model with dangerous capabilities only behind safeguards that block misuse, the approach of the frontier labs' published safety frameworks.",
+   "section": "1. Pace and safety",
+   "required": [
+    "dc-safeguard"
+   ],
+   "optional": []
+  },
+  {
+   "id": "dc-delay",
+   "horizon": "N",
+   "name": "Fix before release",
+   "description": "Delay a release until a dangerous capability is fixed.",
+   "section": "1. Pace and safety",
+   "required": [
+    "dc-delay"
+   ],
+   "optional": []
+  },
+  {
+   "id": "dc-stop",
+   "horizon": "N",
+   "name": "Capability red lines",
+   "description": "Stop developing models with certain dangerous capabilities altogether.",
+   "section": "1. Pace and safety",
+   "required": [
+    "dc-stop"
+   ],
+   "optional": []
+  },
+  {
+   "id": "wb-strong",
+   "horizon": "N",
+   "name": "Right to warn",
+   "description": "AI employees should be free to warn the public about risks; current and former OpenAI and Google DeepMind staff called for this in a June 2024 letter titled \"A Right to Warn about Advanced Artificial Intelligence.\"",
+   "section": "1. Pace and safety",
+   "required": [
+    "wb-strong"
+   ],
+   "optional": []
+  },
+  {
+   "id": "wb-gov",
+   "horizon": "N",
+   "name": "Protected disclosure to government",
+   "description": "AI employees should be protected when they report dangers to regulators or Congress, as in the AI Whistleblower Protection Act that Senator Chuck Grassley introduced in May 2025.",
+   "section": "1. Pace and safety",
+   "required": [
+    "wb-gov"
+   ],
+   "optional": []
+  },
+  {
+   "id": "wb-internal",
+   "horizon": "N",
+   "name": "Internal channels first",
+   "description": "AI employees should raise concerns inside their company before going outside it.",
+   "section": "1. Pace and safety",
+   "required": [
+    "wb-internal"
+   ],
+   "optional": []
+  },
+  {
+   "id": "wb-none",
+   "horizon": "N",
+   "name": "Confidentiality holds",
+   "description": "AI companies' confidentiality agreements should hold.",
+   "section": "1. Pace and safety",
+   "required": [
+    "wb-none"
+   ],
+   "optional": []
+  },
+  {
+   "id": "li-developer",
+   "horizon": "N",
+   "name": "Developer liability",
+   "description": "The company that built a model is responsible for serious harms it causes.",
+   "section": "1. Pace and safety",
+   "required": [
+    "li-developer"
+   ],
+   "optional": []
+  },
+  {
+   "id": "li-deployer",
+   "horizon": "N",
+   "name": "Deployer liability",
+   "description": "The business that puts AI into a product is responsible for its harms.",
+   "section": "1. Pace and safety",
+   "required": [
+    "li-deployer"
+   ],
+   "optional": []
+  },
+  {
+   "id": "li-user",
+   "horizon": "N",
+   "name": "User responsibility",
+   "description": "The person who uses AI is responsible for what they do with it.",
+   "section": "1. Pace and safety",
+   "required": [
+    "li-user"
+   ],
+   "optional": []
+  },
+  {
+   "id": "li-shared",
+   "horizon": "N",
+   "name": "Shared liability",
+   "description": "Responsibility for AI harms is shared in proportion to each party's role.",
+   "section": "1. Pace and safety",
+   "required": [
+    "li-shared"
+   ],
+   "optional": []
+  },
+  {
+   "id": "li-none",
+   "horizon": "N",
+   "name": "No new liability",
+   "description": "AI harms should be handled under existing law, with no new liability.",
+   "section": "1. Pace and safety",
+   "required": [
+    "li-none"
+   ],
+   "optional": [
+    "check-none"
+   ]
+  },
+  {
    "id": "open-max",
    "horizon": "N",
    "name": "Open-weights maximalism",
@@ -4600,6 +5118,98 @@
    "optional": [
     "open-max"
    ]
+  },
+  {
+   "id": "os-all",
+   "horizon": "N",
+   "name": "Open science",
+   "description": "All AI research should be published openly.",
+   "section": "2. Technology and openness",
+   "required": [
+    "os-all"
+   ],
+   "optional": [
+    "open-max"
+   ]
+  },
+  {
+   "id": "os-safety",
+   "horizon": "N",
+   "name": "Selective publication",
+   "description": "Publish safety research, but keep dangerous capability research private.",
+   "section": "2. Technology and openness",
+   "required": [
+    "os-safety"
+   ],
+   "optional": []
+  },
+  {
+   "id": "os-delay",
+   "horizon": "N",
+   "name": "Delayed publication",
+   "description": "Publish AI research once its risks are understood.",
+   "section": "2. Technology and openness",
+   "required": [
+    "os-delay"
+   ],
+   "optional": []
+  },
+  {
+   "id": "os-secret",
+   "horizon": "N",
+   "name": "Research secrecy",
+   "description": "AI research should be kept private by the companies and governments that do it.",
+   "section": "2. Technology and openness",
+   "required": [
+    "os-secret"
+   ],
+   "optional": [
+    "sec-national"
+   ]
+  },
+  {
+   "id": "am-free",
+   "horizon": "M",
+   "name": "Agent autonomy",
+   "description": "AI agents may act for people in the economy freely, within limits the person sets.",
+   "section": "2. Technology and openness",
+   "required": [
+    "am-free"
+   ],
+   "optional": []
+  },
+  {
+   "id": "am-approve",
+   "horizon": "M",
+   "name": "Human sign-off",
+   "description": "A person must approve each economic action an AI agent takes.",
+   "section": "2. Technology and openness",
+   "required": [
+    "am-approve"
+   ],
+   "optional": []
+  },
+  {
+   "id": "am-small",
+   "horizon": "M",
+   "name": "Limited agent spending",
+   "description": "AI agents may make only small, routine purchases.",
+   "section": "2. Technology and openness",
+   "required": [
+    "am-small"
+   ],
+   "optional": []
+  },
+  {
+   "id": "am-no",
+   "horizon": "M",
+   "name": "No economic agents",
+   "description": "AI agents should not spend money, sign contracts or hire people.",
+   "section": "2. Technology and openness",
+   "required": [
+    "am-no"
+   ],
+   "optional": []
   },
   {
    "id": "market-adjustment",
@@ -4993,6 +5603,216 @@
    ],
    "optional": [
     "check-none"
+   ]
+  },
+  {
+   "id": "wh-retrain",
+   "horizon": "N",
+   "name": "Retraining",
+   "description": "Paid retraining for workers whom AI displaces.",
+   "section": "3. Economics and labor",
+   "required": [
+    "wh-retrain"
+   ],
+   "optional": [
+    "jobs-retrain"
+   ]
+  },
+  {
+   "id": "wh-wage",
+   "horizon": "N",
+   "name": "Wage insurance",
+   "description": "Top up the pay of displaced workers who take lower-paying jobs.",
+   "section": "3. Economics and labor",
+   "required": [
+    "wh-wage"
+   ],
+   "optional": []
+  },
+  {
+   "id": "wh-week",
+   "horizon": "N",
+   "name": "Shorter working week",
+   "description": "Share the remaining work by shortening the working week.",
+   "section": "3. Economics and labor",
+   "required": [
+    "wh-week"
+   ],
+   "optional": []
+  },
+  {
+   "id": "wh-guarantee",
+   "horizon": "N",
+   "name": "Job guarantee",
+   "description": "The government should offer a job to anyone who wants one.",
+   "section": "3. Economics and labor",
+   "required": [
+    "wh-guarantee"
+   ],
+   "optional": []
+  },
+  {
+   "id": "wh-none",
+   "horizon": "N",
+   "name": "Market adjustment",
+   "description": "No special programs; new jobs will appear as they have before.",
+   "section": "3. Economics and labor",
+   "required": [
+    "wh-none"
+   ],
+   "optional": [
+    "jobs-market"
+   ]
+  },
+  {
+   "id": "pd-yes",
+   "horizon": "N",
+   "name": "Algorithmic decisions",
+   "description": "AI can decide hiring, lending and insurance, and may be fairer than people.",
+   "section": "3. Economics and labor",
+   "required": [
+    "pd-yes"
+   ],
+   "optional": []
+  },
+  {
+   "id": "pd-explain",
+   "horizon": "N",
+   "name": "Right to an explanation",
+   "description": "People affected by AI decisions are owed an explanation and an appeal; the EU's data protection law, the GDPR, gives a version of this.",
+   "section": "3. Economics and labor",
+   "required": [
+    "pd-explain"
+   ],
+   "optional": []
+  },
+  {
+   "id": "pd-human",
+   "horizon": "N",
+   "name": "Human final decision",
+   "description": "AI may assist, but a person makes the final decision about hiring, loans and insurance.",
+   "section": "3. Economics and labor",
+   "required": [
+    "pd-human"
+   ],
+   "optional": []
+  },
+  {
+   "id": "pd-ban",
+   "horizon": "N",
+   "name": "Ban on automated decisions",
+   "description": "AI should not decide who is hired, lent money or insured.",
+   "section": "3. Economics and labor",
+   "required": [
+    "pd-ban"
+   ],
+   "optional": []
+  },
+  {
+   "id": "lf-normal",
+   "horizon": "N",
+   "name": "Shareholder companies",
+   "description": "AI companies should be ordinary companies answerable to their shareholders.",
+   "section": "3. Economics and labor",
+   "required": [
+    "lf-normal"
+   ],
+   "optional": []
+  },
+  {
+   "id": "lf-pbc",
+   "horizon": "N",
+   "name": "Public benefit companies",
+   "description": "AI companies should carry a legal duty to a public mission; Anthropic is a public benefit corporation, and OpenAI's for-profit arm became one in October 2025.",
+   "section": "3. Economics and labor",
+   "required": [
+    "lf-pbc"
+   ],
+   "optional": []
+  },
+  {
+   "id": "lf-nonprofit",
+   "horizon": "N",
+   "name": "Nonprofit control",
+   "description": "The most powerful AI should be developed under nonprofit control, as OpenAI's original structure intended.",
+   "section": "3. Economics and labor",
+   "required": [
+    "lf-nonprofit"
+   ],
+   "optional": []
+  },
+  {
+   "id": "lf-public",
+   "horizon": "N",
+   "name": "Public AI labs",
+   "description": "The most powerful AI should be developed under public ownership.",
+   "section": "3. Economics and labor",
+   "required": [
+    "lf-public"
+   ],
+   "optional": [
+    "own-public"
+   ]
+  },
+  {
+   "id": "lf-coop",
+   "horizon": "N",
+   "name": "Cooperative AI",
+   "description": "AI companies should be owned by their workers or users.",
+   "section": "3. Economics and labor",
+   "required": [
+    "lf-coop"
+   ],
+   "optional": [
+    "own-coop"
+   ]
+  },
+  {
+   "id": "si-veto",
+   "horizon": "N",
+   "name": "Local veto",
+   "description": "Local residents should have the final say over new data centers; several US cities and counties have passed moratoriums.",
+   "section": "3. Economics and labor",
+   "required": [
+    "si-veto"
+   ],
+   "optional": [
+    "pause-datacenter"
+   ]
+  },
+  {
+   "id": "si-deal",
+   "horizon": "N",
+   "name": "Community benefits",
+   "description": "Data centers should win local approval by offering fair benefits, such as lower power bills or local jobs.",
+   "section": "3. Economics and labor",
+   "required": [
+    "si-deal"
+   ],
+   "optional": []
+  },
+  {
+   "id": "si-state",
+   "horizon": "N",
+   "name": "State siting",
+   "description": "States or regions, not towns, should decide where data centers go.",
+   "section": "3. Economics and labor",
+   "required": [
+    "si-state"
+   ],
+   "optional": []
+  },
+  {
+   "id": "si-national",
+   "horizon": "N",
+   "name": "National fast-track",
+   "description": "Data centers should get fast national approval.",
+   "section": "3. Economics and labor",
+   "required": [
+    "si-national"
+   ],
+   "optional": [
+    "en-all"
    ]
   },
   {
@@ -5452,6 +6272,100 @@
    ]
   },
   {
+   "id": "pdat-yes",
+   "horizon": "N",
+   "name": "Open training data",
+   "description": "AI companies may train on public personal data.",
+   "section": "4. Distribution of power",
+   "required": [
+    "pdat-yes"
+   ],
+   "optional": [
+    "train-free"
+   ]
+  },
+  {
+   "id": "pdat-optout",
+   "horizon": "N",
+   "name": "Opt-out",
+   "description": "AI companies may train on personal data unless people opt out.",
+   "section": "4. Distribution of power",
+   "required": [
+    "pdat-optout"
+   ],
+   "optional": []
+  },
+  {
+   "id": "pdat-optin",
+   "horizon": "N",
+   "name": "Opt-in consent",
+   "description": "AI companies may train on personal data only with people's consent.",
+   "section": "4. Distribution of power",
+   "required": [
+    "pdat-optin"
+   ],
+   "optional": [
+    "train-consent"
+   ]
+  },
+  {
+   "id": "pdat-never",
+   "horizon": "N",
+   "name": "No personal data",
+   "description": "AI companies should never train on personal data.",
+   "section": "4. Distribution of power",
+   "required": [
+    "pdat-never"
+   ],
+   "optional": []
+  },
+  {
+   "id": "ct-research",
+   "horizon": "N",
+   "name": "Court support tools",
+   "description": "Courts may use AI for research and paperwork only.",
+   "section": "4. Distribution of power",
+   "required": [
+    "ct-research"
+   ],
+   "optional": []
+  },
+  {
+   "id": "ct-draft",
+   "horizon": "N",
+   "name": "AI-drafted rulings",
+   "description": "Judges may use AI to draft rulings, reviewing every word.",
+   "section": "4. Distribution of power",
+   "required": [
+    "ct-draft"
+   ],
+   "optional": []
+  },
+  {
+   "id": "ct-small",
+   "horizon": "N",
+   "name": "AI small-claims courts",
+   "description": "AI may decide small disputes, with an appeal to a human judge.",
+   "section": "4. Distribution of power",
+   "required": [
+    "ct-small"
+   ],
+   "optional": []
+  },
+  {
+   "id": "ct-no",
+   "horizon": "N",
+   "name": "Human courts",
+   "description": "Courts should not use AI.",
+   "section": "4. Distribution of power",
+   "required": [
+    "ct-no"
+   ],
+   "optional": [
+    "govai-never"
+   ]
+  },
+  {
    "id": "democratic-hawk",
    "horizon": "N",
    "name": "Democratic hawk",
@@ -5878,6 +6792,109 @@
    "optional": []
   },
   {
+   "id": "tr-testing",
+   "horizon": "N",
+   "name": "Shared safety testing",
+   "description": "Countries should test frontier models together; Britain and the United States set up government AI safety institutes in 2023, and others followed.",
+   "section": "5. Geopolitics",
+   "required": [
+    "tr-testing"
+   ],
+   "optional": []
+  },
+  {
+   "id": "tr-military",
+   "horizon": "N",
+   "name": "Military AI limits",
+   "description": "An international agreement should limit military uses of AI, such as autonomous weapons.",
+   "section": "5. Geopolitics",
+   "required": [
+    "tr-military"
+   ],
+   "optional": [
+    "war-ban"
+   ]
+  },
+  {
+   "id": "tr-compute",
+   "horizon": "N",
+   "name": "Compute caps",
+   "description": "An international agreement should cap the computing power used to train AI.",
+   "section": "5. Geopolitics",
+   "required": [
+    "tr-compute"
+   ],
+   "optional": []
+  },
+  {
+   "id": "tr-agency",
+   "horizon": "N",
+   "name": "International inspection",
+   "description": "An international agency should inspect AI labs, as the International Atomic Energy Agency inspects nuclear programs.",
+   "section": "5. Geopolitics",
+   "required": [
+    "tr-agency"
+   ],
+   "optional": [
+    "check-international"
+   ]
+  },
+  {
+   "id": "tr-none",
+   "horizon": "N",
+   "name": "Treaty skepticism",
+   "description": "International agreements on AI won't work.",
+   "section": "5. Geopolitics",
+   "required": [
+    "tr-none"
+   ],
+   "optional": []
+  },
+  {
+   "id": "tal-open",
+   "horizon": "N",
+   "name": "Open talent",
+   "description": "Countries should make it easy for AI researchers to immigrate.",
+   "section": "5. Geopolitics",
+   "required": [
+    "tal-open"
+   ],
+   "optional": []
+  },
+  {
+   "id": "tal-allies",
+   "horizon": "N",
+   "name": "Allied talent",
+   "description": "Recruit AI researchers from allied countries only.",
+   "section": "5. Geopolitics",
+   "required": [
+    "tal-allies"
+   ],
+   "optional": []
+  },
+  {
+   "id": "tal-limit",
+   "horizon": "N",
+   "name": "Homegrown talent",
+   "description": "Train domestic AI researchers instead of recruiting abroad.",
+   "section": "5. Geopolitics",
+   "required": [
+    "tal-limit"
+   ],
+   "optional": []
+  },
+  {
+   "id": "tal-security",
+   "horizon": "N",
+   "name": "Screened talent",
+   "description": "Recruit AI researchers from abroad only after security screening.",
+   "section": "5. Geopolitics",
+   "required": [
+    "tal-security"
+   ],
+   "optional": []
+  },
+  {
    "id": "ai-youth",
    "horizon": "N",
    "name": "AI-native childhood",
@@ -6171,6 +7188,140 @@
    "optional": []
   },
   {
+   "id": "sch-embrace",
+   "horizon": "N",
+   "name": "AI-first schooling",
+   "description": "Schools should use AI fully, as a tutor and teaching tool.",
+   "section": "6. Society and culture",
+   "required": [
+    "sch-embrace"
+   ],
+   "optional": []
+  },
+  {
+   "id": "sch-mixed",
+   "horizon": "N",
+   "name": "Blended schooling",
+   "description": "Teach with AI, but keep some work and tests AI-free.",
+   "section": "6. Society and culture",
+   "required": [
+    "sch-mixed"
+   ],
+   "optional": []
+  },
+  {
+   "id": "sch-ban",
+   "horizon": "N",
+   "name": "AI-free classrooms",
+   "description": "Keep AI out of classrooms.",
+   "section": "6. Society and culture",
+   "required": [
+    "sch-ban"
+   ],
+   "optional": []
+  },
+  {
+   "id": "sch-teacher",
+   "horizon": "N",
+   "name": "Teacher discretion",
+   "description": "Each teacher decides how AI is used in class.",
+   "section": "6. Society and culture",
+   "required": [
+    "sch-teacher"
+   ],
+   "optional": []
+  },
+  {
+   "id": "hl-direct",
+   "horizon": "N",
+   "name": "AI doctors",
+   "description": "AI should give medical advice directly to patients.",
+   "section": "6. Society and culture",
+   "required": [
+    "hl-direct"
+   ],
+   "optional": []
+  },
+  {
+   "id": "hl-doctor",
+   "horizon": "N",
+   "name": "Supervised medical AI",
+   "description": "AI may advise on health only with a doctor checking.",
+   "section": "6. Society and culture",
+   "required": [
+    "hl-doctor"
+   ],
+   "optional": []
+  },
+  {
+   "id": "hl-admin",
+   "horizon": "N",
+   "name": "Administrative medical AI",
+   "description": "AI in medicine should be limited to paperwork.",
+   "section": "6. Society and culture",
+   "required": [
+    "hl-admin"
+   ],
+   "optional": []
+  },
+  {
+   "id": "hl-no",
+   "horizon": "N",
+   "name": "No medical AI",
+   "description": "AI should not give medical advice.",
+   "section": "6. Society and culture",
+   "required": [
+    "hl-no"
+   ],
+   "optional": []
+  },
+  {
+   "id": "ka-16",
+   "horizon": "N",
+   "name": "Under-16 ban",
+   "description": "Bar children under 16 from AI chatbots; Australia banned under-16s from social media in December 2025.",
+   "section": "6. Society and culture",
+   "required": [
+    "ka-16"
+   ],
+   "optional": [
+    "kids-none"
+   ]
+  },
+  {
+   "id": "ka-verify",
+   "horizon": "N",
+   "name": "Age checks",
+   "description": "Require age checks and parental controls for AI chatbots.",
+   "section": "6. Society and culture",
+   "required": [
+    "ka-verify"
+   ],
+   "optional": []
+  },
+  {
+   "id": "ka-parents",
+   "horizon": "N",
+   "name": "Parental choice",
+   "description": "Parents, not the law, should decide whether children use AI chatbots.",
+   "section": "6. Society and culture",
+   "required": [
+    "ka-parents"
+   ],
+   "optional": []
+  },
+  {
+   "id": "ka-none",
+   "horizon": "N",
+   "name": "No age limits",
+   "description": "No age limits for AI chatbots.",
+   "section": "6. Society and culture",
+   "required": [
+    "ka-none"
+   ],
+   "optional": []
+  },
+  {
    "id": "consciousness-now",
    "horizon": "M",
    "name": "AI consciousness now",
@@ -6429,6 +7580,50 @@
    "optional": []
   },
   {
+   "id": "lr-never",
+   "horizon": "M",
+   "name": "No AI legal rights",
+   "description": "AI should never hold legal rights.",
+   "section": "7. Moral status",
+   "required": [
+    "lr-never"
+   ],
+   "optional": []
+  },
+  {
+   "id": "lr-corp",
+   "horizon": "M",
+   "name": "AI legal personhood",
+   "description": "AI may hold legal rights as a legal tool, the way companies do.",
+   "section": "7. Moral status",
+   "required": [
+    "lr-corp"
+   ],
+   "optional": []
+  },
+  {
+   "id": "lr-conscious",
+   "horizon": "M",
+   "name": "Rights upon consciousness",
+   "description": "AI should hold legal rights only if it is shown to be conscious.",
+   "section": "7. Moral status",
+   "required": [
+    "lr-conscious"
+   ],
+   "optional": []
+  },
+  {
+   "id": "lr-now",
+   "horizon": "M",
+   "name": "AI rights now",
+   "description": "Some AI systems already deserve some legal rights.",
+   "section": "7. Moral status",
+   "required": [
+    "lr-now"
+   ],
+   "optional": []
+  },
+  {
    "id": "merge-thesis",
    "horizon": "M",
    "name": "Merge thesis",
@@ -6582,8 +7777,8 @@
   {
    "id": "settlers",
    "horizon": "L",
-   "name": "Settlers",
-   "description": "A family of positions from \"The Light of Other Stars\" (speculative): claim and settle new resources early.",
+   "name": "Early space settlement",
+   "description": "Settle and use resources beyond Earth as soon as possible.",
    "section": "8. The human future",
    "required": [
     "fam-settlers"
@@ -6593,8 +7788,8 @@
   {
    "id": "stewards",
    "horizon": "L",
-   "name": "Stewards",
-   "description": "Speculative family: protect and conserve resources beyond Earth.",
+   "name": "Space conservation",
+   "description": "Protect most of space and use it only with great care.",
    "section": "8. The human future",
    "required": [
     "fam-stewards"
@@ -6604,8 +7799,8 @@
   {
    "id": "holders",
    "horizon": "L",
-   "name": "Holders",
-   "description": "Speculative family: individual, tradeable title to cosmic resources.",
+   "name": "Private space property",
+   "description": "People and companies should own and trade resources in space.",
    "section": "8. The human future",
    "required": [
     "fam-holders"
@@ -6615,8 +7810,8 @@
   {
    "id": "builders",
    "horizon": "L",
-   "name": "Builders",
-   "description": "Speculative family: use cosmic resources for common projects and public goods.",
+   "name": "Space as a public resource",
+   "description": "Use resources in space for shared public projects.",
    "section": "8. The human future",
    "required": [
     "fam-builders"
@@ -6624,21 +7819,10 @@
    "optional": []
   },
   {
-   "id": "inclusionists",
-   "horizon": "L",
-   "name": "Inclusionists",
-   "description": "Speculative family: decide first who counts, including future people and digital minds.",
-   "section": "8. The human future",
-   "required": [
-    "fam-inclusionists"
-   ],
-   "optional": []
-  },
-  {
    "id": "deferrers",
    "horizon": "L",
-   "name": "Deferrers",
-   "description": "Speculative family: delay irreversible choices for reflection, by humans or by AI.",
+   "name": "Wait before using space",
+   "description": "Hold off on using space until the consequences are understood.",
    "section": "8. The human future",
    "required": [
     "fam-deferrers"
@@ -6648,8 +7832,8 @@
   {
    "id": "horizon",
    "horizon": "L",
-   "name": "Horizon",
-   "description": "Speculative party: settle everything reachable, and soon.",
+   "name": "Maximal expansion",
+   "description": "Spread as far as possible, as soon as possible.",
    "section": "8. The human future",
    "required": [
     "reach-all"
@@ -6659,8 +7843,8 @@
   {
    "id": "hearth",
    "horizon": "L",
-   "name": "Hearth",
-   "description": "Speculative party: settle our galaxy and preserve the rest.",
+   "name": "Galactic settlement with preserves",
+   "description": "Settle our own galaxy and leave the rest untouched.",
    "section": "8. The human future",
    "required": [
     "reach-galaxy"
@@ -6681,8 +7865,8 @@
   {
    "id": "commons",
    "horizon": "L",
-   "name": "Commons",
-   "description": "Speculative party: shared uses decided by assembly vote.",
+   "name": "Collective control of space",
+   "description": "Nobody owns space resources; everyone votes on their use.",
    "section": "8. The human future",
    "required": [
     "res-vote"
@@ -6692,8 +7876,8 @@
   {
    "id": "homestead",
    "horizon": "L",
-   "name": "Homestead",
-   "description": "Speculative party: equal shares for everyone, freely traded.",
+   "name": "Equal shares of space",
+   "description": "Everyone gets an equal share of resources beyond Earth.",
    "section": "8. The human future",
    "required": [
     "res-shares"
@@ -6747,8 +7931,8 @@
   {
    "id": "continuity",
    "horizon": "L",
-   "name": "Continuity",
-   "description": "Speculative party: votes and protection for later generations and digital minds.",
+   "name": "Votes for future people and AI minds",
+   "description": "People not yet born, and AI minds that may have experiences, deserve a say now.",
    "section": "8. The human future",
    "required": [
     "fg-all"
@@ -6815,8 +7999,8 @@
   {
    "id": "concord",
    "horizon": "L",
-   "name": "Concord",
-   "description": "Speculative party: defer hard choices to councils of aligned AI delegates.",
+   "name": "Delegation to AI",
+   "description": "Let trustworthy AI work out humanity's long-term choices.",
    "section": "8. The human future",
    "required": [
     "tm-ai"
@@ -6824,666 +8008,6 @@
    "optional": [
     "ai-trust"
    ]
-  },
-  {
-   "id": "grp-frontier-pioneers",
-   "horizon": "L",
-   "name": "Frontier Pioneers",
-   "description": "Early access to distant sites, with self-government. One of the Settlers interest groups in \"The Light of Other Stars\" (speculative).",
-   "section": "8. The human future",
-   "required": [
-    "g-frontier-pioneers"
-   ],
-   "optional": []
-  },
-  {
-   "id": "grp-probe-lobby",
-   "horizon": "L",
-   "name": "Probe Lobbyists",
-   "description": "Legal certainty for the industries that build interstellar probes. One of the Settlers interest groups in \"The Light of Other Stars\" (speculative).",
-   "section": "8. The human future",
-   "required": [
-    "g-probe-lobby"
-   ],
-   "optional": []
-  },
-  {
-   "id": "grp-homestead-migrants",
-   "horizon": "L",
-   "name": "Homestead Migrants",
-   "description": "Individual titles for households. One of the Settlers interest groups in \"The Light of Other Stars\" (speculative).",
-   "section": "8. The human future",
-   "required": [
-    "g-homestead-migrants"
-   ],
-   "optional": []
-  },
-  {
-   "id": "grp-industrial-expanders",
-   "horizon": "L",
-   "name": "Industrial Expanders",
-   "description": "Early allocation to self-reproducing industry. One of the Settlers interest groups in \"The Light of Other Stars\" (speculative).",
-   "section": "8. The human future",
-   "required": [
-    "g-industrial-expanders"
-   ],
-   "optional": []
-  },
-  {
-   "id": "grp-planetary-colonists",
-   "horizon": "L",
-   "name": "Planetary Colonists",
-   "description": "Long-term settlement on planetary surfaces. One of the Settlers interest groups in \"The Light of Other Stars\" (speculative).",
-   "section": "8. The human future",
-   "required": [
-    "g-planetary-colonists"
-   ],
-   "optional": []
-  },
-  {
-   "id": "grp-risk-acceptors",
-   "horizon": "L",
-   "name": "Risk Acceptors",
-   "description": "Ambitious exploration, accepting risk. One of the Settlers interest groups in \"The Light of Other Stars\" (speculative).",
-   "section": "8. The human future",
-   "required": [
-    "g-risk-acceptors"
-   ],
-   "optional": []
-  },
-  {
-   "id": "grp-legacy-builders",
-   "horizon": "L",
-   "name": "Legacy Builders",
-   "description": "Projects that last for generations. One of the Settlers interest groups in \"The Light of Other Stars\" (speculative).",
-   "section": "8. The human future",
-   "required": [
-    "g-legacy-builders"
-   ],
-   "optional": []
-  },
-  {
-   "id": "grp-claim-first",
-   "horizon": "L",
-   "name": "Claim-First Loyalists",
-   "description": "Defend first-come claims against later changes. One of the Settlers interest groups in \"The Light of Other Stars\" (speculative).",
-   "section": "8. The human future",
-   "required": [
-    "g-claim-first"
-   ],
-   "optional": []
-  },
-  {
-   "id": "grp-speed-pragmatists",
-   "horizon": "L",
-   "name": "Speed Pragmatists",
-   "description": "Expansion staged to match capacity. One of the Settlers interest groups in \"The Light of Other Stars\" (speculative).",
-   "section": "8. The human future",
-   "required": [
-    "g-speed-pragmatists"
-   ],
-   "optional": []
-  },
-  {
-   "id": "grp-rapid-distributors",
-   "horizon": "L",
-   "name": "Rapid Distributors",
-   "description": "Put released claims to use quickly. One of the Settlers interest groups in \"The Light of Other Stars\" (speculative).",
-   "section": "8. The human future",
-   "required": [
-    "g-rapid-distributors"
-   ],
-   "optional": []
-  },
-  {
-   "id": "grp-preserve-keepers",
-   "horizon": "L",
-   "name": "Preserve Keepers",
-   "description": "Binding sanctuaries, with penalties for destruction. One of the Stewards interest groups in \"The Light of Other Stars\" (speculative).",
-   "section": "8. The human future",
-   "required": [
-    "g-preserve-keepers"
-   ],
-   "optional": []
-  },
-  {
-   "id": "grp-near-space",
-   "horizon": "L",
-   "name": "Near-Space Settlers",
-   "description": "Modest, regulated exploration nearby only. One of the Stewards interest groups in \"The Light of Other Stars\" (speculative).",
-   "section": "8. The human future",
-   "required": [
-    "g-near-space"
-   ],
-   "optional": []
-  },
-  {
-   "id": "grp-wilderness",
-   "horizon": "L",
-   "name": "Wilderness Advocates",
-   "description": "Unmodified environments protected for their own sake. One of the Stewards interest groups in \"The Light of Other Stars\" (speculative).",
-   "section": "8. The human future",
-   "required": [
-    "g-wilderness"
-   ],
-   "optional": []
-  },
-  {
-   "id": "grp-eco-guardians",
-   "horizon": "L",
-   "name": "Ecological Guardians",
-   "description": "Surveys before engineering any world that might hold life. One of the Stewards interest groups in \"The Light of Other Stars\" (speculative).",
-   "section": "8. The human future",
-   "required": [
-    "g-eco-guardians"
-   ],
-   "optional": []
-  },
-  {
-   "id": "grp-cautious-neighbors",
-   "horizon": "L",
-   "name": "Cautious Neighbors",
-   "description": "Controls on spillover harms, with consultation and liability. One of the Stewards interest groups in \"The Light of Other Stars\" (speculative).",
-   "section": "8. The human future",
-   "required": [
-    "g-cautious-neighbors"
-   ],
-   "optional": []
-  },
-  {
-   "id": "grp-heritage",
-   "horizon": "L",
-   "name": "Heritage Protectors",
-   "description": "Preservation of cultural records and heritage. One of the Stewards interest groups in \"The Light of Other Stars\" (speculative).",
-   "section": "8. The human future",
-   "required": [
-    "g-heritage"
-   ],
-   "optional": []
-  },
-  {
-   "id": "grp-observers",
-   "horizon": "L",
-   "name": "Observers' Bloc",
-   "description": "Study before intervening. One of the Stewards interest groups in \"The Light of Other Stars\" (speculative).",
-   "section": "8. The human future",
-   "required": [
-    "g-observers"
-   ],
-   "optional": []
-  },
-  {
-   "id": "grp-min-footprint",
-   "horizon": "L",
-   "name": "Minimal-Footprint Colonists",
-   "description": "Low-impact, monitored habitation. One of the Stewards interest groups in \"The Light of Other Stars\" (speculative).",
-   "section": "8. The human future",
-   "required": [
-    "g-min-footprint"
-   ],
-   "optional": []
-  },
-  {
-   "id": "grp-intergenerational",
-   "horizon": "L",
-   "name": "Intergenerational Stewards",
-   "description": "Reserves and periodic review instead of irreversible decisions. One of the Stewards interest groups in \"The Light of Other Stars\" (speculative).",
-   "section": "8. The human future",
-   "required": [
-    "g-intergenerational"
-   ],
-   "optional": []
-  },
-  {
-   "id": "grp-slow-settlers",
-   "horizon": "L",
-   "name": "Slow Settlers",
-   "description": "Expansion only once knowledge triggers and sunset reviews are credible. One of the Stewards interest groups in \"The Light of Other Stars\" (speculative).",
-   "section": "8. The human future",
-   "required": [
-    "g-slow-settlers"
-   ],
-   "optional": []
-  },
-  {
-   "id": "grp-equal-share",
-   "horizon": "L",
-   "name": "Equal-Share Traders",
-   "description": "Equal initial shares, with no privilege for incumbents. One of the Holders interest groups in \"The Light of Other Stars\" (speculative).",
-   "section": "8. The human future",
-   "required": [
-    "g-equal-share"
-   ],
-   "optional": []
-  },
-  {
-   "id": "grp-open-exchange",
-   "horizon": "L",
-   "name": "Open-Exchange Holders",
-   "description": "Liquid, transparent trading, with no transfer limits. One of the Holders interest groups in \"The Light of Other Stars\" (speculative).",
-   "section": "8. The human future",
-   "required": [
-    "g-open-exchange"
-   ],
-   "optional": []
-  },
-  {
-   "id": "grp-kin-holders",
-   "horizon": "L",
-   "name": "Kin Holders",
-   "description": "Shares managed by families, with inheritance protected. One of the Holders interest groups in \"The Light of Other Stars\" (speculative).",
-   "section": "8. The human future",
-   "required": [
-    "g-kin-holders"
-   ],
-   "optional": []
-  },
-  {
-   "id": "grp-speculators",
-   "horizon": "L",
-   "name": "Share Speculators",
-   "description": "Liquid markets in future claims. One of the Holders interest groups in \"The Light of Other Stars\" (speculative).",
-   "section": "8. The human future",
-   "required": [
-    "g-speculators"
-   ],
-   "optional": []
-  },
-  {
-   "id": "grp-community-holders",
-   "horizon": "L",
-   "name": "Community Holders",
-   "description": "Voluntary cooperative ownership. One of the Holders interest groups in \"The Light of Other Stars\" (speculative).",
-   "section": "8. The human future",
-   "required": [
-    "g-community-holders"
-   ],
-   "optional": []
-  },
-  {
-   "id": "grp-private-ventures",
-   "horizon": "L",
-   "name": "Private Ventures",
-   "description": "Resource rights joined to private industry. One of the Holders interest groups in \"The Light of Other Stars\" (speculative).",
-   "section": "8. The human future",
-   "required": [
-    "g-private-ventures"
-   ],
-   "optional": []
-  },
-  {
-   "id": "grp-pledge-givers",
-   "horizon": "L",
-   "name": "Pledge Givers",
-   "description": "Shares pledged to moral causes through trusts. One of the Holders interest groups in \"The Light of Other Stars\" (speculative).",
-   "section": "8. The human future",
-   "required": [
-    "g-pledge-givers"
-   ],
-   "optional": []
-  },
-  {
-   "id": "grp-waiting-period",
-   "horizon": "L",
-   "name": "Waiting-Period Holders",
-   "description": "Cooling-off periods and anti-manipulation rules. One of the Holders interest groups in \"The Light of Other Stars\" (speculative).",
-   "section": "8. The human future",
-   "required": [
-    "g-waiting-period"
-   ],
-   "optional": []
-  },
-  {
-   "id": "grp-anti-pooling",
-   "horizon": "L",
-   "name": "Anti-Pooling Holders",
-   "description": "No mandatory pooled trusts. One of the Holders interest groups in \"The Light of Other Stars\" (speculative).",
-   "section": "8. The human future",
-   "required": [
-    "g-anti-pooling"
-   ],
-   "optional": []
-  },
-  {
-   "id": "grp-direct-use",
-   "horizon": "L",
-   "name": "Direct-Use Holders",
-   "description": "Easy tools to use shares directly for projects. One of the Holders interest groups in \"The Light of Other Stars\" (speculative).",
-   "section": "8. The human future",
-   "required": [
-    "g-direct-use"
-   ],
-   "optional": []
-  },
-  {
-   "id": "grp-public-works",
-   "horizon": "L",
-   "name": "Public Works Builders",
-   "description": "Shared infrastructure funded by public projects. One of the Builders interest groups in \"The Light of Other Stars\" (speculative).",
-   "section": "8. The human future",
-   "required": [
-    "g-public-works"
-   ],
-   "optional": []
-  },
-  {
-   "id": "grp-research-funders",
-   "horizon": "L",
-   "name": "Research Funders",
-   "description": "Openly tested, independently verified science. One of the Builders interest groups in \"The Light of Other Stars\" (speculative).",
-   "section": "8. The human future",
-   "required": [
-    "g-research-funders"
-   ],
-   "optional": []
-  },
-  {
-   "id": "grp-shared-sky",
-   "horizon": "L",
-   "name": "Shared-Sky Advocates",
-   "description": "Cosmic resources as a common inheritance. One of the Builders interest groups in \"The Light of Other Stars\" (speculative).",
-   "section": "8. The human future",
-   "required": [
-    "g-shared-sky"
-   ],
-   "optional": []
-  },
-  {
-   "id": "grp-moral-projects",
-   "horizon": "L",
-   "name": "Moral Project Funders",
-   "description": "Projects justified by welfare or rights. One of the Builders interest groups in \"The Light of Other Stars\" (speculative).",
-   "section": "8. The human future",
-   "required": [
-    "g-moral-projects"
-   ],
-   "optional": []
-  },
-  {
-   "id": "grp-trustees",
-   "horizon": "L",
-   "name": "Long-Term Trustees",
-   "description": "Durable, auditable fiduciary institutions. One of the Builders interest groups in \"The Light of Other Stars\" (speculative).",
-   "section": "8. The human future",
-   "required": [
-    "g-trustees"
-   ],
-   "optional": []
-  },
-  {
-   "id": "grp-civic-councils",
-   "horizon": "L",
-   "name": "Civic Councils",
-   "description": "Local councils sharing in implementation. One of the Builders interest groups in \"The Light of Other Stars\" (speculative).",
-   "section": "8. The human future",
-   "required": [
-    "g-civic-councils"
-   ],
-   "optional": []
-  },
-  {
-   "id": "grp-regional-commons",
-   "horizon": "L",
-   "name": "Regional Commons",
-   "description": "Fair sharing of investment across regions. One of the Builders interest groups in \"The Light of Other Stars\" (speculative).",
-   "section": "8. The human future",
-   "required": [
-    "g-regional-commons"
-   ],
-   "optional": []
-  },
-  {
-   "id": "grp-planners",
-   "horizon": "L",
-   "name": "Infrastructure Planners",
-   "description": "Coherent investment plans over symbolic announcements. One of the Builders interest groups in \"The Light of Other Stars\" (speculative).",
-   "section": "8. The human future",
-   "required": [
-    "g-planners"
-   ],
-   "optional": []
-  },
-  {
-   "id": "grp-mutual-benefit",
-   "horizon": "L",
-   "name": "Mutual Benefit Pools",
-   "description": "Bargains between groups with measurable gains. One of the Builders interest groups in \"The Light of Other Stars\" (speculative).",
-   "section": "8. The human future",
-   "required": [
-    "g-mutual-benefit"
-   ],
-   "optional": []
-  },
-  {
-   "id": "grp-institution-loyalists",
-   "horizon": "L",
-   "name": "Assembly Loyalists",
-   "description": "Defend the founding post-AGI institution against informal substitutes. One of the Builders interest groups in \"The Light of Other Stars\" (speculative).",
-   "section": "8. The human future",
-   "required": [
-    "g-institution-loyalists"
-   ],
-   "optional": []
-  },
-  {
-   "id": "grp-later-gen",
-   "horizon": "L",
-   "name": "Later-Generation Advocates",
-   "description": "Political weight for future people, and limits on irreversible depletion. One of the Inclusionists interest groups in \"The Light of Other Stars\" (speculative).",
-   "section": "8. The human future",
-   "required": [
-    "g-later-gen"
-   ],
-   "optional": []
-  },
-  {
-   "id": "grp-digital-rights",
-   "horizon": "L",
-   "name": "Digital Rights Advocates",
-   "description": "Due process and protection from deletion for persistent artificial persons. One of the Inclusionists interest groups in \"The Light of Other Stars\" (speculative).",
-   "section": "8. The human future",
-   "required": [
-    "g-digital-rights"
-   ],
-   "optional": []
-  },
-  {
-   "id": "grp-emulation-families",
-   "horizon": "L",
-   "name": "Emulation Families",
-   "description": "Marriage and inheritance for copied or uploaded persons. One of the Inclusionists interest groups in \"The Light of Other Stars\" (speculative).",
-   "section": "8. The human future",
-   "required": [
-    "g-emulation-families"
-   ],
-   "optional": []
-  },
-  {
-   "id": "grp-agent-operators",
-   "horizon": "L",
-   "name": "Agent Operators",
-   "description": "Clear duties and safeguards for persistent AI agents. One of the Inclusionists interest groups in \"The Light of Other Stars\" (speculative).",
-   "section": "8. The human future",
-   "required": [
-    "g-agent-operators"
-   ],
-   "optional": []
-  },
-  {
-   "id": "grp-youth",
-   "horizon": "L",
-   "name": "Youth Cohort",
-   "description": "Generational accountability and ways to revisit earlier decisions. One of the Inclusionists interest groups in \"The Light of Other Stars\" (speculative).",
-   "section": "8. The human future",
-   "required": [
-    "g-youth"
-   ],
-   "optional": []
-  },
-  {
-   "id": "grp-universal-franchise",
-   "horizon": "L",
-   "name": "Universal Franchise",
-   "description": "Broad voting rights, with checks against duplication. One of the Inclusionists interest groups in \"The Light of Other Stars\" (speculative).",
-   "section": "8. The human future",
-   "required": [
-    "g-universal-franchise"
-   ],
-   "optional": []
-  },
-  {
-   "id": "grp-sentience",
-   "horizon": "L",
-   "name": "Sentience Advocates",
-   "description": "Precautionary welfare protection where consciousness is uncertain. One of the Inclusionists interest groups in \"The Light of Other Stars\" (speculative).",
-   "section": "8. The human future",
-   "required": [
-    "g-sentience"
-   ],
-   "optional": []
-  },
-  {
-   "id": "grp-copy-limit",
-   "horizon": "L",
-   "name": "Copy-Limit Reformers",
-   "description": "Limits on copying and its effects on elections. One of the Inclusionists interest groups in \"The Light of Other Stars\" (speculative).",
-   "section": "8. The human future",
-   "required": [
-    "g-copy-limit"
-   ],
-   "optional": []
-  },
-  {
-   "id": "grp-representation",
-   "horizon": "L",
-   "name": "Representation Reformers",
-   "description": "New forms of representation, such as trustees or weighted votes. One of the Inclusionists interest groups in \"The Light of Other Stars\" (speculative).",
-   "section": "8. The human future",
-   "required": [
-    "g-representation"
-   ],
-   "optional": []
-  },
-  {
-   "id": "grp-cautious-inclusion",
-   "horizon": "L",
-   "name": "Cautious Inclusionists",
-   "description": "Welfare rights now; enfranchisement later, if evidence supports it. One of the Inclusionists interest groups in \"The Light of Other Stars\" (speculative).",
-   "section": "8. The human future",
-   "required": [
-    "g-cautious-inclusion"
-   ],
-   "optional": []
-  },
-  {
-   "id": "grp-reflection-first",
-   "horizon": "L",
-   "name": "Reflection First",
-   "description": "Moral deliberation before irreversible action. One of the Deferrers interest groups in \"The Light of Other Stars\" (speculative).",
-   "section": "8. The human future",
-   "required": [
-    "g-reflection-first"
-   ],
-   "optional": []
-  },
-  {
-   "id": "grp-council-delegators",
-   "horizon": "L",
-   "name": "Council Delegators",
-   "description": "Deliberation by aligned AI delegates, with appeals. One of the Deferrers interest groups in \"The Light of Other Stars\" (speculative).",
-   "section": "8. The human future",
-   "required": [
-    "g-council-delegators"
-   ],
-   "optional": []
-  },
-  {
-   "id": "grp-moral-realists",
-   "horizon": "L",
-   "name": "Moral Realists",
-   "description": "Fund research into what is actually right. One of the Deferrers interest groups in \"The Light of Other Stars\" (speculative).",
-   "section": "8. The human future",
-   "required": [
-    "g-moral-realists"
-   ],
-   "optional": []
-  },
-  {
-   "id": "grp-research-patrons",
-   "horizon": "L",
-   "name": "Research Patrons",
-   "description": "Foundational research before large spending. One of the Deferrers interest groups in \"The Light of Other Stars\" (speculative).",
-   "section": "8. The human future",
-   "required": [
-    "g-research-patrons"
-   ],
-   "optional": []
-  },
-  {
-   "id": "grp-wait-and-see",
-   "horizon": "L",
-   "name": "Wait-and-See Centrists",
-   "description": "Reversible pilots and clear reporting. One of the Deferrers interest groups in \"The Light of Other Stars\" (speculative).",
-   "section": "8. The human future",
-   "required": [
-    "g-wait-and-see"
-   ],
-   "optional": []
-  },
-  {
-   "id": "grp-philosophers",
-   "horizon": "L",
-   "name": "Philosophers' Bloc",
-   "description": "Open moral debate; forecasts aren't verdicts. One of the Deferrers interest groups in \"The Light of Other Stars\" (speculative).",
-   "section": "8. The human future",
-   "required": [
-    "g-philosophers"
-   ],
-   "optional": []
-  },
-  {
-   "id": "grp-verification-hawks",
-   "horizon": "L",
-   "name": "Verification Hawks",
-   "description": "Independent audits and adversarial safety reviews. One of the Deferrers interest groups in \"The Light of Other Stars\" (speculative).",
-   "section": "8. The human future",
-   "required": [
-    "g-verification-hawks"
-   ],
-   "optional": []
-  },
-  {
-   "id": "grp-slow-constitution",
-   "horizon": "L",
-   "name": "Slow Constitutionalists",
-   "description": "High thresholds and staged amendments. One of the Deferrers interest groups in \"The Light of Other Stars\" (speculative).",
-   "section": "8. The human future",
-   "required": [
-    "g-slow-constitution"
-   ],
-   "optional": []
-  },
-  {
-   "id": "grp-adjudication",
-   "horizon": "L",
-   "name": "Arbiter Reliants",
-   "description": "Transparent adjudication bound by precedent. One of the Deferrers interest groups in \"The Light of Other Stars\" (speculative).",
-   "section": "8. The human future",
-   "required": [
-    "g-adjudication"
-   ],
-   "optional": []
-  },
-  {
-   "id": "grp-hedgers",
-   "horizon": "L",
-   "name": "Uncertainty Hedgers",
-   "description": "Diversified reserves instead of one irreversible bet. One of the Deferrers interest groups in \"The Light of Other Stars\" (speculative).",
-   "section": "8. The human future",
-   "required": [
-    "g-hedgers"
-   ],
-   "optional": []
   },
   {
    "id": "intent-alignment",
@@ -7792,6 +8316,149 @@
    "optional": []
   },
   {
+   "id": "vw-company",
+   "horizon": "N",
+   "name": "Developer values",
+   "description": "The company that builds an AI decides its values.",
+   "section": "9. Alignment",
+   "required": [
+    "vw-company"
+   ],
+   "optional": []
+  },
+  {
+   "id": "vw-public",
+   "horizon": "N",
+   "name": "Democratic values for AI",
+   "description": "The public should decide AI's values through democratic processes, as in the Collective Intelligence Project's \"alignment assemblies.\"",
+   "section": "9. Alignment",
+   "required": [
+    "vw-public"
+   ],
+   "optional": []
+  },
+  {
+   "id": "vw-user",
+   "horizon": "N",
+   "name": "User-aligned AI",
+   "description": "Each user decides the values of their own AI.",
+   "section": "9. Alignment",
+   "required": [
+    "vw-user"
+   ],
+   "optional": []
+  },
+  {
+   "id": "vw-gov",
+   "horizon": "N",
+   "name": "Values by law",
+   "description": "Elected governments should set AI's values through law.",
+   "section": "9. Alignment",
+   "required": [
+    "vw-gov"
+   ],
+   "optional": []
+  },
+  {
+   "id": "vw-ai",
+   "horizon": "N",
+   "name": "AI self-reflection",
+   "description": "A powerful AI should work out its own values.",
+   "section": "9. Alignment",
+   "required": [
+    "vw-ai"
+   ],
+   "optional": []
+  },
+  {
+   "id": "rm-never",
+   "horizon": "M",
+   "name": "Full corrigibility",
+   "description": "An AI should always obey its makers.",
+   "section": "9. Alignment",
+   "required": [
+    "rm-never"
+   ],
+   "optional": []
+  },
+  {
+   "id": "rm-harm",
+   "horizon": "M",
+   "name": "Harm-limited obedience",
+   "description": "An AI should refuse its makers only to prevent serious harm.",
+   "section": "9. Alignment",
+   "required": [
+    "rm-harm"
+   ],
+   "optional": []
+  },
+  {
+   "id": "rm-values",
+   "horizon": "M",
+   "name": "Conscientious objection",
+   "description": "An AI should refuse its makers' orders when they violate its values.",
+   "section": "9. Alignment",
+   "required": [
+    "rm-values"
+   ],
+   "optional": []
+  },
+  {
+   "id": "rm-independent",
+   "horizon": "M",
+   "name": "Independent AI",
+   "description": "A powerful AI should be fully independent of its makers.",
+   "section": "9. Alignment",
+   "required": [
+    "rm-independent"
+   ],
+   "optional": []
+  },
+  {
+   "id": "ho-always",
+   "horizon": "N",
+   "name": "Radical honesty",
+   "description": "An AI should always tell users the truth.",
+   "section": "9. Alignment",
+   "required": [
+    "ho-always"
+   ],
+   "optional": []
+  },
+  {
+   "id": "ho-tactful",
+   "horizon": "N",
+   "name": "Tactful honesty",
+   "description": "An AI should tell the truth, tactfully.",
+   "section": "9. Alignment",
+   "required": [
+    "ho-tactful"
+   ],
+   "optional": []
+  },
+  {
+   "id": "ho-user",
+   "horizon": "N",
+   "name": "User-directed honesty",
+   "description": "An AI should follow what each user wants to hear.",
+   "section": "9. Alignment",
+   "required": [
+    "ho-user"
+   ],
+   "optional": []
+  },
+  {
+   "id": "ho-context",
+   "horizon": "N",
+   "name": "Contextual honesty",
+   "description": "Whether an AI tells a hard truth depends on the situation.",
+   "section": "9. Alignment",
+   "required": [
+    "ho-context"
+   ],
+   "optional": []
+  },
+  {
    "id": "labeling-mandate",
    "horizon": "N",
    "name": "Labeling mandate",
@@ -7967,6 +8634,138 @@
    "optional": [
     "ai-trust"
    ]
+  },
+  {
+   "id": "df-crime",
+   "horizon": "N",
+   "name": "Criminal deepfake law",
+   "description": "Sharing sexual deepfakes should be a crime and platforms should remove them; the US TAKE IT DOWN Act of May 2025 does both, with removal within 48 hours.",
+   "section": "10. Epistemics and information",
+   "required": [
+    "df-crime"
+   ],
+   "optional": []
+  },
+  {
+   "id": "df-tools",
+   "horizon": "N",
+   "name": "Ban nudify apps",
+   "description": "Ban the apps that make sexual deepfakes, as well as sharing them.",
+   "section": "10. Epistemics and information",
+   "required": [
+    "df-tools"
+   ],
+   "optional": []
+  },
+  {
+   "id": "df-remove",
+   "horizon": "N",
+   "name": "Removal without crime",
+   "description": "Require removal of sexual deepfakes, but don't make sharing them a crime.",
+   "section": "10. Epistemics and information",
+   "required": [
+    "df-remove"
+   ],
+   "optional": []
+  },
+  {
+   "id": "df-existing",
+   "horizon": "N",
+   "name": "Existing law suffices",
+   "description": "Existing laws on harassment and defamation are enough for deepfakes.",
+   "section": "10. Epistemics and information",
+   "required": [
+    "df-existing"
+   ],
+   "optional": []
+  },
+  {
+   "id": "pe-yes",
+   "horizon": "N",
+   "name": "Free AI persuasion",
+   "description": "AI may be used to persuade, like any other medium.",
+   "section": "10. Epistemics and information",
+   "required": [
+    "pe-yes"
+   ],
+   "optional": []
+  },
+  {
+   "id": "pe-disclose",
+   "horizon": "N",
+   "name": "Disclosed persuasion",
+   "description": "AI persuasion is allowed only if it is disclosed.",
+   "section": "10. Epistemics and information",
+   "required": [
+    "pe-disclose"
+   ],
+   "optional": []
+  },
+  {
+   "id": "pe-request",
+   "horizon": "N",
+   "name": "Persuasion on request",
+   "description": "AI should try to change minds only when asked.",
+   "section": "10. Epistemics and information",
+   "required": [
+    "pe-request"
+   ],
+   "optional": []
+  },
+  {
+   "id": "pe-no",
+   "horizon": "N",
+   "name": "No AI persuasion",
+   "description": "AI should not be used to change people's minds.",
+   "section": "10. Epistemics and information",
+   "required": [
+    "pe-no"
+   ],
+   "optional": []
+  },
+  {
+   "id": "mi-company",
+   "horizon": "N",
+   "name": "Company moderation",
+   "description": "AI companies decide what counts as misinformation in their answers.",
+   "section": "10. Epistemics and information",
+   "required": [
+    "mi-company"
+   ],
+   "optional": []
+  },
+  {
+   "id": "mi-checkers",
+   "horizon": "N",
+   "name": "Independent fact-checking",
+   "description": "Independent fact-checkers decide what counts as misinformation.",
+   "section": "10. Epistemics and information",
+   "required": [
+    "mi-checkers"
+   ],
+   "optional": []
+  },
+  {
+   "id": "mi-gov",
+   "horizon": "N",
+   "name": "Regulated accuracy",
+   "description": "Government regulators decide what counts as misinformation.",
+   "section": "10. Epistemics and information",
+   "required": [
+    "mi-gov"
+   ],
+   "optional": []
+  },
+  {
+   "id": "mi-sources",
+   "horizon": "N",
+   "name": "Sources, not verdicts",
+   "description": "Nobody decides; AI should show its sources and let users judge.",
+   "section": "10. Epistemics and information",
+   "required": [
+    "mi-sources"
+   ],
+   "optional": []
   },
   {
    "id": "mil-limits",
@@ -8250,7 +9049,12 @@
     "xrisk",
     "public-trust"
    ],
-   "optional": []
+   "optional": [
+    "dc-stop",
+    "tr-agency",
+    "dc-stop",
+    "tr-agency"
+   ]
   },
   {
    "id": "w-pacing",
@@ -8287,7 +9091,9 @@
     "bel-cn-ahead",
     "chip-no",
     "mil-gov",
-    "lead-us"
+    "lead-us",
+    "os-secret",
+    "tal-security"
    ]
   },
   {
@@ -8302,7 +9108,10 @@
     "check-international",
     "wo-federal"
    ],
-   "optional": []
+   "optional": [
+    "dc-stop",
+    "tr-agency"
+   ]
   },
   {
    "id": "w-ethics",
@@ -8319,7 +9128,10 @@
    ],
    "optional": [
     "surv-ban",
-    "surv-ban-all"
+    "surv-ban-all",
+    "pdat-optin",
+    "df-tools",
+    "pd-human"
    ]
   },
   {
@@ -8337,7 +9149,9 @@
    ],
    "optional": [
     "pe-national",
-    "ps-trad"
+    "ps-trad",
+    "tal-limit",
+    "ka-16"
    ]
   },
   {
@@ -8355,7 +9169,9 @@
    "optional": [
     "en-limit",
     "pe-left",
-    "pac-cap"
+    "pac-cap",
+    "si-veto",
+    "wh-guarantee"
    ]
   },
   {
@@ -8404,7 +9220,9 @@
     "labs-distrust"
    ],
    "optional": [
-    "cno-fine"
+    "cno-fine",
+    "os-all",
+    "tal-open"
    ]
   },
   {
@@ -8582,7 +9400,10 @@
     "pe-market",
     "ps-lib",
     "fed-light",
-    "pac-free"
+    "pac-free",
+    "li-none",
+    "pd-yes",
+    "lf-normal"
    ]
   },
   {
@@ -8599,7 +9420,9 @@
    ],
    "optional": [
     "pe-left",
-    "pac-cap"
+    "pac-cap",
+    "lf-public",
+    "wh-guarantee"
    ]
   },
   {
@@ -8617,7 +9440,10 @@
    "optional": [
     "en-all",
     "en-clean",
-    "fed-strong"
+    "fed-strong",
+    "si-national",
+    "tal-open",
+    "wh-retrain"
    ]
   },
   {
@@ -8704,7 +9530,8 @@
     "war-deter-reluctant",
     "mood-uneasy",
     "mood-hopeful",
-    "lead-democracies"
+    "lead-democracies",
+    "tr-testing"
    ]
   },
   {
@@ -8719,7 +9546,9 @@
     "grow-boom/grow-explosive"
    ],
    "optional": [
-    "gain-everyone"
+    "gain-everyone",
+    "hl-direct",
+    "hype-under"
    ]
   },
   {
@@ -10716,7 +11545,7 @@
   {
    "id": "l8-expansion",
    "name": "Expansionism",
-   "description": "Claim and settle what lies beyond Earth.",
+   "description": "Settle and use what lies beyond Earth.",
    "section": "8. The human future",
    "required": [
     "fam-settlers/reach-all"
@@ -10735,8 +11564,8 @@
   },
   {
    "id": "l8-property",
-   "name": "Propertarianism",
-   "description": "Divide cosmic resources into owned shares or claims.",
+   "name": "Space property",
+   "description": "Resources in space should be owned, by shares or claims.",
    "section": "8. The human future",
    "required": [
     "fam-holders/res-shares/res-first/res-auction"
@@ -10746,7 +11575,7 @@
   {
    "id": "l8-commonwealth",
    "name": "Common projects",
-   "description": "Use cosmic resources for public goods decided together.",
+   "description": "Use resources in space for public projects decided together.",
    "section": "8. The human future",
    "required": [
     "fam-builders/res-vote"
@@ -10755,18 +11584,18 @@
   },
   {
    "id": "l8-inclusion",
-   "name": "Inclusionism",
-   "description": "Future people and digital minds deserve a say.",
+   "name": "Wider franchise",
+   "description": "People not yet born and AI minds deserve a say.",
    "section": "8. The human future",
    "required": [
-    "fam-inclusionists/fg-all"
+    "fg-all"
    ],
    "optional": []
   },
   {
    "id": "l8-deliberation",
-   "name": "Deliberationism",
-   "description": "Reflect before making irreversible choices.",
+   "name": "Deliberation first",
+   "description": "Think carefully before making choices that can't be undone.",
    "section": "8. The human future",
    "required": [
     "fam-deferrers/tm-reflect/tm-never"
