@@ -318,7 +318,7 @@ function choose(o) {
 $('back').addEventListener('click', () => {
   const s = steps.pop(); if (!s) return;
   idx = s.idx; pending = s.pending;
-  $('result').style.display = 'none'; $('quiz').style.display = 'block';
+  $('result').style.display = 'none'; $('quiz').style.display = '';
   render();
 });
 
@@ -466,7 +466,7 @@ function finish() {
 
 $('retake').addEventListener('click', () => {
   steps = []; idx = 0; pending = null;
-  $('result').style.display = 'none'; $('quiz').style.display = 'block';
+  $('result').style.display = 'none'; $('quiz').style.display = '';
   render();
 });
 $('copy').addEventListener('click', async () => {
