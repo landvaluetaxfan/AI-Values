@@ -44,7 +44,29 @@ button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var
 .cont:disabled{opacity:.35;cursor:default}
 .back{margin-top:18px;background:none;border:2px solid var(--line);color:var(--ink);padding:10px 16px;min-height:44px}
 </style>
-<section id="quiz">
+<style>
+#start{padding:0}
+#start .hero{background:var(--blue);color:#fff;padding:48px 24px 40px}
+#start h1{font-size:clamp(40px,10vw,64px)}
+#start .hero p{font-size:17px;max-width:58ch;margin:14px 0 0}
+#start .modes{display:grid;gap:12px;padding:24px}
+#start .mode{text-align:left;padding:18px 20px;border:2px solid var(--ink);background:var(--paper);color:var(--ink)}
+#start .mode:hover{background:var(--sand)}
+#start .mode b{display:block;font-family:"Space Grotesk",Inter,sans-serif;font-size:22px}
+#start .mode span{color:var(--muted);font-size:15px}
+#start .note{padding:0 24px 32px;color:var(--muted);font-size:14px}
+@media (min-width:900px){#start .hero{padding:72px 48px 56px}#start .modes{grid-template-columns:1fr 1fr;padding:32px 48px}#start .note{padding:0 48px 48px}}
+</style>
+<section id="start">
+  <div class="hero"><h1>AI values quiz</h1>
+    <p>Where do you stand on artificial intelligence? Answer questions on pace and safety, power, work, geopolitics, culture and the long-term future, and see which camp you belong to.</p></div>
+  <div class="modes">
+    <button class="mode" type="button" id="go-short"><b>Short version</b><span>About 35 questions, 5 to 10 minutes. Covers every topic, with less precise results.</span></button>
+    <button class="mode" type="button" id="go-full"><b>Full version</b><span>About 100 questions, 20 to 30 minutes, plus optional sections on this year's fights, the far future and your wider politics.</span></button>
+  </div>
+  <p class="note">Your answers stay in your browser.</p>
+</section>
+<section id="quiz" style="display:none">
   <div class="band" id="qband"><div class="em" id="qem"></div><div><small id="sec"></small><span class="count" id="count"></span></div></div>
   <div class="bar"><i id="prog"></i></div>
   <div class="qwrap">
@@ -273,8 +295,13 @@ const held = () => new Set(steps.flatMap(s => s.badges || [s.badge]).filter(Bool
 const gateOf = items.map((_, i) => { for (let j = i; j >= 0; j--) if (items[j].type === 'gate') return j; return -1; });
 const gateNo = i => steps.some(s => s.gate && s.idx === gateOf[i] && s.value === false);
 
+// Short version: only these questions (with their follow-ups), and no optional sections
+const SHORT = new Set(["location", "timeline", "alignment", "catastrophe", "mood", "impact", "work", "trust", "pace", "worry", "oversight", "weights", "agents", "jobs", "ownership", "creators", "rules", "rules-world", "antitrust", "surveillance", "uschina", "lead", "exports", "middle", "kids", "companions", "art", "conscious", "owe", "family", "succession", "orthogonality", "values-who", "labels", "reality"]);
+let mode = 'full';
+const eligible = i => { const it = items[i]; return mode === 'full' || (it.type !== 'gate' && !it.deep && SHORT.has(it.id)); };
 function visible(i) {
   const it = items[i];
+  if (!eligible(i)) return false;
   if (it.type === 'tree' && it.deep && gateNo(i)) return false;
   const h = held();
   if (it.if && !it.if.some(b => h.has(b))) return false;
@@ -301,8 +328,10 @@ function render() {
   $('qband').style.background = bg; $('qband').style.color = fg;
   $('qem').innerHTML = icon(k, fg);
   $('sec').textContent = it.section;
-  $('count').textContent = `${idx + 1} of ${items.length}`;
-  $('prog').style.width = (idx / items.length * 100) + '%';
+  const pool = items.map((_, i) => i).filter(i => eligible(i) && !(mode === 'full' && items[i].deep));
+  const pos = pool.filter(i => i < idx).length;
+  $('count').textContent = `${pos + 1} of about ${pool.length}`;
+  $('prog').style.width = (pos / pool.length * 100) + '%';
   $('opts').innerHTML = '';
   if (it.type === 'grid') {
     $('question').textContent = it.question;
@@ -340,7 +369,7 @@ function render() {
     for (const o of (pending ? pending.options : it.options)) button(o.label, '', () => choose(o), o.badge);
     if (pending && it.skip) button('No view / skip', 'skip', () => choose({badge: null}));
   }
-  $('back').style.visibility = steps.length ? 'visible' : 'hidden';
+  $('back').style.visibility = 'visible'; $('back').textContent = steps.length ? 'Previous question' : 'Back to start';
   window.scrollTo(0, 0);
 }
 
@@ -351,7 +380,8 @@ function choose(o) {
 }
 
 $('back').addEventListener('click', () => {
-  const s = steps.pop(); if (!s) return;
+  const s = steps.pop();
+  if (!s) { $('quiz').style.display = 'none'; $('start').style.display = ''; return; }  // first question: back to the start screen
   idx = s.idx; pending = s.pending;
   $('result').style.display = 'none'; $('quiz').style.display = '';
   render();
@@ -577,6 +607,7 @@ function finish() {
   $('trajectories').innerHTML = '';
   const loc = steps.find(s => s.badge && s.badge.startsWith('loc-'));
   $('context').textContent = loc && loc.badge !== 'loc-none' ? `Answered from: ${info[loc.badge].label}.` : '';
+  if (mode === 'short') { $('context').textContent += ' You took the short version; the full version gives more precise results.'; text.unshift('(Short version)'); }
   if (top.s.premise) $('context').textContent += ' Your worldview match is weighted down because it rests on transformative AI, which you said you don\'t expect.';
 
   // All answers and debug
@@ -731,17 +762,23 @@ $('download').addEventListener('click', async () => {
   document.body.append(a); a.click(); a.remove();
 });
 
+function begin(m) {
+  mode = m; steps = []; pending = null; idx = 0;
+  while (idx < items.length && !visible(idx)) idx++;
+  $('start').style.display = 'none'; $('result').style.display = 'none'; $('quiz').style.display = '';
+  render(); window.scrollTo(0, 0);
+}
+$('go-short').addEventListener('click', () => begin('short'));
+$('go-full').addEventListener('click', () => begin('full'));
 $('retake').addEventListener('click', () => {
-  steps = []; idx = 0; pending = null;
-  $('result').style.display = 'none'; $('quiz').style.display = '';
-  render();
+  $('result').style.display = 'none'; $('quiz').style.display = 'none'; $('start').style.display = '';
+  window.scrollTo(0, 0);
 });
 $('copy').addEventListener('click', async () => {
   try { await navigator.clipboard.writeText(lastText); $('copied').textContent = 'Copied.'; }
   catch { $('copied').textContent = 'Copy was blocked; select the text instead.'; }
 });
 
-render();
 }
 </script>
 </body>

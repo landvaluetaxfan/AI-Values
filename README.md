@@ -31,6 +31,10 @@ The GitHub Action in `.github/workflows/check.yml` runs the same three steps on 
 4. **Overall worldview.** Ideologies that require several answers from different questions, reported as an exact match or "next closest (k/n)". A worldview resting on transformative AI counts for less if you said it will never arrive.
 5. **Named positions and trajectories.** Every answer with a recognized name, and any view you said should change once AI can do most work.
 
+## Short version
+
+The start screen offers a short version. Its questions are listed in `SHORT` in `web/template.html`; edit that list to change it.
+
 ## Optional sections
 
 Three sections sit behind a "go deeper?" gate, and each gate controls only its own section:
